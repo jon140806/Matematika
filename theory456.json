@@ -524,6 +524,14 @@
     "resultRow": 3
   },
   "series": {
+    "proof": {
+      "title": "Zakaj smemo potenčno vrsto integrirati členoma?",
+      "rows": [
+        ["Naj bo $S_N$ vsota prvih členov, $S$ pa vsota cele potenčne vrste s središčem $c$ in polmerom $R$. Izberiva krajši interval $|x-c|\\le r<R$. Na njem delne vsote konvergirajo enakomerno. Največjo napako označiva z $E_N$.","S_N(x)=\\sum_{k=0}^N a_k(x-c)^k,\\qquad E_N=\\sup_{|x-c|\\le r}|S(x)-S_N(x)|\\to0"],
+        ["Koliko se ta napaka pozna pri integralu? Širina od $c$ do $x$ je največ $r$, višina napake pa največ $E_N$. Zato gre tudi napaka ploščine proti nič.","\\left|\\int_c^x S(u)\\,du-\\int_c^x S_N(u)\\,du\\right|\\le r E_N\\to0"],
+        ["Končno vsoto integrirava člen za členom. Zgornja ocena pove, da lahko vzameva limito. Tako dobiva pravilo za vsako točko znotraj polmera.","\\int_c^x S(u)\\,du=\\sum_{k=0}^{\\infty}\\frac{a_k}{k+1}(x-c)^{k+1},\\qquad |x-c|<R"]
+      ]
+    },
     "intro": {
       "meaning": "Pri geometrijski vrsti dobiš vsak naslednji člen tako, da prejšnjega pomnožiš z istim faktorjem.",
       "use": "Vrsta omogoča, da vrednost funkcije približaš s seštevanjem preprostih členov. Iz geometrijske vrste lahko z integriranjem dobiš tak postopek tudi za logaritem.",
@@ -924,6 +932,15 @@
     "resultRow": 5
   },
   "bessel": {
+    "proof": {
+      "title": "Kako dobiva začetni eksponent pri Frobeniusovi metodi?",
+      "rows": [
+        ["Pri regularni singularni točki $x=0$ enačbo zapiševa v spodnji obliki. Funkciji $p$ in $q$ imata pri ničli potenčni vrsti. Njuna konstantna člena označiva s $p_0$ in $q_0$.","x^2y''+xp(x)y'+q(x)y=0,\\qquad p_0=p(0),\\quad q_0=q(0)"],
+        ["Navadna potenčna vrsta se lahko začne s preveč omejeno izbiro potence. Zato piševa najprej $a_0x^r$ in pustiva, da enačba določi $r$. Predpostaviva $a_0\\ne0$ in gledava pri $x>0$.","y=x^r(a_0+a_1x+a_2x^2+\\cdots)"],
+        ["Odvajanje zmanjša potenco za ena. Faktorja $x$ in $x^2$ pred odvodoma jo dvigneta nazaj. Zato v vseh treh členih poiščeva koeficient pri isti najnižji potenci $x^r$.","x(a_0x^r)'=ra_0x^r,\\qquad x^2(a_0x^r)''=r(r-1)a_0x^r"],
+        ["Pri najnižji potenci iz $p$ in $q$ prispevata samo konstantna člena. Koeficient pri tej potenci mora biti nič. Ker $a_0$ ni nič, ga lahko pokrajšava. Dobljeni enačbi za $r$ pravimo indicialna enačba.","a_0[r(r-1)+p_0r+q_0]=0\\quad\\Longrightarrow\\quad r(r-1)+p_0r+q_0=0"]
+      ]
+    },
     "intro": {
       "meaning": "Frobeniusova metoda zapiše rešitev kot vrsto, pri kateri je tudi prva potenca $x^r$ sprva neznana.",
       "use": "Pri računanju nihanja krožne opne je razdalja od sredine lahko tudi nič. Na sredini mora biti odmik končen. Obnašanje Besselovih rešitev blizu ničle ti pove, katera je primerna za tak model.",

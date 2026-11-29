@@ -217,15 +217,19 @@ function laplaceTable(pairs){
  const guide=pairs?'V zavitem oklepaju poišči svojo časovno funkcijo. Desno od enačaja preberi njeno transformiranko. Za inverz beri od desne proti levi.':'V tabeli <i>F</i> pomeni transformiranko funkcije <i>f</i>, <i>G</i> pa transformiranko funkcije <i>g</i>. Pravila veljajo za dovolj velik <i>s</i>, kjer navedene transformiranke obstajajo.';
  return '<section class="laplaceTable" id="'+(pairs?'laplacePairs':'laplaceRules')+'" tabindex="-1"><h3>'+title+'</h3><p>'+guide+'</p><table aria-label="'+title+'"><thead><tr><th scope="col">'+(pairs?'Funkcija':'V izrazu vidiš')+'</th><th scope="col">Transformacija</th><th scope="col">'+(pairs?'Pogoj':'Kako uporabiš pravilo')+'</th></tr></thead><tbody>'+rows+'</tbody></table>'+(pairs?'<p class="tableExample">'+course.laplace.example+'</p>':'')+'</section>';
 }
+function derivationRows(steps,resultRow){
+ return steps.map(([prose,equation],i)=>
+  '<div class="storyRow'+(i===resultRow?' storyResult':'')+'"><p>'+prose+'</p><div class="calcLine">'+equation+'</div></div>'
+ ).join('');
+}
 function story(o){
  const intro='<dl class="theoryIntro"><dt>Kaj je to?</dt><dd>'+o.intro.meaning+'</dd><dt>Zakaj to uporabim?</dt><dd>'+o.intro.use+'</dd><dt>Kako to prepoznam?</dt><dd>'+o.intro.recognize+'</dd></dl>';
  const [situation,formula,outcome]=o.example;
  const example='<section class="theoryExample" id="theoryExample" tabindex="-1"><h3>Primer uporabe</h3><div class="exampleBody"><div class="exampleText"><p>'+situation+'</p><div class="calcLine">'+formula+'</div><p>'+outcome+'</p></div>'+exampleSketch(o.plot)+'</div></section>';
- const rows=o.story.map(([prose,equation],i)=>{
-  const result=i===o.resultRow;
-  return '<div class="storyRow'+(result?' storyResult':'')+'"><p>'+prose+'</p><div class="calcLine">'+equation+'</div></div>';
- }).join('');
- return '<article class="derivation" id="derivation">'+intro+example+'<section class="storyStart" id="storyStart" tabindex="-1"><h3>Izpeljava</h3><p class="storyGoal">'+o.goal+'</p><div class="calcLine">'+o.given+'</div></section>'+rows+'</article>';
+ const storyHeading=o.proof&&!o.proof.afterStory?'Račun na primeru':'Izpeljava';
+ const main='<section class="storyStart" id="storyStart" tabindex="-1"><h3>'+storyHeading+'</h3><p class="storyGoal">'+o.goal+'</p><div class="calcLine">'+o.given+'</div></section>'+derivationRows(o.story,o.resultRow);
+ const proof=o.proof?'<section class="storyStart" id="theoryProof" tabindex="-1"><h3>'+o.proof.title+'</h3></section>'+derivationRows(o.proof.rows,o.proof.rows.length-1):'';
+ return '<article class="derivation" id="derivation">'+intro+(o.proof&&o.proof.afterStory?main+proof:proof+main)+example+'</article>';
 }
 function lesson(){
  const o=current(),done=!!state.marks[currentId()];
@@ -239,7 +243,9 @@ function lesson(){
  if(o.plot==='gaussTheory')practice=unitLink('exercises','gauss','Gaussova naloga s kolokvija');
  const isLaplace=o.day===3||o.day===4;
  const jump=(id,label)=>'<a href="#'+id+'" data-jump="'+id+'">'+label+'</a>';
- const links=jump('theoryExample','Primer')+jump('storyStart','Izpeljava')+jump('lessonGraph','Graf')+(isLaplace?jump('laplacePairs','Osnovni pari')+jump('laplaceRules','Pravila računanja'):'');
+ const proofLink=o.proof?jump('theoryProof',o.proof.title):'';
+ const storyLink=jump('storyStart',o.proof&&!o.proof.afterStory?'Računski zgled':'Izpeljava');
+ const links=(o.proof&&o.proof.afterStory?storyLink+proofLink:proofLink+storyLink)+jump('theoryExample','Primer s skico')+jump('lessonGraph','Graf')+(isLaplace?jump('laplacePairs','Osnovni pari')+jump('laplaceRules','Pravila računanja'):'');
  const tables=isLaplace?'<div class="laplaceReference">'+laplaceTable(true)+laplaceTable(false)+'</div>':'';
  return '<div class="lessonName"><h2>'+o.title+'</h2><div class="lessonLinks">'+links+'</div></div>'+story(o)+'<section class="graphLesson" id="lessonGraph" tabindex="-1">'+graphLesson(o)+'</section>'+lab+tables+
   '<details class="base lessonReference"><summary>Definicija, formule in pogoji</summary>'+reference+rules+cases+'</details>'+

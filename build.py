@@ -213,6 +213,10 @@ for lesson in lesson_topics:
     lesson["given"]=worked_formula(topic["given"])
     lesson["story"]=worked_rows(topic["story"])
     lesson["resultRow"]=topic["resultRow"]
+    if "proof" in topic:
+        proof=topic["proof"]
+        lesson["proof"]=dict(title=proof["title"], rows=worked_rows(proof["rows"]),
+                             afterStory=proof.get("afterStory",False))
     if not 0 <= lesson["resultRow"] < len(lesson["story"]):
         raise ValueError(f"Missing result in {lesson['title']}")
     lesson["reading"]=topic["reading"]

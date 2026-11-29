@@ -441,6 +441,19 @@
     "resultRow": 6
   },
   "gamma": {
+    "proof": {
+      "title": "Razširitev funkcije gama na negativne argumente",
+      "afterStory": true,
+      "rows": [
+        ["Zakaj sploh potrebujeva drugo pot? Blizu ničle se $e^{-t}$ približa 1. Za $p\\leq 0$ zato že spodnji del integrala za gamo divergira.","\\int_0^1 t^{p-1}\\,dt=\\infty\\qquad(p\\leq0)"],
+        ["Zgoraj sva za pozitiven argument dobila rekurzijo. Deliva obe strani s $p$. Na desni zdaj potrebujeva vrednost gama eno mesto bolj desno.","\\Gamma(p+1)=p\\Gamma(p)\\quad\\Longrightarrow\\quad\\Gamma(p)=\\frac{\\Gamma(p+1)}{p}\\qquad(p>0)"],
+        ["Če je $p$ med $-1$ in $0$, je $p+1$ že pozitiven. Njegovo gamo poznava iz integrala. S tem količnikom definirava gamo tudi na prvem negativnem intervalu.","-1<p<0\\quad\\Longrightarrow\\quad\\Gamma(p):=\\frac{\\Gamma(p+1)}{p}"],
+        ["Poskusiva pri $p=-1/2$. En premik naju pripelje do $1/2$, kjer je vrednost $\\sqrt{\\pi}$. Deljenje z negativno polovico obrne predznak.","\\Gamma(-1/2)=\\frac{\\Gamma(1/2)}{-1/2}=-2\\sqrt{\\pi}"],
+        ["Pri $-3/2$ potrebujeva dva premika. Vrednost pri $-1/2$ sva pravkar izračunala, zato jo lahko takoj uporabiva.","\\Gamma(-3/2)=\\frac{\\Gamma(-1/2)}{-3/2}=\\frac{4\\sqrt{\\pi}}{3}"],
+        ["Zakaj izpustiva $0,-1,-2,\\ldots$? Pri ničli bi moralo veljati spodnje protislovje. Iz vsakega negativnega celega števila s premiki prej ali slej prideva prav do ničle.","\\Gamma(1)=1,\\qquad 0\\cdot\\Gamma(0)=1"],
+        ["Za poljuben negativen necel $p$ izberi toliko premikov $n$, da je $p+n>0$. Vsak premik prispeva en faktor v imenovalec. Dodaten premik da isto vrednost, saj se novi faktor po rekurziji pokrajša.","\\Gamma(p)=\\frac{\\Gamma(p+n)}{p(p+1)\\cdots(p+n-1)}"]
+      ]
+    },
     "intro": {
       "meaning": "Funkcija gama povezuje integrale oblike $x^{p-1}e^{-x}$ s fakulteto. Pri celem $n>0$ velja $\\Gamma(n)=(n-1)!$. Definicija z integralom velja tudi pri pozitivnih necelih argumentih.",
       "use": "Kadar poznaš hitrost nekega procesa skozi čas, dobiš celotno količino z integriranjem. Če je ta hitrost potenca časa krat padajoča eksponentna funkcija, pravilo gama prihrani večkratno integracijo po delih.",
@@ -624,6 +637,15 @@
     "resultRow": 4
   },
   "beta": {
+    "proof": {
+      "title": "Kako premik argumenta spremeni beto?",
+      "afterStory": true,
+      "rows": [
+        ["Začniva s pravkar izpeljano zvezo med beto in gamo. Pri pozitivnih $p,q$ povečajva samo prvi argument za ena. S tem se spremeni tudi vsota v imenovalcu.","B(p+1,q)=\\frac{\\Gamma(p+1)\\Gamma(q)}{\\Gamma(p+q+1)}"],
+        ["Rekurzijo gama uporabiva dvakrat. V števcu se pojavi faktor $p$, v imenovalcu pa $p+q$.","B(p+1,q)=\\frac{p}{p+q}\\,\\frac{\\Gamma(p)\\Gamma(q)}{\\Gamma(p+q)}"],
+        ["Preostali ulomek je spet beta. Če povečava drugi argument, isti račun v števcu da $q$.","B(p+1,q)=\\frac{p}{p+q}B(p,q),\\qquad B(p,q+1)=\\frac{q}{p+q}B(p,q)"]
+      ]
+    },
     "intro": {
       "meaning": "Beta je ime za integral, v katerem nastopata potenci $x$ in $1-x$.",
       "use": "Pri računanju z deleži se pogosto pojavita $u$ in njegov preostanek $1-u$. Integral beta pove, kolikšna je celotna ploščina pod takim profilom. Z njo lahko nastaviš tudi verjetnostno gostoto, ki mora imeti ploščino 1.",
@@ -783,6 +805,15 @@
     "resultRow": 6
   },
   "betasub": {
+    "proof": {
+      "title": "Od potenc sinusa in kosinusa do bete",
+      "rows": [
+        ["Kako v trigonometričnem integralu dobiva par $u$ in $1-u$ iz definicije bete? Izbereva kvadrat sinusa. Kvadrat kosinusa potem sam postane $1-u$.","u=\\sin^2 t,\\qquad 1-u=\\cos^2 t"],
+        ["Ko gre $t$ od $0$ do $\\pi/2$, gre $u$ od $0$ do $1$. Na tem intervalu sta sinus in kosinus nenegativna, zato smemo vzeti pozitivna korena.","du=2\\sin t\\cos t\\,dt,\\qquad dt=\\frac{du}{2\\sqrt{u}\\sqrt{1-u}}"],
+        ["Vstaviva potence in novi diferencial. Vsak koren v imenovalcu zniža ustrezni eksponent za polovico.","\\int_0^{\\pi/2}\\sin^\\alpha t\\cos^\\beta t\\,dt=\\frac12\\int_0^1u^{(\\alpha-1)/2}(1-u)^{(\\beta-1)/2}\\,du"],
+        ["V definiciji bete sta eksponenta za ena manjša od argumentov. Obema prištejeva ena. Integral je končen za $\\alpha,\\beta>-1$.","\\int_0^{\\pi/2}\\sin^\\alpha t\\cos^\\beta t\\,dt=\\frac12 B\\!\\left(\\frac{\\alpha+1}{2},\\frac{\\beta+1}{2}\\right)"]
+      ]
+    },
     "intro": {
       "meaning": "Pri menjavi del izraza poimenuješ z novo črko in integral prepišeš v tej spremenljivki.",
       "use": "Pri ploščini s krivim robom je lahko že zapis integrala preprost, izračun pa težaven. Z menjavo izbereš novo koordinato, v kateri koren dobi prepoznavno obliko. Pri tem ostane iskana ploščina ista.",
@@ -911,6 +942,14 @@
     "resultRow": 4
   },
   "lap": {
+    "proof": {
+      "title": "Od kod pride transformiranka eksponentne funkcije?",
+      "rows": [
+        ["Izberiva poljuben realen $a$. V definicijo vstaviva $e^{at}$. Ker množiva potenci z isto osnovo, se njuna eksponenta seštejeta.","\\mathcal L\\{e^{at}\\}(s)=\\int_0^\\infty e^{-st}e^{at}\\,dt=\\int_0^\\infty e^{-(s-a)t}\\,dt"],
+        ["Najprej računava do končne meje $T$. Če je $s>a$, je $s-a$ pozitiven in eksponentni člen na zgornji meji sčasoma izgine.","\\int_0^T e^{-(s-a)t}\\,dt=\\frac{1-e^{-(s-a)T}}{s-a}\\ \\longrightarrow\\ \\frac{1}{s-a}"],
+        ["Pri $s=a$ bi integrirala konstanto 1, pri $s<a$ pa naraščajočo eksponentno funkcijo. Tako dobiva tudi pogoj. Za inverz prebereva isto zvezo od desne proti levi.","\\mathcal L\\{e^{at}\\}(s)=\\frac{1}{s-a},\\qquad s>a"]
+      ]
+    },
     "table": {
       "pairs": [
         [
@@ -1534,6 +1573,16 @@
     "resultRow": 5
   },
   "system": {
+    "proof": {
+      "title": "Kako iz sistema dobiva enačbi za transformiranki?",
+      "rows": [
+        ["Vzemiva dve povezani enačbi s stalnimi koeficienti $a,b,c,d$. Začetni vrednosti na kratko označiva z $y_0$ in $z_0$.","y'=ay+bz,\\qquad z'=cy+dz"],
+        ["Transformiranki poimenujeva $Y$ in $Z$. Na levi pri vsakem odvodu odštejeva začetno vrednost njegove funkcije. Na desni koeficienti ostanejo pri svojih členih.","sY-y_0=aY+bZ,\\qquad sZ-z_0=cY+dZ"],
+        ["Neznanki zbereva na levi. Tako dobiva navaden sistem dveh enačb za $Y$ in $Z$.","(s-a)Y-bZ=y_0,\\qquad -cY+(s-d)Z=z_0"],
+        ["Kako izločiva $Z$? Prvo enačbo pomnoživa s $s-d$, drugo z $b$ in ju seštejeva. Člena z $Z$ se odštejeta.","\\big[(s-a)(s-d)-bc\\big]Y=(s-d)y_0+bz_0"],
+        ["Za $Z$ podobno seštejeva prvo enačbo, pomnoženo s $c$, in drugo, pomnoženo s $s-a$. Obe transformiranki dobiva z deljenjem z istim izrazom $D=(s-a)(s-d)-bc$, kjer je $D\\ne0$.","Y=\\frac{(s-d)y_0+bz_0}{D},\\qquad Z=\\frac{cy_0+(s-a)z_0}{D}"]
+      ]
+    },
     "intro": {
       "meaning": "Dve povezani enačbi rešiš skupaj. Pri gibanju tako hkrati poiščeš lego in hitrost.",
       "use": "Če se gibanje odziva na trenutno lego, potrebuješ obe količini hkrati. Z dvema povezanima enačbama lahko iz ene začetne lege in začetne hitrosti napoveš oboje za poljuben čas.",
