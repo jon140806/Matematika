@@ -11,18 +11,34 @@
   ],
   [
     [
-      "Za primer vzemi višino x ter premikajoči se meji a in 2a. Višina se pri istem x ne spreminja.",
-      "F(a)=\\int_a^{2a}x\\,dx,\\qquad \\partial_a x=0"
+      "Na teoretičnem kolokviju je pod integralom izraz $xy+f(y)$. Imenujva ga $g(x,y)$, da lahko z istim imenom zapiševa vse tri prispevke.",
+      "g(x,y)=xy+f(y),\\qquad F(y)=\\int_{u(y)}^{v(y)}g(x,y)\\,dx"
     ],
     [
-      "Zgornji rob prispeva višino krat hitrost zgornje meje, spodnjega odštej.",
-      "F'(a)=(2a)\\cdot2-a\\cdot1=4a-a=3a"
+      "Najprej poglejva, kako se višina spremeni pri istem $x$. Odvajava po $y$, zato se $xy$ odvede v $x$.",
+      "\\partial_y g(x,y)=x+f'(y)"
+    ],
+    [
+      "Na zgornjem robu v prvotni izraz namesto $x$ vstaviva $v(y)$. Višina na robu krat hitrost roba da prispevek, ki ga prištejeva.",
+      "g(v(y),y)v'(y)=[yv(y)+f(y)]v'(y)"
+    ],
+    [
+      "Na spodnjem robu vstaviva $u(y)$. Če se ta meja premakne v desno, odvzame del intervala, zato prispevek odštejeva.",
+      "-g(u(y),y)u'(y)=-[yu(y)+f(y)]u'(y)"
+    ],
+    [
+      "Seštejeva notranji odvod in oba robna prispevka. Iz robnih členov izpostaviva najprej $y$, nato še $f(y)$. Tako prepoznava odgovor (b).",
+      "F'(y)=\\int_{u(y)}^{v(y)}[x+f'(y)]\\,dx+y(vv'-uu')+f(y)(v'-u')"
     ]
   ],
   [
     [
-      "Za primer z argumenti a med 1 in 2 nadomesti eksponent z največjo možno vrednostjo.",
-      "1\\le a\\le2,\\quad x\\ge0\\quad\\Longrightarrow\\quad e^{-ax}\\le e^{-x}"
+      "Na poli moraš zapisati definicijo. Najprej si izbereš dovoljeno napako. Nato poiščeš isti rez za vse parametre. Razlika med celotnim integralom in delom do reza je ravno njegov rep.",
+      "\\forall\\varepsilon>0\\quad\\exists R>0\\quad\\forall b\\ge R\\quad\\forall y\\in J:\\quad\\left|\\int_b^\\infty f(x,y)\\,dx\\right|<\\varepsilon"
+    ],
+    [
+      "Poskusiva z družino eksponentnih funkcij. Parameter $a$ je med 1 in 2. Ko v eksponent vstaviva $a=1$, dobiva zgornjo mejo za vse funkcije v tej družini.",
+      "x\\ge0,\\quad 1\\le a\\le2\\quad\\Longrightarrow\\quad 0<e^{-ax}\\le e^{-x}"
     ],
     [
       "Začasno ustavi rep pri $T>b$ in ovrednoti obe meji.",
@@ -107,12 +123,16 @@
   ],
   [
     [
-      "Pri negativnem argumentu prestavi argument na pozitivno stran.",
-      "\\Gamma(x)=\\frac{\\Gamma(x+1)}x,\\quad x=-\\tfrac12"
+      "Integral neposredno določa gamo pri pozitivnem argumentu. Če je argument negativen in ni celo število, nama rekurzija omogoči, da ga vsakič povečava za ena. Zato jo obrneva.",
+      "\\Gamma(x+1)=x\\Gamma(x)\\quad\\Longrightarrow\\quad\\Gamma(x)=\\frac{\\Gamma(x+1)}{x}"
     ],
     [
-      "Seštej v števcu in deljenje z ulomkom zamenjaj z množenjem.",
-      "\\Gamma(-1/2)=\\frac{\\Gamma(-1/2+1)}{-1/2}=\\frac{\\sqrt\\pi}{-1/2}=-2\\sqrt\\pi"
+      "Korak ponavljava toliko časa, da prideva do pozitivnega argumenta. Pri vsaki ponovitvi se v imenovalcu pojavi trenutni argument. To je iskani predpis na poli.",
+      "\\Gamma(x)=\\frac{\\Gamma(x+n)}{x(x+1)\\cdots(x+n-1)},\\qquad x+n>0"
+    ],
+    [
+      "Pri $x=-1/2$ zadošča že prvi korak. V števcu dobiva znano vrednost, deljenje z negativno polovico pa je množenje z $-2$. Pri ničli in negativnih celih številih bi v imenovalcu dobila nič.",
+      "\\Gamma(-1/2)=\\frac{\\Gamma(1/2)}{-1/2}=-2\\sqrt{\\pi}"
     ]
   ],
   [
@@ -127,15 +147,19 @@
   ],
   [
     [
-      "Vstavi oba argumenta v zvezo med beta in gama. V imenovalcu ju seštej.",
-      "B(3,\\tfrac12)=\\frac{\\Gamma(3)\\Gamma(1/2)}{\\Gamma(3+1/2)}=\\frac{2!\\sqrt\\pi}{\\Gamma(7/2)}"
+      "Pri beti najprej prepiševa oba argumenta v števec formule. V imenovalcu stoji gama njune vsote. Tri cele in ena polovica dajo sedem polovic.",
+      "B(3,\\tfrac12)=\\frac{\\Gamma(3)\\Gamma(1/2)}{\\Gamma(3+1/2)}=\\frac{\\Gamma(3)\\Gamma(1/2)}{\\Gamma(7/2)}"
     ],
     [
-      "V imenovalcu trikrat uporabi rekurzijo za gama.",
-      "\\Gamma(7/2)=\\tfrac52\\cdot\\tfrac32\\cdot\\tfrac12\\Gamma(1/2)=\\tfrac{15}{8}\\sqrt\\pi"
+      "V števcu sta znani vrednosti. Pri pozitivnem celem argumentu gama pomeni fakulteto eno manjšega števila.",
+      "\\Gamma(3)=(3-1)!=2,\\qquad\\Gamma(1/2)=\\sqrt\\pi"
     ],
     [
-      "Pokrajšaj koren in obrni ulomek v imenovalcu.",
+      "Imenovalec zmanjšujeva po ena, dokler tudi tu ne prideva do ene polovice. Na vsakem koraku spredaj ostane novi, za ena manjši argument.",
+      "\\Gamma(7/2)=\\tfrac52\\Gamma(5/2)=\\tfrac52\\cdot\\tfrac32\\Gamma(3/2)=\\tfrac52\\cdot\\tfrac32\\cdot\\tfrac12\\sqrt\\pi=\\tfrac{15}{8}\\sqrt\\pi"
+    ],
+    [
+      "Vstaviva vrednosti. Isti koren je v števcu in imenovalcu, zato ga pokrajšava. Deljenje s petnajst osmin je množenje z osem petnajstin.",
       "B(3,\\tfrac12)=\\frac{2\\sqrt\\pi}{(15/8)\\sqrt\\pi}=2\\cdot\\frac8{15}=\\frac{16}{15}"
     ]
   ],
@@ -171,11 +195,19 @@
   ],
   [
     [
-      "Začni s tretjim odvodom, ki ga dobiš s ponavljanjem pravila za prvi odvod.",
-      "\\mathcal L(f''')=s^3F-s^2f(0)-sf'(0)-f''(0)"
+      "Začniva pri enem odvodu. Njegova transformiranka je transformiranka prvotne funkcije, pomnožena s $s$, zmanjšana za vrednost te funkcije na začetku.",
+      "F(s)=\\mathcal L(f)(s),\\qquad\\mathcal L(f')=sF(s)-f(0)"
     ],
     [
-      "Uporabi pravilo še enkrat. Pomnoži vsak člen s s in odštej tretji odvod pri ničli.",
+      "Zdaj za prvotno funkcijo vzameva $f'$. Celotno prejšnjo vrstico pomnoživa s $s$ in odštejeva novi začetni podatek.",
+      "\\mathcal L(f'')=s[sF-f(0)]-f'(0)=s^2F-sf(0)-f'(0)"
+    ],
+    [
+      "Ponoviva za tretji odvod. Vsak obstoječi člen pridobi faktor $s$, na koncu pa dodava začetni podatek drugega odvoda z minusom.",
+      "\\mathcal L(f''')=s\\mathcal L(f'')-f''(0)=s^3F-s^2f(0)-sf'(0)-f''(0)"
+    ],
+    [
+      "Še zadnjič ponoviva isto pravilo. Pri $F$ dobiva četrto potenco, pri zaporednih začetnih podatkih pa potence od tri do nič. To je odgovor (d).",
       "\\mathcal L(f^{(4)})=s\\mathcal L(f''')-f'''(0)=s^4F-s^3f(0)-s^2f'(0)-sf''(0)-f'''(0)"
     ]
   ],
@@ -353,16 +385,16 @@
   ],
   [
     [
-      "Pri regularni točki vstavi navadno vrsto v primer y′ = y in izenači koeficiente enakih potenc.",
-      "(n+1)a_{n+1}=a_n\\quad\\Longrightarrow\\quad a_{n+1}=\\frac{a_n}{n+1}"
+      "Pri navadni točki začneva s potenčno vrsto. Če je točka šibko singularna, vodilne potence še ne poznava. Zato dopustiva neznan eksponent $r$.",
+      "y(x)=x^r(a_0+a_1x+a_2x^2+\\cdots),\\qquad a_0\\ne0"
     ],
     [
-      "Začetna vrednost izbere prvo število v rekurziji. Pri $x=0$ ostane samo konstantni člen.",
-      "y(0)=a_0,\\qquad a_1=a_0,\\quad a_2=\\tfrac12a_0"
+      "Pomnoživa $x^r$ z vsakim členom oklepaja. Prvi neničelni člen določa obnašanje blizu ničle. Na teoretični poli zadošča zapis tega nastavka.",
+      "y(x)=\\sum_{n=0}^{\\infty}a_n x^{n+r}=a_0 x^r+a_1x^{r+1}+a_2x^{r+2}+\\cdots"
     ],
     [
-      "Pri enačbi s singularno točko poskusi vodilno potenco. Za prikazano Eulerjevo enačbo tako najdeš začetna eksponenta.",
-      "x^2y''+xy'-4y=0,\\quad y=x^r\\quad\\Longrightarrow\\quad [r(r-1)+r-4]x^r=0\\quad\\Longrightarrow\\quad r=\\pm2"
+      "Če naloga zahteva tudi $r$, primerjava najnižjo potenco po vstavitvi v enačbo. Na primer pri Eulerjevi enačbi vse tri prispevke k tej potenci dobiva iz vodilnega člena.",
+      "x^2y''+xy'-4y=0\\quad\\Longrightarrow\\quad a_0[r(r-1)+r-4]=0\\quad\\Longrightarrow\\quad r=\\pm2"
     ]
   ],
   [

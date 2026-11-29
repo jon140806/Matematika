@@ -50,25 +50,13 @@ def worked_rows(rows):
     return [[math_text(reason),worked_formula(tex)] for reason,tex in rows]
 
 
-def exercise_steps(rows):
-    steps=[]
-    for action,reason,tex,*options in rows:
-        step=dict(action=math_text(action),reason=math_text(reason),equation=worked_formula(tex))
-        if options and isinstance(options[-1],dict):
-            note=options.pop()
-            if note.get("condition"):
-                step["condition"]=True
-            if "detail" in note:
-                if not steps:
-                    raise ValueError("An optional explanation must follow a calculation step")
-                step["detail"]=math_text(note["detail"])
-            if "flow" in note:
-                if len(note["flow"])<2:
-                    raise ValueError(f"Missing transition in {action}")
-                step["flow"]=list(map(math_text,note["flow"]))
-        if options:
-            step["visual"],=options
-        steps.append(step)
+def exercise_steps(groups):
+    steps = []
+    for group in groups:
+        if not group["lines"]:
+            raise ValueError(f"Empty exercise step: {group['title']}")
+        lines = [[math_text(reason), worked_formula(tex)] for reason, tex in group["lines"]]
+        steps.append({**group, "title": math_text(group["title"]), "lines": lines})
     return steps
 
 
@@ -218,7 +206,15 @@ lessons=[]
 for lesson in lesson_topics:
     topic=theory[lesson["plot"]]
     lesson["title"]=topic["title"]
-    lesson["intuition"]=list(map(math_text,topic["intuition"]))
+    lesson["intro"]={key:math_text(topic["intro"][key]) for key in ("meaning","use","recognize")}
+    situation,calculation,outcome=topic["intro"]["example"]
+    lesson["example"]=[math_text(situation),worked_formula(calculation),math_text(outcome)]
+    lesson["goal"]=math_text(topic["goal"])
+    lesson["given"]=worked_formula(topic["given"])
+    lesson["story"]=worked_rows(topic["story"])
+    lesson["resultRow"]=topic["resultRow"]
+    if not 0 <= lesson["resultRow"] < len(lesson["story"]):
+        raise ValueError(f"Missing result in {lesson['title']}")
     lesson["reading"]=topic["reading"]
     if lesson["reading"] and lesson["reading"][0] not in sources:
         raise ValueError(f"Missing lecture PDF: {lesson['reading'][0]}")
@@ -227,27 +223,19 @@ for lesson in lesson_topics:
     lesson["pattern"]=worked_formula(topic["pattern"])
     lesson["recognition"]=math_text(topic["recognition"])
     lesson["computeRules"]=[[math_text(when),worked_formula(rule)] for when,rule in topic["computeRules"]]
-    if "calculation" in topic:
-        lesson["quickCalc"]=math_text(topic["calculation"])
-    for key in ("definition","conditions","symbols","use"):
+    for key in ("definition","conditions","symbols"):
         lesson[key]=math_text(topic[key])
-    lesson["stepConditions"]=list(map(math_text,topic["stepConditions"]))
-    if len(lesson["stepConditions"])!=len(topic["steps"]):
-        raise ValueError(f"Missing conditions in {lesson['title']}")
-    lesson["steps"]=[]
-    for title,explanation,tex,graph,*details in topic["steps"]:
-        step=[title,math_text(explanation),worked_formula(tex),math_text(graph)]
-        if details:
-            rows,=details
-            step.append([[math_text(reason),worked_formula(formula)] for reason,formula in rows])
-        lesson["steps"].append(step)
-    if len(lesson["steps"])!=3:
+    lesson["observations"]=[math_text(step[3]) for step in topic["steps"]]
+    if len(lesson["observations"])!=3:
         raise ValueError(f"Missing illustration stage for {lesson['plot']}")
     if lesson["plot"]=="leib":
-        lesson["steps"][-1][2]=leibniz["general"]
         lesson["cases"]=[[label,worked_formula(tex)] for label,tex in topic["cases"]]
     lessons.append(lesson)
-html=read("shell.html").replace("/*STYLE*/",read("style.css")).replace("/*DATA*/","const course="+literal(dict(lessons=lessons,exercises=exercises,drills=drills,cards=cards,days=days,papers=papers,extras=extras,sources=sources))+";").replace("/*PLOTS*/","\n".join(read(f) for f in ["graphKeys123.js","graphKeys456.js","plots.js","areaLab.js","plots12.js","plots34.js","plots56.js","vaje12.js","vaje34.js","vaje56.js","mini12.js","mini34.js","mini56.js"])).replace("/*APP*/",read("app.js"))
+table=theory["lap"]["table"]
+laplace=dict(pairs=[[name,worked_formula(tex),math_text("$"+domain+"$"),worked_rows(proof)] for name,tex,domain,proof in table["pairs"]],
+             rules=[[name,worked_formula(tex),math_text(note),worked_rows(proof)] for name,tex,note,proof in table["rules"]],
+             example=math_text(table["example"]))
+html=read("shell.html").replace("/*STYLE*/",read("style.css")).replace("/*DATA*/","const course="+literal(dict(laplace=laplace,lessons=lessons,exercises=exercises,drills=drills,cards=cards,days=days,papers=papers,extras=extras,sources=sources))+";").replace("/*PLOTS*/","\n".join(read(f) for f in ["graphKeys123.js","graphKeys456.js","plots.js","areaLab.js","exampleSketches.js","plots12.js","plots34.js","plots56.js","vaje12.js","vaje34.js","vaje56.js","mini12.js","mini34.js","mini56.js"])).replace("/*APP*/",read("app.js"))
 (root/"dist").mkdir(exist_ok=True)
 (root/"dist/index.html").write_text(html,encoding="utf-8")
 print(f"{len(lessons)} lessons, {len(exercises)} exercises, {len(drills)} drills, {len(cards)} cards")

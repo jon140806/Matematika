@@ -19,41 +19,46 @@
         ]
       ],
       "worked": [
-        [
-          "Odvajaj vsebino oklepaja",
-          "Integrand in njegova odvoda po $y$ so polinomi, zato so zvezni pri vseh $x,y$. Meji sta stalni in končni. Odvoda lahko preneseš pod integral. Pri odvajanju po $y$ je $x$ fiksen.",
-          "\\partial_y(x^2+3y)=0+3=3",
-          {
-            "condition": true
-          }
-        ],
-        [
-          "Odvajaj kvadrat",
-          "Uporabi pravilo za kvadrat in pomnoži z dobljenim notranjim odvodom.",
-          "\\partial_y(x^2+3y)^2=2(x^2+3y)\\cdot3=6x^2+18y",
-          {
-            "flow": [
-              "oklepaj",
-              "odvod kvadrata",
-              "pomnoži s $3$"
+        {
+          "title": "Kaj se pri odvajanju po $y$ spremeni?",
+          "lines": [
+            [
+              "Meji sta stalni, izraz pod integralom je polinom. Zato lahko odvajava pod integralom.",
+              "F'(y)=\\int_0^2\\partial_y\\!\\left((x^2+3y)^2\\right)\\,dx"
+            ],
+            [
+              "Pri odvajanju po $y$ je $x$ konstanta. Odvajava najprej notranji oklepaj.",
+              "\\partial_y(x^2+3y)=0+3=3"
+            ],
+            [
+              "Odvod kvadrata je dvakrat oklepaj krat notranji odvod.",
+              "\\partial_y(x^2+3y)^2=2(x^2+3y)\\cdot3=6x^2+18y"
             ]
-          }
-        ],
-        [
-          "Integriraj po x",
-          "Meji ostaneta 0 in 2. Med integriranjem je $y$ konstanta.",
-          "F'(y)=\\int_0^2(6x^2+18y)\\,dx=[2x^3+18yx]_0^2"
-        ],
-        [
-          "Vstavi obe meji",
-          "Pri zgornji meji vstavi $x=2$ v oba člena, nato odštej vrednost pri ničli.",
-          "F'(y)=(2\\cdot2^3+18y\\cdot2)-(0+0)=16+36y"
-        ],
-        [
-          "Odvajaj še enkrat",
-          "Prvi odvod je že izražen samo z $y$, zato odvajaj dobljeno premico.",
-          "F''(y)=\\frac{d}{dy}(16+36y)=0+36=36"
-        ]
+          ],
+          "condition": true
+        },
+        {
+          "title": "Koliko znaša prvi odvod integrala?",
+          "lines": [
+            [
+              "Zdaj integrirava po $x$. Pri tem je $y$ konstanta.",
+              "F'(y)=\\int_0^2(6x^2+18y)\\,dx=[2x^3+18yx]_0^2"
+            ],
+            [
+              "Vstaviva zgornjo mejo $2$ in odštejeva vrednost pri $0$.",
+              "F'(y)=(2\\cdot2^3+18y\\cdot2)-(0+0)=16+36y"
+            ]
+          ]
+        },
+        {
+          "title": "Še drugi odvod",
+          "lines": [
+            [
+              "Za drugi odvod odvajava dobljeni izraz po $y$.",
+              "F''(y)=\\frac{d}{dy}(16+36y)=0+36=36"
+            ]
+          ]
+        }
       ],
       "quiz": [
         "Katera sta prvi in drugi odvod?",
@@ -81,36 +86,42 @@
         ]
       ],
       "worked": [
-        [
-          "Vstavi argumenta",
-          "Zveza velja za pozitivna argumenta. Tukaj sta to $2$ in $n+1/2$ (torej $n>-1/2$). V imenovalcu ju seštej.",
-          "B(2,n+\\tfrac12)=\\frac{\\Gamma(2)\\Gamma(n+\\tfrac12)}{\\Gamma(2+n+\\tfrac12)}=\\frac{\\Gamma(2)\\Gamma(n+\\tfrac12)}{\\Gamma(n+\\tfrac52)}",
-          {
-            "condition": true
-          }
-        ],
-        [
-          "Znižaj imenovalec dvakrat",
-          "Vsakič od argumenta odštej 1 in ta manjši argument napiši kot faktor pred gama funkcijo.",
-          "\\Gamma(n+\\tfrac52)=(n+\\tfrac32)\\Gamma(n+\\tfrac32)=(n+\\tfrac32)(n+\\tfrac12)\\Gamma(n+\\tfrac12)",
-          {
-            "flow": [
-              "$n+5/2$",
-              "$n+3/2$",
-              "$n+1/2$"
+        {
+          "title": "Od beta funkcije do gama funkcij",
+          "lines": [
+            [
+              "Pri $n>-1/2$ sta argumenta pozitivna. V imenovalcu gama funkcije ju seštejeva.",
+              "B(2,n+\\tfrac12)=\\frac{\\Gamma(2)\\Gamma(n+\\tfrac12)}{\\Gamma(2+n+\\tfrac12)}=\\frac{\\Gamma(2)\\Gamma(n+\\tfrac12)}{\\Gamma(n+\\tfrac52)}"
             ]
-          }
-        ],
-        [
-          "Pokrajšaj skupni faktor",
-          "V števcu je $\\Gamma(2)=1!=1$, druga gama funkcija pa se pojavi tudi v imenovalcu.",
-          "B(2,n+\\tfrac12)=\\frac{\\Gamma(n+\\tfrac12)}{(n+\\tfrac32)(n+\\tfrac12)\\Gamma(n+\\tfrac12)}=\\frac1{(n+\\tfrac32)(n+\\tfrac12)}"
-        ],
-        [
-          "Odpravi polovici v imenovalcu",
-          "Vsak oklepaj zapiši kot ulomek z imenovalcem 2. Njuna imenovalca skupaj prispevata faktor 4 v števec.",
-          "B(2,n+\\tfrac12)=\\frac1{[(2n+3)/2][(2n+1)/2]}=\\frac4{(2n+3)(2n+1)}"
-        ]
+          ],
+          "condition": true
+        },
+        {
+          "title": "Zakaj imenovalec znižava dvakrat?",
+          "lines": [
+            [
+              "Imenovalec ima za dve večji argument kot števec. Pravilo za gama funkcijo bova uporabila dvakrat.",
+              "\\left(n+\\tfrac52\\right)-\\left(n+\\tfrac12\\right)=2,\\qquad\\Gamma(z+1)=z\\Gamma(z)"
+            ],
+            [
+              "Pri vsakem koraku pred gama funkcijo zapiševa za ena zmanjšani argument.",
+              "\\Gamma(n+\\tfrac52)=(n+\\tfrac32)\\Gamma(n+\\tfrac32)=(n+\\tfrac32)(n+\\tfrac12)\\Gamma(n+\\tfrac12)"
+            ],
+            [
+              "Ker je $\\Gamma(2)=1$, v števcu ostane samo gama funkcija, ki se pokrajša.",
+              "B(2,n+\\tfrac12)=\\frac{\\Gamma(n+\\tfrac12)}{(n+\\tfrac32)(n+\\tfrac12)\\Gamma(n+\\tfrac12)}=\\frac1{(n+\\tfrac32)(n+\\tfrac12)}"
+            ]
+          ]
+        },
+        {
+          "title": "Kako odpraviva polovici?",
+          "lines": [
+            [
+              "Oba oklepaja zapiševa s skupnim imenovalcem $2$. Dve dvojki data $4$.",
+              "B(2,n+\\tfrac12)=\\frac1{[(2n+3)/2][(2n+1)/2]}=\\frac4{(2n+3)(2n+1)}"
+            ]
+          ]
+        }
       ],
       "quiz": [
         "Kateri izraz je enak dani funkciji beta?",

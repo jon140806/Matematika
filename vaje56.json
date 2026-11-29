@@ -17,27 +17,38 @@
       "$(-1/3,1/3)$"
     ],
     "worked": [
-      [
-        "Sestavi količnik",
-        "Pri $x=0$ vsi členi izginejo. Pri neničelnem $x$ pokrajšaj potence v kvocientu.",
-        "|a_{n+1}/a_n|=|x|(3^n+n)/(3^{n+1}+n+1)",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Določi notranjost intervala",
-        "Deli s $3^n$. Ker $n/3^n$ teži k nič, v imenovalcu ostane 3.",
-        "L=|x|\\lim_{n\\to\\infty}\\frac{1+n/3^n}{3+(n+1)/3^n}=|x|/3"
-      ],
-      [
-        "Preveri obe krajišči",
-        "Pogoj $L<1$ da notranjost. Pri obeh krajiščih velikosti členov težijo k ena. Zunaj intervala je $L>1$.",
-        "|x|<3,\\qquad |a_n(\\pm3)|=\\frac1{1+n/3^n}\\to1",
-        {
-          "condition": true
-        }
-      ]
+      {
+        "title": "Katero mejo da kvocientni kriterij?",
+        "lines": [
+          [
+            "Za naslednji člen povsod zamenjava $n$ z $n+1$.",
+            "a_{n+1}=\\frac{(-1)^{n+1}x^{n+1}}{3^{n+1}+n+1}"
+          ],
+          [
+            "Pri $x=0$ so vsi členi nič. Sicer sestaviva količnik in pokrajšava potence.",
+            "|a_{n+1}/a_n|=|x|(3^n+n)/(3^{n+1}+n+1)"
+          ],
+          [
+            "Števec in imenovalec deliva s $3^n$. Deleža z $n/3^n$ izgineta.",
+            "L=|x|\\lim_{n\\to\\infty}\\frac{1+n/3^n}{3+(n+1)/3^n}=|x|/3"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Ali krajišči pripadata intervalu?",
+        "lines": [
+          [
+            "V notranjosti je limita manjša od ena, zunaj večja. Na obeh robovih velikost člena gre proti ena.",
+            "|x|<3,\\qquad |a_n(\\pm3)|=\\frac1{1+n/3^n}\\to1"
+          ],
+          [
+            "Ker na robovih člen ne gre proti nič, oba izločiva.",
+            "R=3,\\qquad x\\in(-3,3)"
+          ]
+        ],
+        "condition": true
+      }
     ],
     "rules": [
       [
@@ -66,27 +77,38 @@
       "$[-2,2]$"
     ],
     "worked": [
-      [
-        "Sestavi količnik",
-        "Pri $x=0$ vsi členi izginejo. Sicer je naslednji člen dobil faktor $2x$ v števcu.",
-        "|a_{n+1}/a_n|=2|x|\\frac{n^2-1}{(n+1)^2-1}",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Določi notranjost intervala",
-        "Deli števec in imenovalec z $n^2$. Kvocientni kriterij zagotovi absolutno konvergenco za $L<1$, divergenco za $L>1$.",
-        "L=2|x|\\lim_{n\\to\\infty}\\frac{1-1/n^2}{1+2/n}=2|x|,\\quad L<1\\iff |x|<1/2"
-      ],
-      [
-        "Preveri obe krajišči",
-        "Pri obeh krajiščih se potence dvojke pokrajšajo. Primerjava s konvergentno vrsto $1/n^2$ pokaže absolutno konvergenco tudi tu.",
-        "|a_n(\\pm1/2)|=\\frac1{2(n^2-1)},\\quad\\lim_{n\\to\\infty}\\frac{|a_n|}{1/n^2}=\\tfrac12",
-        {
-          "condition": true
-        }
-      ]
+      {
+        "title": "Kakšen polmer da količnik?",
+        "lines": [
+          [
+            "Pri $x=0$ so vsi členi nič. Sicer v količniku ostane faktor $2x$.",
+            "|a_{n+1}/a_n|=2|x|\\frac{n^2-1}{(n+1)^2-1}"
+          ],
+          [
+            "Deliva z $n^2$. Limita $2|x|$ mora biti za absolutno konvergenco manjša od ena.",
+            "L=2|x|\\lim_{n\\to\\infty}\\frac{1-1/n^2}{1+2/n}=2|x|,\\quad L<1\\iff |x|<1/2"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kaj pokažeta krajišči?",
+        "lines": [
+          [
+            "Na obeh robovih v absolutni vrednosti ostane isti faktor $1/2$.",
+            "2^{n-1}\\left|\\pm\\tfrac12\\right|^n=\\frac{2^{n-1}}{2^n}=\\frac12"
+          ],
+          [
+            "Robna člena primerjava z $1/n^2$. Količnik gre proti pozitivni konstanti.",
+            "|a_n(\\pm1/2)|=\\frac1{2(n^2-1)},\\quad\\lim_{n\\to\\infty}\\frac{|a_n|}{1/n^2}=\\tfrac12"
+          ],
+          [
+            "Obe robni vrsti konvergirata absolutno, zato obe krajišči vključiva.",
+            "R=\\tfrac12,\\qquad x\\in[-\\tfrac12,\\tfrac12]"
+          ]
+        ],
+        "condition": true
+      }
     ],
     "rules": [
       [
@@ -115,27 +137,38 @@
       "$[-1/2,1/2]$"
     ],
     "worked": [
-      [
-        "Sestavi količnik",
-        "Pri $x=0$ so vsi členi nič. Sicer pokrajšaj sosednja člena: zaradi skoka eksponenta za dve ostane $x^2$.",
-        "|a_{n+1}/a_n|=2x^2\\frac{n^2+1}{(n+1)^2+1}",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Določi notranjost intervala",
-        "Deli z $n^2$ in vzemi limito. Pri $L>1$ vrsta divergira.",
-        "L=2x^2\\lim_{n\\to\\infty}\\frac{1+1/n^2}{1+2/n+2/n^2}=2x^2,\\quad L<1\\iff |x|<1/\\sqrt2"
-      ],
-      [
-        "Preveri obe krajišči",
-        "Pri obeh krajiščih je $2x^2=1$, zato člene omejuje konvergentna p-vrsta.",
-        "a_n(\\pm1/\\sqrt2)=\\frac1{n^2+1}\\le\\frac1{n^2}",
-        {
-          "condition": true
-        }
-      ]
+      {
+        "title": "Zakaj v količniku ostane $x^2$?",
+        "lines": [
+          [
+            "Števec zapiševa kot eno potenco z osnovo $2x^2$.",
+            "2^nx^{2n}=(2x^2)^n"
+          ],
+          [
+            "Pri $x=0$ so členi nič. Sicer v količniku ostane ena kopija $2x^2$.",
+            "|a_{n+1}/a_n|=2x^2\\frac{n^2+1}{(n+1)^2+1}"
+          ],
+          [
+            "Deliva z $n^2$ in primerjava limito z ena. Nad ena vrsta divergira.",
+            "L=2x^2\\lim_{n\\to\\infty}\\frac{1+1/n^2}{1+2/n+2/n^2}=2x^2,\\quad L<1\\iff |x|<1/\\sqrt2"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kaj se zgodi na krajiščih?",
+        "lines": [
+          [
+            "Na robovih je $2x^2=1$. Člene zato omejuje konvergentna vrsta $1/n^2$.",
+            "a_n(\\pm1/\\sqrt2)=\\frac1{n^2+1}\\le\\frac1{n^2}"
+          ],
+          [
+            "Ker oba robova vključiva, je končni interval zaprt.",
+            "R=\\frac1{\\sqrt2},\\qquad x\\in[-1/\\sqrt2,1/\\sqrt2]"
+          ]
+        ],
+        "condition": true
+      }
     ],
     "rules": [
       [
@@ -164,27 +197,38 @@
       "$1/(1-x)$"
     ],
     "worked": [
-      [
-        "Zapiši geometrijsko vsoto",
-        "Za $|x|<1$ vrsta konvergira in jo znotraj polmera smemo odvajati členoma.",
-        "H=x+x^2+\\cdots=x/(1-x)",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Odvajaj obe strani",
-        "Odvod člena $x^{n+1}$ da $(n+1)x^n$. Desno uporabi pravilo za količnik.",
-        "H^\\prime=\\sum_{n=0}^\\infty(n+1)x^n=\\frac{1-x+x}{(1-x)^2}=\\frac1{(1-x)^2}"
-      ],
-      [
-        "Preveri robova in zunanjost",
-        "Pri $|x|\\ge1$ velikosti členov rastejo. Vrsta tam divergira.",
-        "|(n+1)x^n|\\ge n+1",
-        {
-          "condition": true
-        }
-      ]
+      {
+        "title": "Kako iz geometrijske vrste dobiva $n+1$?",
+        "lines": [
+          [
+            "Za člen $(n+1)x^n$ potrebujeva odvod $x^{n+1}$. Zato začniva z geometrijsko vrsto pri potenci $1$.",
+            "(x^{n+1})'=(n+1)x^n,\\qquad \\sum_{n=0}^\\infty x^{n+1}=x+x^2+x^3+\\cdots"
+          ],
+          [
+            "Za $|x|<1$ to vrsto lahko odvajava členoma.",
+            "H=x+x^2+\\cdots=x/(1-x)"
+          ],
+          [
+            "Odvajava tudi desno stran s pravilom za količnik.",
+            "H^\\prime=\\sum_{n=0}^\\infty(n+1)x^n=\\frac{1-x+x}{(1-x)^2}=\\frac1{(1-x)^2}"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kje vsota velja?",
+        "lines": [
+          [
+            "Če je $|x|\\ge1$, se členi ne približujejo nič.",
+            "|(n+1)x^n|\\ge n+1"
+          ],
+          [
+            "Dobljena vsota zato velja samo na odprtem intervalu.",
+            "S(x)=\\frac1{(1-x)^2},\\qquad -1<x<1"
+          ]
+        ],
+        "condition": true
+      }
     ],
     "rules": [
       [
@@ -213,24 +257,37 @@
       "$(1+x)/(1-x)^3$"
     ],
     "worked": [
-      [
-        "Vzemi rezultat iz 6b",
-        "Za $|x|<1$ ga smemo odvajati členoma. Pri $|x|\\ge1$ členi nove vrste po velikosti dosežejo vsaj $n^2$, zato tam divergira.",
-        "G=\\sum_{n=1}^\\infty nx^n=x(1-x)^{-2}",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Odvajaj produkt",
-        "Odvajaj prvi faktor, nato drugega. Razširi na skupni imenovalec.",
-        "G^\\prime=(1-x)^{-2}+2x(1-x)^{-3}=(1-x+2x)/(1-x)^3"
-      ],
-      [
-        "Vrni potenco x",
-        "Odvod zniža eksponent za ena. Pomnoži ga z $x$.",
-        "xG^\\prime=\\sum_{n=1}^\\infty n^2x^n=\\frac{x(1+x)}{(1-x)^3}"
-      ]
+      {
+        "title": "Kako izračunava še en faktor $n$?",
+        "lines": [
+          [
+            "Najprej odvajava geometrijsko vrsto in pomnoživa z $x$. Tako dobiva prvi faktor $n$.",
+            "\\sum_{n=1}^\\infty nx^n=x\\frac{d}{dx}\\frac1{1-x}=\\frac{x}{(1-x)^2}"
+          ],
+          [
+            "Pri $|x|<1$ smeva dobljeno vrsto ponovno odvajati členoma.",
+            "G=\\sum_{n=1}^\\infty nx^n=x(1-x)^{-2}"
+          ],
+          [
+            "Desno uporabiva pravilo za odvod produkta in ulomka združiva.",
+            "G^\\prime=(1-x)^{-2}+2x(1-x)^{-3}=(1-x+2x)/(1-x)^3"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Zakaj morava na koncu pomnožiti z $x$?",
+        "lines": [
+          [
+            "Odvod je dal še en $n$, eksponent pa znižal. Zato pomnoživa z $x$.",
+            "xG^\\prime=\\sum_{n=1}^\\infty n^2x^n=\\frac{x(1+x)}{(1-x)^3}"
+          ],
+          [
+            "Pri $|x|\\ge1$ je velikost člena vsaj $n^2$, zato robova in zunanjost odpadejo.",
+            "-1<x<1"
+          ]
+        ]
+      }
     ],
     "rules": [
       [
@@ -259,32 +316,43 @@
       "$\\ln(1+x)$"
     ],
     "worked": [
-      [
-        "Zapiši geometrijsko vsoto",
-        "Na odseku med 0 in $x$ je absolutna vrednost $t$ največ $|x|<1$. Geometrijska vrsta tam konvergira enakomerno, zato smemo integrirati členoma.",
-        "\\sum_{k=0}^\\infty t^k=1/(1-t)",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Integriraj člene",
-        "Vsak člen da potenco, deljeno z njenim novim eksponentom. Zapiši $n=k+1$.",
-        "\\sum_{k=0}^\\infty\\int_0^x t^k\\,dt=\\sum_{k=0}^\\infty\\frac{x^{k+1}}{k+1}=\\sum_{n=1}^\\infty\\frac{x^n}{n}"
-      ],
-      [
-        "Ovrednoti desno stran",
-        "Minus nastane zaradi odvoda $1-t$. Pri spodnji meji je logaritem nič.",
-        "\\int_0^x\\frac{dt}{1-t}=[-\\ln(1-t)]_0^x=-\\ln(1-x)"
-      ],
-      [
-        "Preveri krajišči",
-        "Pri $x=1$ nastane harmonična vrsta. Pri $x=-1$ dobiš alternirajočo harmonično vrsto. Njen seštevek poda znani razvoj logaritma pri 1 (ITFR-04, str. 7). Zunaj polmera členi ne težijo k nič.",
-        "S(-1)=-\\ln(1+1)=-\\ln2,\\qquad S(x)=-\\ln(1-x),\\quad -1\\le x<1",
-        {
-          "condition": true
-        }
-      ]
+      {
+        "title": "Katera operacija da imenovalec $n$?",
+        "lines": [
+          [
+            "Pri $|x|<1$ geometrijska vrsta med $0$ in $x$ konvergira enakomerno. Zato lahko integrirava členoma.",
+            "\\sum_{k=0}^\\infty t^k=1/(1-t)"
+          ],
+          [
+            "Pri integriranju potenca dobi nov eksponent in isti faktor v imenovalcu. Pišiva $n=k+1$.",
+            "\\sum_{k=0}^\\infty\\int_0^x t^k\\,dt=\\sum_{k=0}^\\infty\\frac{x^{k+1}}{k+1}=\\sum_{n=1}^\\infty\\frac{x^n}{n}"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Od integrala do logaritma",
+        "lines": [
+          [
+            "Desno integrirava $1/(1-t)$. Zaradi odvoda $1-t$ nastane minus.",
+            "\\int_0^x\\frac{dt}{1-t}=[-\\ln(1-t)]_0^x=-\\ln(1-x)"
+          ]
+        ]
+      },
+      {
+        "title": "Kaj se zgodi na krajiščih?",
+        "lines": [
+          [
+            "Pri $x=-1$ so predznaki izmenični, velikosti pa padajo proti nič. Pri $x=1$ dobiva divergentno harmonično vrsto.",
+            "S(-1)=-1+\\tfrac12-\\tfrac13+\\cdots,\\qquad S(1)=1+\\tfrac12+\\tfrac13+\\cdots"
+          ],
+          [
+            "Na levem robu je vsota $-\\ln2$ po razvoju logaritma. Zunaj polmera členi ne gredo proti nič.",
+            "S(-1)=-\\ln(1+1)=-\\ln2,\\qquad S(x)=-\\ln(1-x),\\quad -1\\le x<1"
+          ]
+        ],
+        "condition": true
+      }
     ],
     "rules": [
       [
@@ -313,42 +381,51 @@
       "$2$"
     ],
     "worked": [
-      [
-        "Določi območje",
-        "Za $|x|\\le1$ so absolutne vrednosti omejene s konvergentno vrsto $1/n^2$. To da tudi enakomerno konvergenco in zveznost vsote na zaprtem intervalu. Pri $|x|>1$ limita količnika sosednjih členov preseže 1.",
-        "\\left|\\frac{x^n}{n(n+1)}\\right|\\le\\frac1{n^2}\\quad(|x|\\le1),\\qquad L=\\lim_{n\\to\\infty}|x|\\frac n{n+2}=|x|",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Razcepi imenovalec",
-        "Po pomnožitvi z $n(n+1)$ dobiš identiteto $1=(n+1)-n$.",
-        "S=\\sum_{n=1}^\\infty \\frac{x^n}n-\\sum_{n=1}^\\infty\\frac{x^n}{n+1}"
-      ],
-      [
-        "Zamakni drugo vsoto",
-        "Pri $0<|x|<1$ lahko deliš z $x$. Nova vrsta se začne pri $k=2$, zato od znanega logaritma odštej prvi člen $x$.",
-        "\\sum_{n=1}^\\infty\\frac{x^n}{n+1}=\\frac1x\\sum_{k=2}^\\infty\\frac{x^k}k=\\frac{-\\ln(1-x)-x}{x}",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Odštej in vstavi posebni vrednosti",
-        "Pri ničli so vsi prvotni členi nič. V levi rob lahko zaradi zveznosti vstaviš $x=-1$.",
-        "S(x)=1+(1/x-1)\\ln(1-x),\\quad S(0)=0,\\quad S(-1)=1-2\\ln2"
-      ],
-      [
-        "Zapiši delno vsoto",
-        "Pri $x=1$ se v delni vsoti sosednja ulomka pokrajšata.",
-        "S_N=(1-1/2)+(1/2-1/3)+\\cdots+(1/N-1/(N+1))=1-1/(N+1)"
-      ],
-      [
-        "Pošlji indeks v neskončnost",
-        "Zadnji ulomek gre proti nič.",
-        "\\lim_{N\\to\\infty}S_N=1-0=1"
-      ]
+      {
+        "title": "Kje velja vsota?",
+        "lines": [
+          [
+            "Pri $|x|\\le1$ velja skupna meja $1/n^2$. Vsota je tam zvezna. Za $|x|>1$ količnik preseže ena v limiti.",
+            "\\left|\\frac{x^n}{n(n+1)}\\right|\\le\\frac1{n^2}\\quad(|x|\\le1),\\qquad L=\\lim_{n\\to\\infty}|x|\\frac n{n+2}=|x|"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kako iz imenovalca dobiva dve logaritemski vrsti?",
+        "lines": [
+          [
+            "Imenovalec razcepiva na sosednja ulomka. Na skupnem imenovalcu ostane $(n+1)-n=1$.",
+            "\\frac1n-\\frac1{n+1}=\\frac{(n+1)-n}{n(n+1)}=\\frac1{n(n+1)}"
+          ],
+          [
+            "Z razcepom dobiva razliko dveh vsot.",
+            "S=\\sum_{n=1}^\\infty \\frac{x^n}n-\\sum_{n=1}^\\infty\\frac{x^n}{n+1}"
+          ],
+          [
+            "Pri $0<|x|<1$ v drugi vsoti postaviva $k=n+1$. Logaritemski vrsti manjka njen prvi člen $x$.",
+            "\\sum_{n=1}^\\infty\\frac{x^n}{n+1}=\\frac1x\\sum_{k=2}^\\infty\\frac{x^k}k=\\frac{-\\ln(1-x)-x}{x}"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kaj dobiva pri ničli in na robovih?",
+        "lines": [
+          [
+            "Pri ničli so členi nič. Zaradi zveznosti lahko na levem robu vstaviva $x=-1$.",
+            "S(x)=1+(1/x-1)\\ln(1-x),\\quad S(0)=0,\\quad S(-1)=1-2\\ln2"
+          ],
+          [
+            "Pri $x=1$ napiševa delno vsoto. Sosednja ulomka se odštejeta.",
+            "S_N=(1-1/2)+(1/2-1/3)+\\cdots+(1/N-1/(N+1))=1-1/(N+1)"
+          ],
+          [
+            "Ko $N$ raste, je zadnji ulomek vedno manjši in gre proti nič.",
+            "\\lim_{N\\to\\infty}S_N=1-0=1"
+          ]
+        ]
+      }
     ],
     "rules": [
       [
@@ -377,24 +454,33 @@
       "$8$"
     ],
     "worked": [
-      [
-        "Preoblikuj člen",
-        "Izpostavi faktor 2. Ostane vrsta iz naloge 6b pri $x=1/2$.",
-        "n2^{1-n}=2n(1/2)^n"
-      ],
-      [
-        "Uporabi znano vrsto",
-        "Ker je $|1/2|<1$, vrsta iz 6b tu absolutno konvergira. Vstavi $x=1/2$.",
-        "\\sum_{n=1}^\\infty n(1/2)^n=\\frac{1/2}{(1-1/2)^2}=2",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Izračunaj vsoto",
-        "Prvotna vrsta ima še faktor 2 pred vsoto.",
-        "S=2\\cdot2=4"
-      ]
+      {
+        "title": "Kako prepoznava geometrijsko vrsto z utežjo $n$?",
+        "lines": [
+          [
+            "Zapiševa $2^{1-n}=2(1/2)^n$. Tako prepoznava vrednost $x=1/2$.",
+            "n2^{1-n}=2n(1/2)^n"
+          ]
+        ]
+      },
+      {
+        "title": "Vstaviva $x=1/2$",
+        "lines": [
+          [
+            "Z odvajanjem geometrijske vrste dobiva faktor $n$. Množenje z $x$ povrne prvotni eksponent.",
+            "\\sum_{n=1}^\\infty nx^n=x\\frac{d}{dx}\\frac{x}{1-x}=\\frac{x}{(1-x)^2}"
+          ],
+          [
+            "Vstaviva $x=1/2$. Ker je znotraj polmera, vrsta absolutno konvergira.",
+            "\\sum_{n=1}^\\infty n(1/2)^n=\\frac{1/2}{(1-1/2)^2}=2"
+          ],
+          [
+            "Ostane še faktor $2$, ki sva ga izpostavila na začetku.",
+            "S=2\\cdot2=4"
+          ]
+        ],
+        "condition": true
+      }
     ],
     "rules": [
       [
@@ -423,24 +509,33 @@
       "$4$"
     ],
     "worked": [
-      [
-        "Preoblikuj člen",
-        "Razcepi števec. Obe vrsti na desni konvergirata absolutno pri $|1/2|<1$, zato ju smemo odšteti.",
-        "S=2\\sum_{n=1}^\\infty n(1/2)^n-\\sum_{n=1}^\\infty(1/2)^n",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Uporabi znano vrsto",
-        "V prvo vsoto iz 6b vstavi $x=1/2$. Druga je geometrijska in se začne pri $n=1$.",
-        "\\sum_{n=1}^\\infty n(1/2)^n=\\frac{1/2}{(1-1/2)^2}=2,\\quad\\sum_{n=1}^\\infty(1/2)^n=\\frac{1/2}{1-1/2}=1"
-      ],
-      [
-        "Izračunaj vsoto",
-        "Vrni uteži iz razcepa števca in odštej.",
-        "S=2\\cdot2-1=3"
-      ]
+      {
+        "title": "Zakaj razdeliva števec $2n-1$?",
+        "lines": [
+          [
+            "Razdeliva števec na $2n$ in $-1$. Pri $x=1/2$ obe dobljeni vrsti konvergirata absolutno.",
+            "S=2\\sum_{n=1}^\\infty n(1/2)^n-\\sum_{n=1}^\\infty(1/2)^n"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Koliko prispevata posamezni vsoti?",
+        "lines": [
+          [
+            "Za vsoto s faktorjem $n$ geometrijsko vrsto odvajava in pomnoživa z $x$.",
+            "\\sum_{n=1}^\\infty nx^n=x\\frac{d}{dx}\\frac{x}{1-x}=\\frac{x}{(1-x)^2},\\qquad\\sum_{n=1}^\\infty x^n=\\frac{x}{1-x}"
+          ],
+          [
+            "V obe formuli vstaviva $x=1/2$. Druga vsota se začne pri $1$.",
+            "\\sum_{n=1}^\\infty n(1/2)^n=\\frac{1/2}{(1-1/2)^2}=2,\\quad\\sum_{n=1}^\\infty(1/2)^n=\\frac{1/2}{1-1/2}=1"
+          ],
+          [
+            "Prvo vsoto pomnoživa z $2$ in odštejeva drugo.",
+            "S=2\\cdot2-1=3"
+          ]
+        ]
+      }
     ],
     "rules": [
       [
@@ -469,24 +564,33 @@
       "$\\sqrt3\\pi/3$"
     ],
     "worked": [
-      [
-        "Preoblikuj člen",
-        "Izberi $x=1/\\sqrt3$, da bo $x^{2n}=3^{-n}$. Ker je $|x|<1$, razvoj arkus tangensa absolutno konvergira.",
-        "\\arctan x=\\sum_{n=0}^\\infty\\frac{(-1)^nx^{2n+1}}{2n+1}",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Uporabi znano vrsto",
-        "V razvoju imaš eno potenco preveč. Deli z neničelnim $x$.",
-        "\\frac{\\arctan x}{x}=\\sum_{n=0}^\\infty\\frac{(-1)^nx^{2n}}{2n+1}"
-      ],
-      [
-        "Izračunaj vsoto",
-        "Ker je tangens kota $\\pi/6$ enak $1/\\sqrt3$, lahko izračunaš obe vrednosti v ulomku.",
-        "S=\\frac{\\pi/6}{1/\\sqrt3}=\\frac{\\sqrt3\\pi}6"
-      ]
+      {
+        "title": "Kateri razvoj vsebuje lihe imenovalce?",
+        "lines": [
+          [
+            "Izmenični predznaki in imenovalci $2n+1$ spominjajo na razvoj arkus tangensa. Izbereva $x=1/\\sqrt3$, kar je znotraj polmera.",
+            "\\arctan x=\\sum_{n=0}^\\infty\\frac{(-1)^nx^{2n+1}}{2n+1}"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kako uskladiva tudi potenco števila 3?",
+        "lines": [
+          [
+            "V števcu razvoja je $x^{2n+1}$. Ena kopija $x$ je odveč.",
+            "x^{2n+1}=x(x^2)^n=\\frac1{\\sqrt3}\\left(\\frac13\\right)^n"
+          ],
+          [
+            "Celotno enačbo deliva z $x$, da v števcu ostane ravno $3^{-n}$.",
+            "\\frac{\\arctan x}{x}=\\sum_{n=0}^\\infty\\frac{(-1)^nx^{2n}}{2n+1}"
+          ],
+          [
+            "Ker je $\\tan(\\pi/6)=1/\\sqrt3$, lahko dobljeni ulomek izračunava.",
+            "S=\\frac{\\pi/6}{1/\\sqrt3}=\\frac{\\sqrt3\\pi}6"
+          ]
+        ]
+      }
     ],
     "rules": [
       [
@@ -515,29 +619,42 @@
       "$Ce^{-x^2}$"
     ],
     "worked": [
-      [
-        "Vstavi nastavek",
-        "Koeficient $2x$ je analitičen okoli ničle. Po odvajanju ima levi člen za eno nižjo potenco.",
-        "y=\\sum_{k=0}^\\infty a_kx^k,\\quad \\sum_{k=0}^\\infty(k+1)a_{k+1}x^k=2\\sum_{k=1}^\\infty a_{k-1}x^k",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Primerjaj koeficiente",
-        "Desna stran nima konstante, zato je $a_1=0$. Pri vsaki višji potenci primerjaj oba koeficienta.",
-        "(k+1)a_{k+1}=2a_{k-1},\\quad k\\ge1"
-      ],
-      [
-        "Izračunaj sode člene",
-        "Liha veja ostane nič. Za sodo vstavimo zaporedoma $k=1,3,5$.",
-        "a_2=a_0,\\quad a_4=a_2/2,\\quad a_6=a_4/3,\\quad a_{2m}=a_0/m!"
-      ],
-      [
-        "Prepoznaj funkcijo",
-        "Eksponentna vrsta konvergira za vsak $x^2$. Začetnega pogoja ni, zato $a_0=C$ ostane poljuben.",
-        "y=a_0(1+x^2+x^4/2!+\\cdots)=Ce^{x^2}"
-      ]
+      {
+        "title": "Kako primerjava enake potence $x$?",
+        "lines": [
+          [
+            "Ker je $2x$ polinom, lahko pri ničli zapiševa potenčno vrsto. Vstaviva jo v $y'=2xy$.",
+            "y=\\sum_{k=0}^\\infty a_kx^k,\\quad \\sum_{k=0}^\\infty(k+1)a_{k+1}x^k=2\\sum_{k=1}^\\infty a_{k-1}x^k"
+          ],
+          [
+            "Izpiševa prve člene. Na desni zaradi faktorja $x$ ni konstante, zato je levo $a_1=0$.",
+            "a_1+2a_2x+3a_3x^2+\\cdots=2a_0x+2a_1x^2+\\cdots"
+          ],
+          [
+            "Pri vsaki višji potenci izenačiva koeficienta na levi in desni.",
+            "(k+1)a_{k+1}=2a_{k-1},\\quad k\\ge1"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kaj dobiva iz sodih in lihih koeficientov?",
+        "lines": [
+          [
+            "Liha veja ostane nič. Za sodo vejo vstaviva $k=1,3,5$.",
+            "a_2=a_0,\\quad a_4=a_2/2,\\quad a_6=a_4/3,\\quad a_{2m}=a_0/m!"
+          ]
+        ]
+      },
+      {
+        "title": "Katero funkcijo sva razvila?",
+        "lines": [
+          [
+            "V oklepaju prepoznava $e^{x^2}$. Začetnega podatka ni, zato je $a_0=C$ poljuben.",
+            "y=a_0(1+x^2+x^4/2!+\\cdots)=Ce^{x^2}"
+          ]
+        ]
+      }
     ],
     "rules": [
       [
@@ -566,37 +683,47 @@
       "$x^3$"
     ],
     "worked": [
-      [
-        "Začni pri prostih koeficientih",
-        "Koeficient $1-x^2$ je na $(-1,1)$ neničeln, normalizirana koeficienta sta analitična okoli ničle. Uporabi potenčni nastavek predavanj.",
-        "y=\\sum_{m=0}^\\infty a_mx^m,\\quad a_0=A,\\quad a_1=B",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Vstavi stopnjo ena",
-        "V Legendrovi rekurziji se pri $n=1$ pokrajša faktor $m+2$. Pri $m=1$ zato dobiš $a_3=0$ in tudi vsi nadaljnji lihi koeficienti so nič.",
-        "a_{m+2}=-\\frac{(1-m)(m+2)}{(m+1)(m+2)}a_m=\\frac{m-1}{m+1}a_m"
-      ],
-      [
-        "Izračunaj sode člene",
-        "Vstavi $m=0,2,4$. Koeficient $-A/(2k-1)$ se po naslednjem koraku spremeni v $-A/(2k+1)$.",
-        "a_2=-A,\\quad a_4=a_2/3=-A/3,\\quad a_6=3a_4/5=-A/5"
-      ],
-      [
-        "Prepoznaj lihe potence v oklepaju",
-        "Iz sodih potenc po konstantnem členu izpostavi $x$. Razlika razvojev za oba logaritma vsebuje ravno lihe potence.",
-        "y=A[1-x(x+x^3/3+x^5/5+\\cdots)]+Bx,\\quad \\ln(1+x)-\\ln(1-x)=2(x+x^3/3+\\cdots)"
-      ],
-      [
-        "Vstavi logaritem",
-        "Oba razvoja veljata za $|x|<1$. Argumenta sta pozitivna, zato razliko logaritmov združiš.",
-        "y=A\\left(1-\\frac{x}{2}\\ln\\frac{1+x}{1-x}\\right)+Bx",
-        {
-          "condition": true
-        }
-      ]
+      {
+        "title": "Kako dobiva rekurzijo za to enačbo?",
+        "lines": [
+          [
+            "Pri $|x|<1$ je $1-x^2$ neničeln. Po deljenju so koeficienti analitični, zato zapiševa potenčno vrsto.",
+            "y=\\sum_{m=0}^\\infty a_mx^m,\\quad a_0=A,\\quad a_1=B"
+          ],
+          [
+            "Pri $x^m$ prispeva $y''$ koeficient $a_{m+2}$. Drugi členi prispevajo $a_m$.",
+            "(m+2)(m+1)a_{m+2}+\\big[-m(m-1)-2m+2\\big]a_m=0"
+          ],
+          [
+            "Razstaviva $m^2+m-2=(m-1)(m+2)$ in pokrajšava. Pri $m=1$ dobiva $a_3=0$, zato izginejo tudi naslednji lihi členi.",
+            "a_{m+2}=\\frac{(m-1)(m+2)}{(m+1)(m+2)}a_m=\\frac{m-1}{m+1}a_m"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kako se nadaljuje soda veja?",
+        "lines": [
+          [
+            "Za sode člene vstaviva $m=0,2,4$. Vzorcu v imenovalcu sledijo zaporedna liha števila.",
+            "a_2=-A,\\quad a_4=a_2/3=-A/3,\\quad a_6=3a_4/5=-A/5"
+          ]
+        ]
+      },
+      {
+        "title": "Kako vsoto zapiševa z logaritmom?",
+        "lines": [
+          [
+            "Iz sodih potenc izpostaviva $x$. V oklepaju ostanejo lihe potence iz razlike dveh logaritemskih vrst.",
+            "y=A[1-x(x+x^3/3+x^5/5+\\cdots)]+Bx,\\quad \\ln(1+x)-\\ln(1-x)=2(x+x^3/3+\\cdots)"
+          ],
+          [
+            "Pri $|x|<1$ oba razvoja veljata. Razliko logaritmov zapiševa kot logaritem količnika.",
+            "y=A\\left(1-\\frac{x}{2}\\ln\\frac{1+x}{1-x}\\right)+Bx"
+          ]
+        ],
+        "condition": true
+      }
     ],
     "rules": [
       [

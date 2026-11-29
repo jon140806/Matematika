@@ -78,3 +78,78 @@
 .intuitionLab{margin:12px 0 20px}.intuitionLab .explain{justify-content:center}.intuitionLab h3,.firstLook h3{font:600 1.18rem/1.35 var(--sans);margin:0 0 6px}.intuitionLab h3:not(:first-child){margin-top:18px}.labEquation,.quickCalc{background:#f1eef7;border-left:3px solid #9775b2;padding:10px 14px;line-height:1.65}.labCalculation p,.firstLook p{margin:6px 0 10px}.firstLook{margin-bottom:16px}.quickCalc{overflow-x:auto}.quickCalc b{display:block;font-size:.85rem;color:var(--plum)}.areaLab .drawing{margin:8px 0}.labResult{margin:8px 0 0}.areaLab .sliderbox{padding-top:5px}
 
 .computeRules>div{padding:9px 0;border-top:1px solid var(--border)}.computeRules p{margin:0 0 5px}.labCalculation .matching{color:#184e42;font-weight:600}.concept>.labEquation{margin:10px 0}.labCalculation .labEquation math{vertical-align:middle}
+
+.lessonName{justify-content:space-between}
+.lessonName a{font-size:.9rem;color:var(--plum);text-underline-offset:.2em}
+.lessonLinks{display:flex;flex-wrap:wrap;gap:6px 16px}
+.laplaceReference{margin-top:18px;padding:clamp(15px,3.5vw,48px);background:white;border:1px solid var(--border);border-radius:13px}
+.laplaceTable{max-width:83ch;margin-inline:auto;scroll-margin:16px}
+.derivation>.laplaceTable{max-width:73ch;margin-bottom:26px}
+.laplaceTable+.laplaceTable{margin-top:28px}
+.laplaceTable h3{font:500 clamp(21px,1.8vw,26px)/1.35 var(--serif)}
+.laplaceTable p{margin:6px 0 12px;font-size:.96rem}
+.laplaceTable table{width:100%;table-layout:fixed;border-collapse:collapse}
+.laplaceTable th,.laplaceTable td{padding:7px 9px;text-align:left;border-bottom:1px solid var(--border);vertical-align:middle}
+.laplaceTable thead th{background:var(--pale);color:#493268;font-size:.85rem}
+.laplaceTable th:first-child{width:24%}.laplaceTable th:nth-child(2){width:48%}
+.laplaceTable tbody th{font-weight:550;font-size:.92rem}
+.laplaceTable td:last-child{font-size:.9rem}
+.laplaceTable .calcLine{padding:1px 0;font-size:1rem}
+.laplaceTable p.tableExample{margin:12px 0 0}
+@media(max-width:650px){
+ .laplaceTable table,.laplaceTable tbody{display:block}
+ .laplaceTable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .laplaceTable tr{display:block;padding:8px 0;border-bottom:1px solid var(--border)}
+ .laplaceTable th:first-child,.laplaceTable td{display:block;width:100%;padding:2px 0;border:0}
+}
+.derivation{padding:clamp(18px,3.5vw,48px);border:1px solid var(--border);border-radius:13px;background:white}
+.theoryIntro{max-width:73ch;margin:0 auto 24px;padding-bottom:20px;border-bottom:1px solid var(--border);display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 18px;align-items:baseline}
+.theoryIntro dt{font-weight:600;color:var(--ink)}.theoryIntro dd{margin:0;line-height:1.55;overflow-wrap:break-word}
+.theoryExample{max-width:73ch;margin:0 auto 24px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.theoryExample h3{margin:0 0 8px;font:500 clamp(21px,1.8vw,26px)/1.35 var(--serif)}
+.exampleBody{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:center}
+.exampleText p,.storyGoal{line-height:1.6}.storyGoal{margin:5px 0}
+.exampleText .calcLine{margin:4px 0;padding:5px 0}.exampleText{min-width:0}
+.exampleSketch{width:100%;max-width:350px;height:auto;display:block;justify-self:center}
+.exampleSketch text{font:13px var(--sans)}
+.showProof{border:0;padding:4px 0;font-size:.85rem;color:var(--plum);text-decoration:underline;text-underline-offset:3px}
+.showProof[aria-expanded=true]{font-weight:600}
+.laplaceTable .proofRow[hidden]{display:none}
+.laplaceTable .proofRow td{padding:12px 16px}.proofLine{max-width:72ch;margin:0 auto 10px}
+.proofLine:last-child{margin-bottom:0}.laplaceTable .proofLine p{margin:0 0 5px}
+.laplaceTable .proofLine .calcLine{padding:6px 10px;border-left:2px solid var(--plum);background:var(--pale)}
+@media(max-width:760px){.exampleBody{grid-template-columns:minmax(0,1fr);gap:10px}.exampleSketch{max-width:300px}}
+.storyStart,.storyRow{max-width:73ch;margin-inline:auto}
+.storyStart{padding-bottom:16px;margin-bottom:20px;border-bottom:1px solid var(--border)}
+.storyStart h3,.graphText h3{margin:0;font:500 clamp(21px,1.8vw,26px)/1.35 var(--serif)}
+.storyStart .calcLine,.storyRow .calcLine{padding:9px 0 7px 1em;font-size:1.08rem;line-height:2.1}
+.storyStart .calcLine{margin-top:8px}
+.storyRow{padding-bottom:20px}
+.storyRow:last-child{padding-bottom:0}
+.storyRow p,.exerciseProcedure .explanationLine{line-height:1.7;font-size:1rem}
+.storyRow p,.storyStart h3,.exerciseProcedure .explanationLine,.graphText p{overflow-wrap:break-word;overflow-x:auto}
+.storyRow .calcLine{margin-top:7px;padding:9px 14px;border-left:3px solid var(--plum);border-radius:0 5px 5px 0;background:var(--pale);color:#493268}
+.storyRow.storyResult .calcLine{border-color:var(--green);background:#edf6f1;color:#204d3e}
+.exerciseProcedure li>.calcLine{width:100%;padding:9px 0;text-align:center;font-size:1.1rem;line-height:2.3;background:transparent}
+.graphLesson{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:start;margin:20px 0;border:1px solid var(--border);border-radius:13px;overflow:hidden;background:white}
+.graphText{padding:clamp(18px,2.4vw,34px)}
+.graphText label{display:block;margin-top:18px;font-size:.85rem;color:var(--muted)}
+.graphText select{max-width:100%;margin:3px 0 12px;padding:6px 10px;border:1px solid var(--border);border-radius:6px;background:white;color:var(--ink)}
+.graphText p{line-height:1.65}.graphText .boundaryKeys{margin-top:12px}
+.graphLesson .plot{align-self:stretch}.graphLesson .drawing{max-width:680px;margin:8px auto}.graphLesson .pointKey i{width:9px;height:9px;border-radius:50%}
+.lessonReference{margin:10px 0}.lessonReference .concept{border:0;padding:0}.lessonReference .computeRules{margin-bottom:15px}.lessonReference+.finish{margin-top:18px}
+.solution{margin-block:18px 12px}
+.solution .exerciseProcedure{max-width:78ch;margin-inline:auto}
+.exerciseProcedure ol>li{display:block;padding:18px 0 12px}
+.exerciseProcedure ol>li::before{content:none}
+.exerciseProcedure li>h3{font-size:1.08rem;margin:0 0 10px}
+.exerciseProcedure li>h3::before{content:counter(line) ". ";color:var(--plum)}
+.exerciseProcedure .stepFigure{margin:10px auto}
+@media(max-width:760px){
+ .graphLesson{grid-template-columns:minmax(0,1fr)}
+ .storyRow .calcLine,.exerciseProcedure li>.calcLine{font-size:1rem}
+ .derivation{padding:15px}.storyRow .calcLine{padding-inline:9px}
+}
+@media(max-width:540px){
+ .theoryIntro{display:block}.theoryIntro dt:not(:first-child){margin-top:10px}.theoryIntro dd{margin-top:2px}
+}

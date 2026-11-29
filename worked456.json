@@ -451,642 +451,705 @@
   },
   "exercises": {
     "triple": [
-      [
-        "Izberi sinusni par",
-        "Zunanji faktor $t$ pomeni odvajanje transformiranke sinusa po $s$.",
-        "\\mathcal L\\{\\sin(2t)\\}=\\frac{2}{s^2+4},\\qquad \\mathcal L\\{tf(t)\\}=-F'(s)"
-      ],
-      [
-        "Odvajaj po s",
-        "Pri $(s^2+4)^{-1}$ poleg zunanjega odvoda potrebuješ notranji odvod $2s$.",
-        "\\frac{d}{ds}\\big[2(s^2+4)^{-1}\\big]=-2(s^2+4)^{-2}(2s)"
-      ],
-      [
-        "Upoštevaj predznak",
-        "Pravilo za $tf(t)$ vsebuje še en minus.",
-        "\\mathcal L\\{t\\sin(2t)\\}=\\frac{4s}{(s^2+4)^2}"
-      ],
-      [
-        "Pretvori tri signale",
-        "Za konvolucijo potrebuješ produkt njihovih transformirank. Račun velja za $s>0$, kjer eksponentna utež zagotovi konvergenco za linearno funkcijo in oba omejena signala.",
-        "\\mathcal L\\{2t\\}=\\frac2{s^2},\\quad \\mathcal L\\{\\sin(2t)\\}=\\frac2{s^2+4},\\quad \\mathcal L\\{\\cos(2t)\\}=\\frac{s}{s^2+4}",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Pomnoži in pokrajšaj",
-        "Faktor $s$ v števcu pokrajša eno potenco v imenovalcu.",
-        "K(s)=\\frac{2}{s^2}\\frac{2}{s^2+4}\\frac{s}{s^2+4}=\\frac{4}{s(s^2+4)^2}"
-      ],
-      [
-        "Prepiši nastavek s pole",
-        "Kolokvij poda obliko treh ulomkov. Poišči samo njihove tri koeficiente tako, da odpraviš imenovalce.",
-        "K(s)=\\frac{A}{s}+\\frac{Bs}{s^2+4}+\\frac{Cs}{(s^2+4)^2}"
-      ],
-      [
-        "Odpravi imenovalce",
-        "Celotno enačbo pomnoži z imenovalcem izvirnega ulomka.",
-        "4=A(s^2+4)^2+Bs^2(s^2+4)+Cs^2"
-      ],
-      [
-        "Razvrsti potence s",
-        "Na vsaki strani enačbe izberi posebej člene z isto potenco.",
-        "4=(A+B)s^4+(8A+4B+C)s^2+16A"
-      ],
-      [
-        "Izračunaj A in B",
-        "Leva stran nima člena s četrto potenco, njen konstantni člen pa je 4.",
-        "16A=4\\ \\Rightarrow\\ A=\\tfrac14,\\qquad A+B=0\\ \\Rightarrow\\ B=-\\tfrac14"
-      ],
-      [
-        "Izračunaj C",
-        "Tudi člen s kvadratom manjka. V njegovo enačbo vstavi $A$ in $B$.",
-        "8A+4B+C=0\\ \\Rightarrow\\ 8\\cdot\\tfrac14+4\\cdot(-\\tfrac14)+C=0\\ \\Rightarrow\\ 2-1+C=0\\ \\Rightarrow\\ C=-1"
-      ],
-      [
-        "Pripravi inverzne pare",
-        "V zadnjem ulomku ustvari števec $4s$, da lahko uporabiš prvi del naloge.",
-        "K(s)=\\frac1{4s}-\\frac14\\frac{s}{s^2+4}-\\frac14\\frac{4s}{(s^2+4)^2}",
-        {
-          "flow": [
-            "$-\\frac{s}{(s^2+4)^2}$",
-            "$-\\frac14\\cdot\\frac{4s}{(s^2+4)^2}$",
-            "$-\\frac14 x\\sin(2x)$"
+      {
+        "title": "a) Zakaj množenje s časom da odvod po $s$?",
+        "lines": [
+          [
+            "Začniva s sinusom. Dodaten faktor $t$ pomeni, da njegovo transformiranko odvajava po $s$ in spremeniva predznak.",
+            "\\mathcal L\\{\\sin(2t)\\}=\\frac{2}{s^2+4},\\qquad \\mathcal L\\{tf(t)\\}=-F'(s)"
+          ],
+          [
+            "V imenovalcu je $s^2+4$. Njegov odvod prispeva faktor $2s$.",
+            "\\frac{d}{ds}\\big[2(s^2+4)^{-1}\\big]=-2(s^2+4)^{-2}(2s)"
+          ],
+          [
+            "Minus iz pravila za $t$ odpravi minus iz odvoda.",
+            "\\mathcal L\\{t\\sin(2t)\\}=\\frac{4s}{(s^2+4)^2}"
           ]
-        }
-      ],
-      [
-        "Zapiši rezultat v času",
-        "Prvi ulomek da konstanto, drugi kosinus, tretji pa čas krat sinus.",
-        "(2t*\\sin(2t)*\\cos(2t))(x)=\\frac{1-\\cos(2x)-x\\sin(2x)}4"
-      ]
+        ]
+      },
+      {
+        "title": "b) Konvolucija treh funkcij",
+        "lines": [
+          [
+            "Vsaka zvezdica pomeni konvolucijo. Po transformaciji obe zvezdici postaneta navadno množenje.",
+            "K(s)=\\mathcal L\\{2t\\}\\,\\mathcal L\\{\\sin(2t)\\}\\,\\mathcal L\\{\\cos(2t)\\}"
+          ],
+          [
+            "Pri $s>0$ obstajajo vse tri transformiranke. Iz tabele prebereva vsako posebej.",
+            "\\mathcal L\\{2t\\}=\\frac2{s^2},\\quad \\mathcal L\\{\\sin(2t)\\}=\\frac2{s^2+4},\\quad \\mathcal L\\{\\cos(2t)\\}=\\frac{s}{s^2+4}"
+          ],
+          [
+            "Pomnoživa tri ulomke in pokrajšava en faktor $s$.",
+            "K(s)=\\frac{2}{s^2}\\frac{2}{s^2+4}\\frac{s}{s^2+4}=\\frac{4}{s(s^2+4)^2}"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kakšen razcep potrebujemo?",
+        "lines": [
+          [
+            "Uporabiva razcep, podan na poli. Določiti morava $A,B,C$.",
+            "K(s)=\\frac{A}{s}+\\frac{Bs}{s^2+4}+\\frac{Cs}{(s^2+4)^2}"
+          ],
+          [
+            "Obe strani pomnoživa s skupnim imenovalcem.",
+            "4=A(s^2+4)^2+Bs^2(s^2+4)+Cs^2"
+          ],
+          [
+            "Razširiva oklepaje in zbereva člene pri $s^4$, $s^2$ in $1$.",
+            "4=(A+B)s^4+(8A+4B+C)s^2+16A"
+          ]
+        ]
+      },
+      {
+        "title": "Od kod pridejo trije koeficienti?",
+        "lines": [
+          [
+            "Konstanta na levi je $4$, koeficient pri $s^4$ pa nič. Tako dobiva $A$ in $B$.",
+            "16A=4\\ \\Rightarrow\\ A=\\tfrac14,\\qquad A+B=0\\ \\Rightarrow\\ B=-\\tfrac14"
+          ],
+          [
+            "Pri $s^2$ je na levi spet nič. Vstaviva $A$ in $B$ ter izraziva $C$.",
+            "8A+4B+C=0\\ \\Rightarrow\\ 8\\cdot\\tfrac14+4\\cdot(-\\tfrac14)+C=0\\ \\Rightarrow\\ 2-1+C=0\\ \\Rightarrow\\ C=-1"
+          ]
+        ]
+      },
+      {
+        "title": "Vrnitev v čas",
+        "lines": [
+          [
+            "V zadnjem števcu pripraviva $4s$, da prepoznava rezultat prvega dela.",
+            "K(s)=\\frac1{4s}-\\frac14\\frac{s}{s^2+4}-\\frac14\\frac{4s}{(s^2+4)^2}"
+          ],
+          [
+            "Nazaj v času dobiva konstanto, kosinus in produkt časa s sinusom.",
+            "(2t*\\sin(2t)*\\cos(2t))(x)=\\frac{1-\\cos(2x)-x\\sin(2x)}4"
+          ]
+        ]
+      }
     ],
     "force24": [
-      [
-        "Ugotovi, kaj se spremeni",
-        "Sila je pred časom 2 enaka 1 in nato enaka $t$. Nova sila je stara sila plus razlika.",
-        "f_{\\rm pred}=1,\\quad f_{\\rm po}=t,\\quad \\Delta f=t-1",
-        "switch34"
-      ],
-      [
-        "Začni uro pri preklopu",
-        "Pravilo za zamik potrebuje $u=t-2$. Zato za $t$ v razliki vstavi $u+2$.",
-        "u=t-2,\\quad t-1=u+1,\\quad f(t)=1+H(t-2)(u+1)"
-      ],
-      [
-        "Pretvori silo",
-        "Osnovna sila deluje od začetka. Samo popravek pomnožiš z zakasnitvijo $e^{-2s}$. Za to kosovno zvezno silo z največ linearno rastjo zadošča $s>0$. Vrednost v sami točki preklopa integrala ne spremeni.",
-        "F(s)=\\frac1s+e^{-2s}\\left(\\frac1{s^2}+\\frac1s\\right)",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Vstavi začetna pogoja",
-        "V transformiranki drugega odvoda potrebuješ tudi začetno hitrost.",
-        "\\mathcal L(y')=sY-1,\\qquad \\mathcal L(y'')=s^2Y-s"
-      ],
-      [
-        "Osami transformiranko odziva",
-        "Vse člene z $Y$ postavi levo in izpostavi njihov skupni faktor.",
-        "s^2Y-s+2(sY-1)+Y=F\\quad\\Rightarrow\\quad(s+1)^2Y=s+2+F"
-      ],
-      [
-        "Vstavi celotno silo v Y",
-        "V prejšnji vrstici deli z $(s+1)^2$. Sila vsebuje začetno konstanto in zakasnjeni popravek. Odziva izračunaš posebej, zakasnitev pa vrneš na koncu.",
-        "Y=\\frac{s+2+1/s}{(s+1)^2}+e^{-2s}\\frac{1/s^2+1/s}{(s+1)^2}"
-      ],
-      [
-        "Izračunaj osnovni odziv",
-        "Pri delu brez zamika razširi števec s $s$ in prepoznaj popolni kvadrat.",
-        "\\frac{s+2+1/s}{(s+1)^2}=\\frac{s^2+2s+1}{s(s+1)^2}=\\frac1s"
-      ],
-      [
-        "Poenostavi zamaknjeni del",
-        "Ta člen ima skupni faktor $s+1$, zato ostane manjši imenovalec.",
-        "\\frac{1/s^2+1/s}{(s+1)^2}=\\frac{1+s}{s^2(s+1)^2}=\\frac1{s^2(s+1)}",
-        {
-          "flow": [
-            "iz $F$ izberi člen z $e^{-2s}$",
-            "deli s faktorjem sistema $(s+1)^2$",
-            "razcepi ulomek brez $e^{-2s}$",
-            "ob koncu premakni odziv za 2"
+      {
+        "title": "Kako zapiševa silo po preklopu pri $t=2$?",
+        "lines": [
+          [
+            "Ob času $2$ se predpis spremeni iz $1$ v $t$. Dodati je treba razliko $t-1$.",
+            "f_{\\rm pred}=1,\\quad f_{\\rm po}=t,\\quad \\Delta f=t-1"
+          ],
+          [
+            "Za čas po preklopu uvedeva $u=t-2$. Razlika $t-1$ je zato $u+1$.",
+            "u=t-2,\\quad t-1=u+1,\\quad f(t)=1+H(t-2)(u+1)"
+          ],
+          [
+            "Prvi del deluje ves čas. Le dodatek dobi faktor $e^{-2s}$. Pri $s>0$ obstajata oba dela.",
+            "F(s)=\\frac1s+e^{-2s}\\left(\\frac1{s^2}+\\frac1s\\right)"
           ]
-        }
-      ],
-      [
-        "Nastavi parcialne ulomke",
-        "Dvojni pol pri ničli zahteva dve različni potenci v imenovalcu.",
-        "\\frac1{s^2(s+1)}=\\frac{A}{s^2}+\\frac{B}{s}+\\frac{C}{s+1}"
-      ],
-      [
-        "Izračunaj A",
-        "Po množenju z imenovalcem dobiš polinomsko identiteto, ki velja za vsak $s$. Pri $s=0$ ostane samo $A$.",
-        "1=A(s+1)+Bs(s+1)+Cs^2,\\qquad s=0:\\ 1=A(0+1)=A"
-      ],
-      [
-        "Izračunaj C in B",
-        "Pri $s=-1$ izračunaj $C$. Nato uporabi, da na levi manjka člen s kvadratom.",
-        "s=-1:\\ 1=C(-1)^2=C,\\qquad [s^2]:\\ 0=B+C=B+1\\ \\Rightarrow\\ B=-1"
-      ],
-      [
-        "Obrni popravek",
-        "Vsak ulomek da znano časovno funkcijo. Njena ura začne teči ob vklopu.",
-        "\\mathcal L^{-1}\\left\\{\\frac1{s^2}-\\frac1s+\\frac1{s+1}\\right\\}(u)=u-1+e^{-u}"
-      ],
-      [
-        "Sestavi celoten odziv",
-        "Popravek pred časom 2 izključi stopnica, osnovni odziv 1 pa je prisoten ves čas.",
-        "y(t)=1+H(t-2)\\big[(t-2)-1+e^{-(t-2)}\\big]"
-      ],
-      [
-        "Preveri stik vej",
-        "Novo dodani odmik in njegova začetna hitrost morata biti pri lokalnem času nič oba enaka nič.",
-        "g(0)=0-1+1=0,\\qquad g'(0)=1-e^0=0",
-        {
-          "detail": "Preverjanje stika ob preklopu"
-        }
-      ]
+        ],
+        "visuals": [
+          "switch34"
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kaj da leva stran diferencialne enačbe?",
+        "lines": [
+          [
+            "Za levo stran potrebujeva pravili za prvi in drugi odvod.",
+            "\\mathcal L\\{y''\\}=s^2Y-sy(0)-y'(0),\\qquad\\mathcal L\\{y'\\}=sY-y(0)"
+          ],
+          [
+            "Vstaviva $y(0)=1$ in $y'(0)=0$.",
+            "\\mathcal L(y')=sY-1,\\qquad \\mathcal L(y'')=s^2Y-s"
+          ],
+          [
+            "Člene z $Y$ zbereva na levi in izpostaviva $(s+1)^2$.",
+            "s^2Y-s+2(sY-1)+Y=F\\quad\\Rightarrow\\quad(s+1)^2Y=s+2+F"
+          ]
+        ]
+      },
+      {
+        "title": "Kateri del odziva je zakasnjen?",
+        "lines": [
+          [
+            "Deliva z $(s+1)^2$. Člen z $e^{-2s}$ si oglejva posebej.",
+            "Y=\\frac{s+2+1/s}{(s+1)^2}+e^{-2s}\\frac{1/s^2+1/s}{(s+1)^2}"
+          ],
+          [
+            "V prvem ulomku spraviva števec na skupni imenovalec $s$. Kvadrat se pokrajša.",
+            "\\frac{s+2+1/s}{(s+1)^2}=\\frac{s^2+2s+1}{s(s+1)^2}=\\frac1s"
+          ],
+          [
+            "V zakasnjenem delu se pokrajša en faktor $s+1$.",
+            "\\frac{1/s^2+1/s}{(s+1)^2}=\\frac{1+s}{s^2(s+1)^2}=\\frac1{s^2(s+1)}"
+          ]
+        ]
+      },
+      {
+        "title": "Razcep ulomka za popravek",
+        "lines": [
+          [
+            "Faktor $s^2$ da dva ulomka, enega z $s$ in enega s $s^2$.",
+            "\\frac1{s^2(s+1)}=\\frac{A}{s^2}+\\frac{B}{s}+\\frac{C}{s+1}"
+          ],
+          [
+            "Pomnoživa s skupnim imenovalcem. Pri $s=0$ takoj prebereva $A$.",
+            "1=A(s+1)+Bs(s+1)+Cs^2,\\qquad s=0:\\ 1=A(0+1)=A"
+          ],
+          [
+            "Pri $s=-1$ dobiva $C$. Nato primerjava koeficienta pri $s^2$, da dobiva še $B$.",
+            "s=-1:\\ 1=C(-1)^2=C,\\qquad [s^2]:\\ 0=B+C=B+1\\ \\Rightarrow\\ B=-1"
+          ]
+        ]
+      },
+      {
+        "title": "Kako sestaviva celotno rešitev?",
+        "lines": [
+          [
+            "Ulomki po vrsti dajo $u$, $-1$ in $e^{-u}$.",
+            "\\mathcal L^{-1}\\left\\{\\frac1{s^2}-\\frac1s+\\frac1{s+1}\\right\\}(u)=u-1+e^{-u}"
+          ],
+          [
+            "Popravek dobi stopnico pri $2$. V njem lokalni čas $u$ zamenjava s $t-2$.",
+            "y(t)=1+H(t-2)\\big[(t-2)-1+e^{-(t-2)}\\big]"
+          ]
+        ]
+      },
+      {
+        "title": "Preverjanje ob preklopu",
+        "lines": [
+          [
+            "Preveriva stik. Pri $u=0$ sta dodani odmik in njegova hitrost enaka nič.",
+            "g(0)=0-1+1=0,\\qquad g'(0)=1-e^0=0"
+          ]
+        ]
+      }
     ],
     "force23": [
-      [
-        "Zapiši razliko sil",
-        "Pri času $a=\\pi/2$ sinus ostane, kosinus izgine. Od nove sile odštej staro.",
-        "a=\\pi/2,\\qquad \\Delta f=3\\sin t-(3\\sin t+3\\cos t)=-3\\cos t"
-      ],
-      [
-        "Uporabi lokalni čas",
-        "Identiteta $\\cos(u+\\pi/2)=-\\sin u$ spremeni popravek v sinus.",
-        "a=\\pi/2,\\quad u=t-a,\\quad -3\\cos(u+\\pi/2)=3\\sin u"
-      ],
-      [
-        "Pretvori osnovo in popravek",
-        "Le naknadni sinus dobi faktor $e^{-as}$. Obe veji sile sta omejeni, zato transformiramo pri $s>0$.",
-        "f=3\\sin t+3\\cos t+H(t-a)3\\sin(t-a),\\qquad F=\\frac{3+3s}{s^2+1}+e^{-as}\\frac3{s^2+1}",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Vstavi začetna pogoja",
-        "Drugi odvod v transformaciji vsebuje začetni položaj in hitrost.",
-        "\\mathcal L(y'')=s^2Y-sy(0)-y'(0)=s^2Y-s-2"
-      ],
-      [
-        "Izoliraj Y",
-        "Zberi oba člena pri $Y$ ter deli s faktorjem, ki ostane pred njim.",
-        "s^2Y-s-2+4Y=F\\ \\Rightarrow\\ (s^2+4)Y=F+s+2"
-      ],
-      [
-        "Vstavi silo in deli s faktorjem sistema",
-        "Vsak člen deli s $s^2+4$. Za mešana imenovalca uporabi razcep, ki ga poda kolokvij.",
-        "Y=\\frac{s+2}{s^2+4}+\\frac{3(s+1)}{(s^2+1)(s^2+4)}+\\frac{3e^{-as}}{(s^2+1)(s^2+4)}"
-      ],
-      [
-        "Uporabi razcep s pole za osnovni del",
-        "V namig s pole vstavi $A=B=1$. Tako razcepiš števec $3(s+1)$ brez računanja novih koeficientov.",
-        "\\frac{3(s+1)}{(s^2+1)(s^2+4)}=\\frac{s+1}{s^2+1}-\\frac{s+1}{s^2+4}"
-      ],
-      [
-        "Uporabi isti namig za zamaknjeni del",
-        "Tu je števec 3, zato vstavi $A=0$, $B=1$. Faktor zakasnitve pusti pred celotno razliko.",
-        "\\frac{3e^{-as}}{(s^2+1)(s^2+4)}=e^{-as}\\left(\\frac1{s^2+1}-\\frac1{s^2+4}\\right)",
-        {
-          "flow": [
-            "števec $3$",
-            "$A=0$, $B=1$",
-            "razlika dveh sinusnih parov"
+      {
+        "title": "Kaj se pri $t=\\pi/2$ spremeni?",
+        "lines": [
+          [
+            "Ob preklopu izgine $3\\cos t$. Popravek je zato $-3\\cos t$.",
+            "a=\\pi/2,\\qquad \\Delta f=3\\sin t-(3\\sin t+3\\cos t)=-3\\cos t"
+          ],
+          [
+            "V lokalnem času $u=t-\\pi/2$ ta kosinus postane $3\\sin u$.",
+            "a=\\pi/2,\\quad u=t-a,\\quad -3\\cos(u+\\pi/2)=3\\sin u"
+          ],
+          [
+            "Poznejši dodatek dobi faktor $e^{-as}$. Ker je sila omejena, zadošča $s>0$.",
+            "f=3\\sin t+3\\cos t+H(t-a)3\\sin(t-a),\\qquad F=\\frac{3+3s}{s^2+1}+e^{-as}\\frac3{s^2+1}"
           ]
-        }
-      ],
-      [
-        "Združi osnovne člene",
-        "Oba ulomka z imenovalcem $s^2+4$ združi, preden uporabiš inverz.",
-        "Y_0=\\frac{s+1}{s^2+1}+\\frac{(s+2)-(s+1)}{s^2+4}=\\frac{s+1}{s^2+1}+\\frac1{s^2+4}"
-      ],
-      [
-        "Obrni osnovni odziv",
-        "Pri frekvenci 2 potrebuje sinusni par števec 2, zato izpostavi polovico.",
-        "\\mathcal L^{-1}\\!\\left\\{\\frac1{s^2+4}\\right\\}=\\tfrac12\\sin(2t),\\qquad y_0=\\cos t+\\sin t+\\tfrac12\\sin(2t)"
-      ],
-      [
-        "Obrni popravek pred zamikom",
-        "Enak faktor $1/2$ uporabi tudi pri zamaknjenem delu.",
-        "g(u)=\\mathcal L^{-1}\\!\\left\\{\\frac1{s^2+1}-\\frac1{s^2+4}\\right\\}(u)=\\sin u-\\tfrac12\\sin(2u)"
-      ],
-      [
-        "Vrni globalni čas",
-        "Zapiši osnovo za ves čas, popravek pa vključi šele pri $t=a$.",
-        "y(t)=\\cos t+\\sin t+\\tfrac12\\sin(2t)+H(t-a)\\left[\\sin(t-a)-\\tfrac12\\sin(2(t-a))\\right],\\quad a=\\pi/2"
-      ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kako dobiva transformiranko $Y$?",
+        "lines": [
+          [
+            "V formulo za $y''$ vstaviva $y(0)=1$ in $y'(0)=2$.",
+            "\\mathcal L(y'')=s^2Y-sy(0)-y'(0)=s^2Y-s-2"
+          ],
+          [
+            "Znana člena preneseva desno, $Y$ izpostaviva levo.",
+            "s^2Y-s-2+4Y=F\\ \\Rightarrow\\ (s^2+4)Y=F+s+2"
+          ],
+          [
+            "Vstaviva $F$ in vsak člen deliva s $s^2+4$.",
+            "Y=\\frac{s+2}{s^2+4}+\\frac{3(s+1)}{(s^2+1)(s^2+4)}+\\frac{3e^{-as}}{(s^2+1)(s^2+4)}"
+          ]
+        ]
+      },
+      {
+        "title": "Kako razstaviva skupna imenovalca?",
+        "lines": [
+          [
+            "Pri razliki ulomkov se člena $s^2$ v števcu odštejeta. Ostane $4-1=3$.",
+            "\\frac1{s^2+1}-\\frac1{s^2+4}=\\frac{(s^2+4)-(s^2+1)}{(s^2+1)(s^2+4)}"
+          ],
+          [
+            "Za števec $3(s+1)$ pomnoživa dobljeni razcep še s $s+1$.",
+            "\\frac{3(s+1)}{(s^2+1)(s^2+4)}=\\frac{s+1}{s^2+1}-\\frac{s+1}{s^2+4}"
+          ],
+          [
+            "Pri zakasnjenem delu je števec že $3$. Faktor $e^{-as}$ ostane pred razliko.",
+            "\\frac{3e^{-as}}{(s^2+1)(s^2+4)}=e^{-as}\\left(\\frac1{s^2+1}-\\frac1{s^2+4}\\right)"
+          ]
+        ]
+      },
+      {
+        "title": "Odziv pred preklopom",
+        "lines": [
+          [
+            "Najprej združiva ulomka z imenovalcem $s^2+4$.",
+            "Y_0=\\frac{s+1}{s^2+1}+\\frac{(s+2)-(s+1)}{s^2+4}=\\frac{s+1}{s^2+1}+\\frac1{s^2+4}"
+          ],
+          [
+            "Za $\\sin(2t)$ potrebujeva števec $2$. Ker imava $1$, dobiva polovico sinusa.",
+            "\\mathcal L^{-1}\\!\\left\\{\\frac1{s^2+4}\\right\\}=\\tfrac12\\sin(2t),\\qquad y_0=\\cos t+\\sin t+\\tfrac12\\sin(2t)"
+          ]
+        ]
+      },
+      {
+        "title": "Zakasnjeni popravek in celotna rešitev",
+        "lines": [
+          [
+            "Isto pravilo uporabiva za oba ulomka v popravku.",
+            "g(u)=\\mathcal L^{-1}\\!\\left\\{\\frac1{s^2+1}-\\frac1{s^2+4}\\right\\}(u)=\\sin u-\\tfrac12\\sin(2u)"
+          ],
+          [
+            "Osnovni odziv velja ves čas. Ob $t=a$ dodava popravek, v katerem je $u=t-a$.",
+            "y(t)=\\cos t+\\sin t+\\tfrac12\\sin(2t)+H(t-a)\\left[\\sin(t-a)-\\tfrac12\\sin(2(t-a))\\right],\\quad a=\\pi/2"
+          ]
+        ]
+      }
     ],
     "volterra": [
-      [
-        "Prepoznaj konvolucijo",
-        "Ena funkcija je ovrednotena pri $u$, druga pri $t-u$. To je oblika konvolucije.",
-        "\\int_0^t y(u)\\cos(t-u)\\,du=(y*\\cos)(t)"
-      ],
-      [
-        "Transformiraj obe strani",
-        "Konvolucija postane produkt. Desna stran je sinus s frekvenco 2.",
-        "Y(s)\\frac{s}{s^2+1}=\\frac2{s^2+4}"
-      ],
-      [
-        "Osami Y",
-        "Obe strani deli s transformiranko kosinusa.",
-        "Y=\\frac2{s^2+4}\\cdot\\frac{s^2+1}{s}",
-        {
-          "flow": [
-            "$Y\\cdot\\frac{s}{s^2+1}=\\frac2{s^2+4}$",
-            "pomnoži z $\\frac{s^2+1}{s}$",
-            "dobljeni $Y$ razstavi na znana para"
+      {
+        "title": "Kateri dve funkciji tvorita konvolucijo?",
+        "lines": [
+          [
+            "V integralu sta argumenta $u$ in $t-u$. Po tem prepoznava konvolucijo.",
+            "\\int_0^t y(u)\\cos(t-u)\\,du=(y*\\cos)(t)"
+          ],
+          [
+            "Konvolucijo zamenjava s produktom, na desni transformirava $\\sin(2t)$.",
+            "Y(s)\\frac{s}{s^2+1}=\\frac2{s^2+4}"
           ]
-        }
-      ],
-      [
-        "Razcepi ulomek",
-        "Za linearni faktor nastavi konstantni števec, za kvadratnega pa linearni števec.",
-        "Y=\\frac A s+\\frac{Bs+C}{s^2+4}\\quad\\Rightarrow\\quad 2s^2+2=(A+B)s^2+Cs+4A"
-      ],
-      [
-        "Primerjaj konstantni in linearni člen",
-        "Na levi je konstanta 2 in koeficient ob $s$ enak nič.",
-        "4A=2\\ \\Rightarrow\\ A=\\tfrac12,\\qquad C=0"
-      ],
-      [
-        "Primerjaj kvadratni člen",
-        "V njegovo enačbo vstavi že izračunani $A$.",
-        "A+B=2\\ \\Rightarrow\\ B=2-\\tfrac12=\\tfrac32"
-      ],
-      [
-        "Vstavi števce v oba ulomka",
-        "V členu z imenovalcem $s^2+4$ vstavimo $B=3/2$ in $C=0$. Njegov števec vsebuje $s$, zato bo pri inverzu nastal kosinus.",
-        "Y=\\frac{1/2}{s}+\\frac{(3/2)s+0}{s^2+4}"
-      ],
-      [
-        "Obrni konstanto in kosinus",
-        "Člen $1/s$ ustreza enoti, $s/(s^2+4)$ pa kosinusu s frekvenco 2.",
-        "y(t)=\\tfrac12+\\tfrac32\\cos(2t)"
-      ]
+        ]
+      },
+      {
+        "title": "Izolirava $Y$ in poiščeva primeren razcep",
+        "lines": [
+          [
+            "Da ostane samo $Y$, deliva s transformiranko kosinusa.",
+            "Y=\\frac2{s^2+4}\\cdot\\frac{s^2+1}{s}"
+          ],
+          [
+            "Zapiševa dobljeni produkt kot en ulomek.",
+            "Y(s)=\\frac{2(s^2+1)}{s(s^2+4)}"
+          ],
+          [
+            "Za faktor $s$ zadošča števec $A$. Za $s^2+4$ uporabiva $Bs+C$.",
+            "Y=\\frac A s+\\frac{Bs+C}{s^2+4}\\quad\\Rightarrow\\quad 2s^2+2=(A+B)s^2+Cs+4A"
+          ]
+        ]
+      },
+      {
+        "title": "Od kod koeficienta $1/2$ in $3/2$?",
+        "lines": [
+          [
+            "Primerjava konstanti in koeficienta pri $s$. Tako dobiva $A$ in $C$.",
+            "4A=2\\ \\Rightarrow\\ A=\\tfrac12,\\qquad C=0"
+          ],
+          [
+            "Primerjava še koeficienta pri $s^2$ in izraziva $B$.",
+            "A+B=2\\ \\Rightarrow\\ B=2-\\tfrac12=\\tfrac32"
+          ]
+        ]
+      },
+      {
+        "title": "Katera funkcija ima dobljeno transformiranko?",
+        "lines": [
+          [
+            "V razcep vstaviva dobljene koeficiente.",
+            "Y=\\frac{1/2}{s}+\\frac{(3/2)s+0}{s^2+4}"
+          ],
+          [
+            "Prvi ulomek da konstanto. Drugi ima števec $s$ in zato da kosinus.",
+            "y(t)=\\tfrac12+\\tfrac32\\cos(2t)"
+          ]
+        ]
+      }
     ],
     "sum22": [
-      [
-        "Zapiši splošni člen",
-        "V členu je potenca z eksponentom $n$. Količnik sosednjih členov odstrani večino te potence in razkrije območje konvergence.",
-        "a_n(x)=\\frac{x^n}{n^2-1},\\quad n\\ge2,\\qquad a_{n+1}(x)=\\frac{x^{n+1}}{(n+1)^2-1}"
-      ],
-      [
-        "Sestavi količnik sosednjih členov",
-        "Za neničelni $x$ pokrajšaj sosednja člena in deli števec in imenovalec z $n^2$.",
-        "\\left|\\frac{a_{n+1}}{a_n}\\right|=|x|\\frac{n^2-1}{n^2+2n}=|x|\\frac{1-1/n^2}{1+2/n}"
-      ],
-      [
-        "Določi notranjost intervala",
-        "Člena z $1/n$ in $1/n^2$ gresta proti nič. Kvocientni kriterij določi notranjost. V središču so vsi členi nič.",
-        "L=|x|\\frac{1-0}{1+0}=|x|,\\qquad L<1\\iff |x|<1",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Primerjaj oba robova s p-vrsto",
-        "Na obeh robovih primerjaj absolutno vrednost s seštevno vrsto $1/n^2$. Po deljenju z $n^2$ dobiš pozitivno končno limito.",
-        "\\lim_{n\\to\\infty}\\frac{1/(n^2-1)}{1/n^2}=\\lim_{n\\to\\infty}\\frac1{1-1/n^2}=\\frac1{1-0}=1",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Zapiši celoten interval",
-        "Za $|x|>1$ je limita količnika večja od 1. Pri $|x|=1$ pa sta absolutni vrsti primerljivi s konvergentno p-vrsto.",
-        "R=1,\\qquad x\\in[-1,1]"
-      ],
-      [
-        "Razstavi imenovalec na faktorja",
-        "Ker je $n\\ge2$, sta faktorja $n-1$ in $n+1$ neničelna. Nastavi dva parcialna ulomka in pomnoži z njunim skupnim imenovalcem.",
-        "\\frac1{(n-1)(n+1)}=\\frac A{n-1}+\\frac B{n+1}\\ \\Rightarrow\\ 1=A(n+1)+B(n-1)=(A+B)n+A-B",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Določi oba števca",
-        "Na levi je koeficient pri n nič, konstanta pa ena. Seštejemo enačbi in nato vstavimo A v prvo.",
-        "A+B=0,\\qquad A-B=1\\ \\Rightarrow\\ 2A=1\\ \\Rightarrow\\ A=\\tfrac12,\\qquad B=-A=-\\tfrac12"
-      ],
-      [
-        "Vstavi dobljena koeficienta",
-        "Razlika dveh ulomkov omogoči uporabo logaritemske vrste za vsakega posebej.",
-        "\\frac1{n^2-1}=\\frac12\\left(\\frac1{n-1}-\\frac1{n+1}\\right)"
-      ],
-      [
-        "Prepoznaj logaritemsko vrsto",
-        "Pri $|x|<1$ je geometrijska vrsta na odseku med 0 in $x$ enakomerno konvergentna, saj je $|t|\\le |x|<1$. Smemo jo integrirati členoma.",
-        "\\int_0^x\\frac{dt}{1-t}=\\sum_{j=0}^\\infty\\frac{x^{j+1}}{j+1}=\\sum_{k=1}^\\infty\\frac{x^k}{k}=-\\ln(1-x),\\qquad |x|<1",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Premakni indeks prve vsote",
-        "V prvi vsoti postavimo k = n−1. Za neničelni x znotraj polmera uporabimo logaritemsko vrsto.",
-        "\\sum_{n=2}^\\infty\\frac{x^n}{n-1}=x\\sum_{k=1}^\\infty\\frac{x^k}{k}=-x\\ln(1-x)"
-      ],
-      [
-        "Premakni indeks druge vsote",
-        "Cilj je dobiti znano vsoto s členom $x^k/k$. Ker je $n=k-1$, manjka ena potenca $x$. Faktor $1/x$ zato stoji pred vsoto. Računamo pri $x\\ne0$.",
-        "\\sum_{n=2}^\\infty\\frac{x^n}{n+1}=\\frac1x\\sum_{k=3}^\\infty\\frac{x^k}{k}=\\frac{-\\ln(1-x)-x-x^2/2}{x}",
-        {
-          "flow": [
-            "$k=n+1$",
-            "$x^n=x^k/x$",
-            "Od cele vrste odštej $x+x^2/2$."
+      {
+        "title": "Kje vrsta konvergira?",
+        "lines": [
+          [
+            "Za preizkus s količnikom napiševa člen z indeksom $n$ in naslednjega z $n+1$.",
+            "a_n(x)=\\frac{x^n}{n^2-1},\\quad n\\ge2,\\qquad a_{n+1}(x)=\\frac{x^{n+1}}{(n+1)^2-1}"
+          ],
+          [
+            "Pri $x\\ne0$ lahko pokrajšava potence $x$. Nato deliva števec in imenovalec z $n^2$.",
+            "\\left|\\frac{a_{n+1}}{a_n}\\right|=|x|\\frac{n^2-1}{n^2+2n}=|x|\\frac{1-1/n^2}{1+2/n}"
+          ],
+          [
+            "Limita je $|x|$. Pod ena dobiva absolutno konvergenco, pri $x=0$ so vsi členi nič.",
+            "L=|x|\\frac{1-0}{1+0}=|x|,\\qquad L<1\\iff |x|<1"
           ]
-        }
-      ],
-      [
-        "Odštej vsoti",
-        "Predznak druge vsote ohranimo iz razcepa na parcialna ulomka.",
-        "S(x)=\\tfrac12\\left[-x\\ln(1-x)+\\frac{\\ln(1-x)+x+x^2/2}{x}\\right]"
-      ],
-      [
-        "Zberi logaritemska člena",
-        "Skupni faktor $\\ln(1-x)$ izpostavimo, da lahko robni vrednosti obravnavamo posebej.",
-        "S(x)=\\tfrac12\\left[(1/x-x)\\ln(1-x)+1+x/2\\right],\\quad 0<|x|<1"
-      ],
-      [
-        "Vrni se k prvotni vrsti pri ničli",
-        "Pri $x=0$ v prvotnem zapisu vsi členi izginejo. Pri $x=1$ in $x=-1$ uporabi že dobljeni razcep imenovalca.",
-        "S(0)=\\sum_{n=2}^\\infty\\frac{0^n}{n^2-1}=0"
-      ],
-      [
-        "Seštej na desnem robu",
-        "Pri $x=1$ zapiši delno vsoto. Drugi ulomek pri indeksu $n$ se odšteje od prvega pri $n+2$. Ostanejo prvi dve in zadnji dve vrednosti.",
-        "S_N(1)=\\tfrac12\\left(1+\\tfrac12-\\tfrac1N-\\tfrac1{N+1}\\right)"
-      ],
-      [
-        "Pošlji indeks v neskončnost",
-        "Zadnja dva ulomka gresta proti nič, ker imenovalca rasteta.",
-        "S(1)=\\lim_{N\\to\\infty}S_N(1)=\\tfrac12(1+\\tfrac12)=\\tfrac34"
-      ],
-      [
-        "Na levem robu ohrani predznake",
-        "Pri $x=-1$ se predznak po dveh indeksih ponovi. Isti pari se pokrajšajo. Prvi člen prispeva $1$, naslednji $-1/2$.",
-        "S_N(-1)=\\tfrac12\\left(1-\\tfrac12-\\tfrac{(-1)^{N-1}}N-\\tfrac{(-1)^N}{N+1}\\right)"
-      ],
-      [
-        "Vzemi limito delne vsote",
-        "Zadnja člena imata absolutni vrednosti $1/N$ in $1/(N+1)$, zato pri prehodu v limito izgineta.",
-        "S(-1)=\\lim_{N\\to\\infty} S_N(-1)=\\tfrac12(1-\\tfrac12)=\\tfrac14"
-      ],
-      [
-        "Prepoznaj argument številske vsote",
-        "Za številsko vsoto zapišemo potenco kot 4 krat potenco ene četrtine in vstavimo x = 1/4.",
-        "4^{1-n}=4(1/4)^n,\\qquad 4S(1/4)=2\\left[(4-\\tfrac14)\\ln(\\tfrac34)+1+\\tfrac18\\right]"
-      ],
-      [
-        "Poenostavi rezultat",
-        "Pri množenju s faktorjem 2 dobi logaritem koeficient $2(4-1/4)$, konstanta pa vrednost $2(1+1/8)$.",
-        "4S(1/4)=\\frac94+\\frac{15}2\\ln\\!\\left(\\frac34\\right)"
-      ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kaj se zgodi pri $x=1$ in $x=-1$?",
+        "lines": [
+          [
+            "Pri $x=\\pm1$ velikost člena primerjava z $1/n^2$. Količnik gre proti ena.",
+            "\\lim_{n\\to\\infty}\\frac{1/(n^2-1)}{1/n^2}=\\lim_{n\\to\\infty}\\frac1{1-1/n^2}=\\frac1{1-0}=1"
+          ],
+          [
+            "Oba roba zato vključiva. Zunaj je limita količnika večja od ena in vrsta divergira.",
+            "R=1,\\qquad x\\in[-1,1]"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Zakaj razstaviva $n^2-1$?",
+        "lines": [
+          [
+            "Ker je $n^2-1=(n-1)(n+1)$, napiševa dva ulomka. Pomnoživa s skupnim imenovalcem.",
+            "\\frac1{(n-1)(n+1)}=\\frac A{n-1}+\\frac B{n+1}\\ \\Rightarrow\\ 1=A(n+1)+B(n-1)=(A+B)n+A-B"
+          ],
+          [
+            "Primerjava koeficient pri $n$ in konstanto. Enačbi seštejeva, da dobiva $A$.",
+            "A+B=0,\\qquad A-B=1\\ \\Rightarrow\\ 2A=1\\ \\Rightarrow\\ A=\\tfrac12,\\qquad B=-A=-\\tfrac12"
+          ],
+          [
+            "Vstaviva $A$ in $B$. Nastane razlika dveh enostavnejših ulomkov.",
+            "\\frac1{n^2-1}=\\frac12\\left(\\frac1{n-1}-\\frac1{n+1}\\right)"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Iz obeh ulomkov do logaritmov",
+        "lines": [
+          [
+            "Za $|x|<1$ geometrijska vrsta med $0$ in $x$ konvergira enakomerno. Z integriranjem po členih dobiva logaritem.",
+            "\\int_0^x\\frac{dt}{1-t}=\\sum_{j=0}^\\infty\\frac{x^{j+1}}{j+1}=\\sum_{k=1}^\\infty\\frac{x^k}{k}=-\\ln(1-x),\\qquad |x|<1"
+          ],
+          [
+            "V prvi vsoti postaviva $k=n-1$. Zunaj vsote ostane $x$.",
+            "\\sum_{n=2}^\\infty\\frac{x^n}{n-1}=x\\sum_{k=1}^\\infty\\frac{x^k}{k}=-x\\ln(1-x)"
+          ],
+          [
+            "V drugi postaviva $k=n+1$. Pri $x\\ne0$ izvlečeva $1/x$ in odštejeva manjkajoča člena.",
+            "\\sum_{n=2}^\\infty\\frac{x^n}{n+1}=\\frac1x\\sum_{k=3}^\\infty\\frac{x^k}{k}=\\frac{-\\ln(1-x)-x-x^2/2}{x}"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Vsota v notranjosti intervala",
+        "lines": [
+          [
+            "Od prve vsote odštejeva drugo in obdrživa faktor $1/2$.",
+            "S(x)=\\tfrac12\\left[-x\\ln(1-x)+\\frac{\\ln(1-x)+x+x^2/2}{x}\\right]"
+          ],
+          [
+            "Izpostaviva skupni logaritem.",
+            "S(x)=\\tfrac12\\left[(1/x-x)\\ln(1-x)+1+x/2\\right],\\quad 0<|x|<1"
+          ],
+          [
+            "Pri $x=0$ se vrneva k prvotni vrsti. Vsak njen člen je nič.",
+            "S(0)=\\sum_{n=2}^\\infty\\frac{0^n}{n^2-1}=0"
+          ]
+        ]
+      },
+      {
+        "title": "Vsoti na krajiščih",
+        "lines": [
+          [
+            "Pri $x=1$ izpiševa prve člene. Vidiva, da se $-1/3$ pokrajša s poznejšim $+1/3$.",
+            "2S_N(1)=\\left(1-\\tfrac13\\right)+\\left(\\tfrac12-\\tfrac14\\right)+\\left(\\tfrac13-\\tfrac15\\right)+\\cdots+\\left(\\tfrac1{N-1}-\\tfrac1{N+1}\\right)"
+          ],
+          [
+            "Tako ostanejo samo dva člena na začetku in dva na koncu.",
+            "S_N(1)=\\tfrac12\\left(1+\\tfrac12-\\tfrac1N-\\tfrac1{N+1}\\right)"
+          ],
+          [
+            "Ko $N$ raste, zadnja dva ulomka izgineta.",
+            "S(1)=\\lim_{N\\to\\infty}S_N(1)=\\tfrac12(1+\\tfrac12)=\\tfrac34"
+          ],
+          [
+            "Pri $x=-1$ se predznak ponavlja na dve mesti. Krajšanje deluje enako.",
+            "S_N(-1)=\\tfrac12\\left(1-\\tfrac12-\\tfrac{(-1)^{N-1}}N-\\tfrac{(-1)^N}{N+1}\\right)"
+          ],
+          [
+            "Tudi tu zadnja člena gresta proti nič.",
+            "S(-1)=\\lim_{N\\to\\infty} S_N(-1)=\\tfrac12(1-\\tfrac12)=\\tfrac14"
+          ]
+        ]
+      },
+      {
+        "title": "Številska vrsta pri $x=1/4$",
+        "lines": [
+          [
+            "Za številsko vrsto zapiševa $4^{1-n}=4(1/4)^n$. Zato iščeva $4S(1/4)$.",
+            "4^{1-n}=4(1/4)^n,\\qquad 4S(1/4)=2\\left[(4-\\tfrac14)\\ln(\\tfrac34)+1+\\tfrac18\\right]"
+          ],
+          [
+            "Pomnoživa in zbereva konstantni ter logaritemski člen.",
+            "4S(1/4)=\\frac94+\\frac{15}2\\ln\\!\\left(\\frac34\\right)"
+          ]
+        ]
+      }
     ],
     "sum24": [
-      [
-        "Preberi eksponent in imenovalec",
-        "Za območje potrebujemo splošni člen. Indeks se začne pri nič, zato preverimo tudi, ali je prvi člen povsod definiran.",
-        "a_n(x)=\\frac{x^{4n-1}}{4n+1},\\quad S(x)=\\sum_{n=0}^\\infty a_n(x)"
-      ],
-      [
-        "Preveri prvi člen",
-        "Najprej napišemo prvi člen, ker lahko izključi središče.",
-        "n=0:\\quad \\frac{x^{-1}}1=\\frac1x\\quad\\Rightarrow\\quad x\\ne0",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Pokrajšaj sosednja člena",
-        "Pri neničelnem $x$ v kvocientu pokrajšamo potence in delimo števec ter imenovalec z $n$.",
-        "\\left|\\frac{a_{n+1}}{a_n}\\right|=|x|^4\\frac{4n+1}{4n+5}=|x|^4\\frac{4+1/n}{4+5/n}"
-      ],
-      [
-        "Določi območje absolutne konvergence",
-        "Člena $1/n$ in $5/n$ izgineta. Absolutno konvergenco dobimo, ko je limita manjša od ena. Pri $|x|>1$ je količnik večji od ena v limiti, zato vrsta divergira.",
-        "L=|x|^4\\frac{4+0}{4+0}=|x|^4,\\qquad L<1\\iff |x|<1",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Vstavi oba robova",
-        "Pri $x=1$ so vsi členi pozitivni, pri $x=-1$ vsi negativni. Njihove velikosti primerjamo s harmonično vrsto.",
-        "a_n(1)=\\frac1{4n+1},\\quad a_n(-1)=-\\frac1{4n+1},\\qquad \\frac{1/(4n+1)}{1/n}=\\frac1{4+1/n}",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Primerjaj s harmonično vrsto",
-        "Ko gre $n$ v neskončnost, je limita količnika pozitivna in končna, zato imata primerjani pozitivni vrsti enako obnašanje. Harmonična vrsta divergira.",
-        "\\lim_{n\\to\\infty}\\frac1{4+1/n}=\\frac1{4+0}=\\frac14",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Uvedi pomožno vsoto",
-        "Želimo odvajati tako, da imenovalec izgine. Potenci zato dodamo dve z množenjem z $x^2$. Po seštevanju bomo to množenje razveljavili.",
-        "x\\in(-1,0)\\cup(0,1),\\quad T(x)=x^2S(x)=\\sum_{n=0}^\\infty\\frac{x^{4n+1}}{4n+1}",
-        {
-          "flow": [
-            "$x^{4n-1}\\cdot x^2=x^{4n+1}$",
-            "Odvod prinese faktor $4n+1$.",
-            "Ostane $(x^4)^n$."
+      {
+        "title": "Kje je prvi člen sploh definiran?",
+        "lines": [
+          [
+            "Za začetek si oglejva splošni člen vrste.",
+            "a_n(x)=\\frac{x^{4n-1}}{4n+1},\\quad S(x)=\\sum_{n=0}^\\infty a_n(x)"
+          ],
+          [
+            "Pri $n=0$ je prvi člen $1/x$. Zato $x=0$ izločiva.",
+            "n=0:\\quad \\frac{x^{-1}}1=\\frac1x\\quad\\Rightarrow\\quad x\\ne0"
           ]
-        }
-      ],
-      [
-        "Določi vrednost pomožne vrste v ničli",
-        "Čeprav $S(0)$ ni definirana, ima vrsta za $T$ samo pozitivne potence. Njena vrednost pri ničli bo določila integracijsko konstanto.",
-        "T(x)=x+\\frac{x^5}{5}+\\frac{x^9}{9}+\\cdots\\quad\\Rightarrow\\quad T(0)=0"
-      ],
-      [
-        "Preveri odvod enega člena",
-        "S potenčnim pravilom se v števcu pojavi prav faktor iz imenovalca. Zato je bilo koristno vpeljati $T$.",
-        "\\left(\\frac{x^{4n+1}}{4n+1}\\right)'=\\frac{4n+1}{4n+1}x^{4n}=(x^4)^n"
-      ],
-      [
-        "Seštej vrsto odvodov",
-        "Znotraj polmera smemo odvajati členoma. Dobljene potence tvorijo geometrijsko vrsto s količnikom $x^4$.",
-        "T'(x)=\\sum_{n=0}^\\infty(x^4)^n=\\frac1{1-x^4},\\qquad |x|<1",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Odvajaj po členih",
-        "Znotraj polmera smemo potenčno vrsto odvajati členoma. Potence v delni vsoti odvodov se množijo z istim količnikom $x^4$.",
-        "\\sum_{n=0}^{N}(4n+1)\\frac{x^{4n}}{4n+1}=\\sum_{n=0}^{N}(x^4)^n=\\frac{1-(x^4)^{N+1}}{1-x^4}",
-        {
-          "detail": "Kako iz delne vsote dobim ta ulomek?"
-        }
-      ],
-      [
-        "Preidi od delne vsote do odvoda",
-        "Za $|x|<1$ je tudi $x^4<1$, zato gre zadnja potenca proti nič. Vstavimo njeno limito.",
-        "\\lim_{N\\to\\infty}(x^4)^{N+1}=0,\\qquad T'(x)=\\frac{1-0}{1-x^4}",
-        {
-          "detail": "Kako iz delne vsote dobim ta ulomek?"
-        }
-      ],
-      [
-        "Razstavi četrto potenco",
-        "Pri $|x|<1$ sta $1-x^2$ in $1+x^2$ pozitivna. Ulomek razcepimo in primerjamo koeficienta pri 1 in $x^2$.",
-        "\\frac1{1-x^4}=\\frac A{1-x^2}+\\frac B{1+x^2}\\ \\Rightarrow\\ 1=(A+B)+(A-B)x^2\\ \\Rightarrow\\ A=B,\\quad 2A=1",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Razstavi še razliko kvadratov",
-        "V prvem ulomku razstavimo še razliko kvadratov. Primerjamo konstantni in linearni člen.",
-        "\\frac1{1-x^2}=\\frac D{1-x}+\\frac E{1+x}\\ \\Rightarrow\\ 1=(D+E)+(D-E)x\\ \\Rightarrow\\ D=E=\\tfrac12"
-      ],
-      [
-        "Vstavi dobljene števce",
-        "Vstavimo A = B = 1/2. Po razcepu prvi ulomek prispeva dve četrtini.",
-        "T'(x)=\\frac1{4(1-x)}+\\frac1{4(1+x)}+\\frac1{2(1+x^2)}"
-      ],
-      [
-        "Prepoznaj primitivne funkcije",
-        "Prvi imenovalec ima notranji odvod −1, drugi ima +1. Tretji ulomek je odvod arkus tangensa.",
-        "(-\\ln(1-x))'=\\frac1{1-x},\\quad(\\ln(1+x))'=\\frac1{1+x},\\quad(\\arctan x)'=\\frac1{1+x^2}"
-      ],
-      [
-        "Integriraj vse tri ulomke",
-        "Integriramo členoma. Minus pri prvem logaritmu izvira iz odvoda njegovega argumenta. Pri integriranju se pojavi ena skupna konstanta.",
-        "T(x)=-\\tfrac14\\ln(1-x)+\\tfrac14\\ln(1+x)+\\tfrac12\\arctan x+C"
-      ],
-      [
-        "Določi integracijsko konstanto",
-        "Vstavimo začetno vrednost pomožne vrste. Ker sta oba logaritma in arkus tangens pri teh argumentih nič, ostane samo C.",
-        "0=T(0)=-\\tfrac14\\ln1+\\tfrac14\\ln1+\\tfrac12\\arctan0+C=0+0+0+C\\ \\Rightarrow\\ C=0"
-      ],
-      [
-        "Vrni se iz T k S",
-        "Vstavimo dobljeni C, združimo logaritma in delimo z x². S tem dobimo zahtevano prvotno vsoto.",
-        "S(x)=\\frac{T(x)}{x^2}=\\frac{\\tfrac14\\ln\\!\\frac{1+x}{1-x}+\\tfrac12\\arctan x}{x^2},\\qquad 0<|x|<1"
-      ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kje vrsta konvergira?",
+        "lines": [
+          [
+            "Pri $x\\ne0$ v količniku pokrajšava potence. Ostane faktor $|x|^4$.",
+            "\\left|\\frac{a_{n+1}}{a_n}\\right|=|x|^4\\frac{4n+1}{4n+5}=|x|^4\\frac{4+1/n}{4+5/n}"
+          ],
+          [
+            "Limita je manjša od ena pri $|x|<1$ in večja od ena pri $|x|>1$.",
+            "L=|x|^4\\frac{4+0}{4+0}=|x|^4,\\qquad L<1\\iff |x|<1"
+          ],
+          [
+            "Na obeh robovih imajo členi stalen predznak. Njihove velikosti primerjava z $1/n$.",
+            "a_n(1)=\\frac1{4n+1},\\quad a_n(-1)=-\\frac1{4n+1},\\qquad \\frac{1/(4n+1)}{1/n}=\\frac1{4+1/n}"
+          ],
+          [
+            "Količnik gre proti $1/4$. Ker harmonična vrsta divergira, oba robova izločiva.",
+            "\\lim_{n\\to\\infty}\\frac1{4+1/n}=\\frac1{4+0}=\\frac14"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Zakaj pomnoživa ravno z $x^2$?",
+        "lines": [
+          [
+            "Pri odvajanju želiva pokrajšati $4n+1$. Za tolikšen eksponent potrebujeva še dve potenci $x$.",
+            "x^2 x^{4n-1}=x^{4n+1}"
+          ],
+          [
+            "Zato definirava $T=x^2S$. Na koncu bova ponovno delila z $x^2$.",
+            "x\\in(-1,0)\\cup(0,1),\\quad T(x)=x^2S(x)=\\sum_{n=0}^\\infty\\frac{x^{4n+1}}{4n+1}"
+          ],
+          [
+            "Vrsta za $T$ se začne z $x$, zato ji lahko pri ničli pripiševa vrednost nič.",
+            "T(x)=x+\\frac{x^5}{5}+\\frac{x^9}{9}+\\cdots\\quad\\Rightarrow\\quad T(0)=0"
+          ]
+        ]
+      },
+      {
+        "title": "Iz odvoda do geometrijske vrste",
+        "lines": [
+          [
+            "Odvajava en člen $T$. Faktor $4n+1$ pokrajša imenovalec.",
+            "\\left(\\frac{x^{4n+1}}{4n+1}\\right)'=\\frac{4n+1}{4n+1}x^{4n}=(x^4)^n"
+          ],
+          [
+            "Znotraj polmera lahko odvajava členoma. Dobiva geometrijsko vsoto s količnikom $x^4$.",
+            "\\sum_{n=0}^{N}(4n+1)\\frac{x^{4n}}{4n+1}=\\sum_{n=0}^{N}(x^4)^n=\\frac{1-(x^4)^{N+1}}{1-x^4}"
+          ],
+          [
+            "Ker je $|x|<1$, zadnja potenca izgine.",
+            "\\lim_{N\\to\\infty}(x^4)^{N+1}=0,\\qquad T'(x)=\\frac{1-0}{1-x^4}"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kako integrirava $1/(1-x^4)$?",
+        "lines": [
+          [
+            "Razstaviva $1-x^4$ in primerjava koeficiente pri $1$ in $x^2$.",
+            "\\frac1{1-x^4}=\\frac A{1-x^2}+\\frac B{1+x^2}\\ \\Rightarrow\\ 1=(A+B)+(A-B)x^2\\ \\Rightarrow\\ A=B,\\quad 2A=1"
+          ],
+          [
+            "Še $1-x^2$ razstaviva kot $(1-x)(1+x)$ in določiva oba števca.",
+            "\\frac1{1-x^2}=\\frac D{1-x}+\\frac E{1+x}\\ \\Rightarrow\\ 1=(D+E)+(D-E)x\\ \\Rightarrow\\ D=E=\\tfrac12"
+          ],
+          [
+            "Vstaviva dobljene polovice. Pred prvima ulomkoma zato dobiva četrtini.",
+            "T'(x)=\\frac1{4(1-x)}+\\frac1{4(1+x)}+\\frac1{2(1+x^2)}"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Izračun $T$ in vrnitev k $S$",
+        "lines": [
+          [
+            "Za prva dva ulomka potrebujeva logaritma, za tretjega pa arkus tangens.",
+            "(-\\ln(1-x))'=\\frac1{1-x},\\quad(\\ln(1+x))'=\\frac1{1+x},\\quad(\\arctan x)'=\\frac1{1+x^2}"
+          ],
+          [
+            "Integrirava. Pri prvem logaritmu nastane minus zaradi odvoda $1-x$.",
+            "T(x)=-\\tfrac14\\ln(1-x)+\\tfrac14\\ln(1+x)+\\tfrac12\\arctan x+C"
+          ],
+          [
+            "Pri $x=0$ je $T=0$. Oba logaritma in arkus tangens so tam nič, zato je $C=0$.",
+            "0=T(0)=-\\tfrac14\\ln1+\\tfrac14\\ln1+\\tfrac12\\arctan0+C=0+0+0+C\\ \\Rightarrow\\ C=0"
+          ],
+          [
+            "Združiva logaritma in deliva z $x^2$, da spet dobiva $S$.",
+            "S(x)=\\frac{T(x)}{x^2}=\\frac{\\tfrac14\\ln\\!\\frac{1+x}{1-x}+\\tfrac12\\arctan x}{x^2},\\qquad 0<|x|<1"
+          ]
+        ]
+      }
     ],
     "mtest": [
-      [
-        "Izberi majorantni kriterij",
-        "Iščemo eno omejitev, ki velja za vsako točko. Zato poiščemo številsko majoranto, odvisno le od indeksa.",
-        "f_n(x)=\\frac{\\sin(nx)}{n^2},\\qquad |f_n(x)|\\le M_n"
-      ],
-      [
-        "Omeji absolutno vrednost člena",
-        "Za vse realne x vzamemo absolutno vrednost in omejimo sinus.",
-        "\\left|\\frac{\\sin(nx)}{n^2}\\right|=\\frac{|\\sin(nx)|}{n^2}\\le\\frac1{n^2}=M_n",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Uporabi M-test",
-        "Majorantna vrsta je konvergentna p-vrsta z eksponentom 2. Ista ocena velja za vsak realni $x$. M-test zato da enakomerno konvergenco na celotni osi in s tem tudi konvergenco v vsaki točki.",
-        "\\sum_{n=1}^\\infty\\frac1{n^2}<\\infty\\quad\\Longrightarrow\\quad\\sum_{n=1}^\\infty\\frac{\\sin(nx)}{n^2}\\ \\text{konvergira enakomerno na }\\mathbb R",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Zapiši M-test kot implikacijo",
-        "Za drugo vrsto naj bo M veljavna majoranta. Po M-testu bi konvergenca njene številske vsote dala enakomerno konvergenco funkcijske vrste.",
-        "|f_n(x)|\\le M_n,\\quad\\sum M_n<\\infty\\quad\\Rightarrow\\quad\\sum f_n\\ \\text{konvergira enakomerno}"
-      ],
-      [
-        "Obrni smer sklepanja",
-        "Če bi našli meje $M_n$ s končno vsoto, bi M-test zagotovil enakomerno konvergenco. V nalogi je ta izključena. Zato vsaka izbira nenegativnih mej, ki omejujejo člene na celotnem intervalu, da divergentno vsoto.",
-        "\\sum f_n\\ \\text{ne konvergira enakomerno}\\quad\\Rightarrow\\quad\\sum M_n=\\infty"
-      ]
+      {
+        "title": "Kako istočasno omejiva vse člene?",
+        "lines": [
+          [
+            "Iščeva zgornjo mejo za velikost člena, ki velja za vse $x$.",
+            "f_n(x)=\\frac{\\sin(nx)}{n^2},\\qquad |f_n(x)|\\le M_n"
+          ],
+          [
+            "Sinus je po velikosti največ ena. Zato lahko vzameva $M_n=1/n^2$.",
+            "\\left|\\frac{\\sin(nx)}{n^2}\\right|=\\frac{|\\sin(nx)|}{n^2}\\le\\frac1{n^2}=M_n"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Zakaj iz tega sledita obe vrsti konvergence?",
+        "lines": [
+          [
+            "Pri vsakem izbranem $x$ primerjava absolutno vrsto s konvergentno vrsto $1/n^2$.",
+            "0\\le\\sum_{n=1}^N\\frac{|\\sin(nx)|}{n^2}\\le\\sum_{n=1}^\\infty\\frac1{n^2}"
+          ],
+          [
+            "Ista meja velja za vse $x$ hkrati. Zato M-test da enakomerno konvergenco na vsej osi.",
+            "\\sum_{n=1}^\\infty\\frac1{n^2}<\\infty\\quad\\Longrightarrow\\quad\\sum_{n=1}^\\infty\\frac{\\sin(nx)}{n^2}\\ \\text{konvergira enakomerno na }\\mathbb R"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kaj lahko sklepava o majoranti druge vrste?",
+        "lines": [
+          [
+            "Pri drugi vrsti bi vsaka seštevna majoranta zagotovila enakomerno konvergenco.",
+            "|f_n(x)|\\le M_n,\\quad\\sum M_n<\\infty\\quad\\Rightarrow\\quad\\sum f_n\\ \\text{konvergira enakomerno}"
+          ],
+          [
+            "Ker vrsta ne konvergira enakomerno, mora vsota vsake take majorante divergirati.",
+            "\\sum f_n\\ \\text{ne konvergira enakomerno}\\quad\\Rightarrow\\quad\\sum M_n=\\infty"
+          ]
+        ]
+      }
     ],
     "leg": [
-      [
-        "Uporabi nastavek iz predavanja",
-        "Na $(-1,1)$ je $1-x^2>0$. Po deljenju z njim sta koeficienta $-2x/(1-x^2)$ in 0 analitična okoli ničle. Zato uporabimo potenčni nastavek.",
-        "y=a_0+a_1x+a_2x^2+\\cdots=\\sum_{m=0}^\\infty a_m x^m",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Vstavi stopnjo nič v Legendrovo rekurzijo",
-        "Na str. 4 je povezava med koeficientoma pri $x^m$ in $x^{m+2}$. Za $n=0$ se faktor $m+1$ pokrajša.",
-        "a_{m+2}=-\\frac{(n-m)(n+m+1)}{(m+1)(m+2)}a_m=\\frac{m}{m+2}a_m\\quad(n=0)"
-      ],
-      [
-        "Določi sodo in liho vejo",
-        "Pri $m=0$ dobiš $a_2=0$, zato so vsi nadaljnji sodi koeficienti nič. Pri lihih indeksih vsak nov faktor pokrajša prejšnji imenovalec.",
-        "a_3=\\tfrac13a_1,\\quad a_5=\\tfrac35a_3=\\tfrac15a_1,\\quad a_7=\\tfrac57a_5=\\tfrac17a_1"
-      ],
-      [
-        "Vstavi koeficiente v nastavek",
-        "Ostaneta konstanta in vrsta z lihimi potencami. Začetna podatka nista predpisana, zato sta $a_0=A$ in $a_1=B$ poljubna.",
-        "y=A+B\\left(x+\\frac{x^3}{3}+\\frac{x^5}{5}+\\cdots\\right)"
-      ],
-      [
-        "Odštej logaritemski vrsti",
-        "Na str. 6 je razvoj za logaritem. V drugi vrstici vanj vstavi $-x$. Po odštevanju se sode potence izničijo, lihe pa podvojijo.",
-        "\\ln(1+x)=x-x^2/2+x^3/3-\\cdots,\\quad \\ln(1-x)=-x-x^2/2-x^3/3-\\cdots"
-      ],
-      [
-        "Preberi vsoto lihe vrste",
-        "Za $|x|<1$ oba logaritemska razvoja konvergirata. Razliko deli z dve in jo vstavi namesto oklepaja. Ker sta $1+x$ in $1-x$ pozitivna, lahko logaritma združiš.",
-        "y=A+\\tfrac B2[\\ln(1+x)-\\ln(1-x)]=A+\\tfrac B2\\ln\\frac{1+x}{1-x}",
-        {
-          "condition": true
-        }
-      ]
+      {
+        "title": "Kako dobiva zvezo med koeficienti?",
+        "lines": [
+          [
+            "Pri $|x|<1$ lahko deliva z $1-x^2$. Koeficienti so tam analitični, zato zapiševa potenčno vrsto.",
+            "y=a_0+a_1x+a_2x^2+\\cdots=\\sum_{m=0}^\\infty a_m x^m"
+          ],
+          [
+            "Pri $x^m$ da odvod $y''$ koeficient $a_{m+2}$. Preostala dva člena prispevata $a_m$.",
+            "(m+2)(m+1)a_{m+2}-m(m-1)a_m-2ma_m=0"
+          ],
+          [
+            "Zbereva faktorje pri $a_m$ in pokrajšava $m+1$. Tako dobiva rekurzijo.",
+            "(m+2)(m+1)a_{m+2}=m(m+1)a_m\\quad\\Longrightarrow\\quad a_{m+2}=\\frac{m}{m+2}a_m"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kaj se zgodi s sodimi in lihimi potencami?",
+        "lines": [
+          [
+            "Pri $m=0$ je $a_2=0$, zato izginejo tudi poznejši sodi členi. Za lihe vstaviva $m=1,3,5$.",
+            "a_3=\\tfrac13a_1,\\quad a_5=\\tfrac35a_3=\\tfrac15a_1,\\quad a_7=\\tfrac57a_5=\\tfrac17a_1"
+          ],
+          [
+            "Prosta ostaneta $a_0=A$ in $a_1=B$. Oba vstaviva v prvotni nastavek.",
+            "y=A+B\\left(x+\\frac{x^3}{3}+\\frac{x^5}{5}+\\cdots\\right)"
+          ]
+        ]
+      },
+      {
+        "title": "Katero funkcijo predstavlja ta vrsta?",
+        "lines": [
+          [
+            "Ko odštejeva logaritemski vrsti, sode potence izginejo, lihe pa se podvojijo.",
+            "\\ln(1+x)=x-x^2/2+x^3/3-\\cdots,\\quad \\ln(1-x)=-x-x^2/2-x^3/3-\\cdots"
+          ],
+          [
+            "Pri $|x|<1$ oba razvoja veljata. Razliko deliva z $2$ in združiva logaritma.",
+            "y=A+\\tfrac B2[\\ln(1+x)-\\ln(1-x)]=A+\\tfrac B2\\ln\\frac{1+x}{1-x}"
+          ]
+        ],
+        "condition": true
+      }
     ],
     "bessel": [
-      [
-        "Izberi Frobeniusov nastavek",
-        "Pri 8. vprašanju je šibko singularna točka podana. Takrat vzameš Frobeniusov nastavek z vodilno potenco $r$ in $a_0\\ne0$.",
-        "y=x^r\\sum_{k=0}^\\infty a_kx^k=a_0x^r+a_1x^{r+1}+\\cdots,\\qquad a_0\\ne0",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Prepoznaj red Besselove enačbe",
-        "Pri 10. vprašanju je podana nova enačba. V standardni Besselovi enačbi je koeficient ob $y$ enak $x^2-\\nu^2$. Primerjava da red 5.",
-        "x^2-\\nu^2=x^2-25\\quad\\Rightarrow\\quad\\nu=5"
-      ],
-      [
-        "Zapiši družino rešitev",
-        "Na $x>0$ je vodilni koeficient $x^2$ neničeln. Pri celem redu 5 sta neodvisni rešitvi $J_5$ in $Y_5$. Začetna podatka nista podana, zato sta obe konstanti poljubni.",
-        "y(x)=C_1J_5(x)+C_2Y_5(x),\\qquad x>0,\\quad C_1,C_2\\in\\mathbb R",
-        {
-          "condition": true
-        }
-      ]
+      {
+        "title": "Nastavek pri singularni točki",
+        "lines": [
+          [
+            "Pri šibko singularni točki pred potenčno vrsto postaviva $x^r$. Začetni koeficient $a_0$ je neničeln.",
+            "y=x^r\\sum_{k=0}^\\infty a_kx^k=a_0x^r+a_1x^{r+1}+\\cdots,\\qquad a_0\\ne0"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kateri red ima Besselova enačba?",
+        "lines": [
+          [
+            "Za red enačbe pogledava člen pri $y$ v standardni Besselovi enačbi.",
+            "x^2y''+xy'+(x^2-\\nu^2)y=0"
+          ],
+          [
+            "V nalogi je tam $x^2-25$. Torej je $\\nu^2=25$ in vzameva red $5$.",
+            "x^2-\\nu^2=x^2-25\\quad\\Rightarrow\\quad\\nu=5"
+          ]
+        ]
+      },
+      {
+        "title": "Kateri funkciji tvorita splošno rešitev?",
+        "lines": [
+          [
+            "Na $x>0$ sta neodvisni rešitvi $J_5$ in $Y_5$. Brez začetnih pogojev sta obe konstanti poljubni.",
+            "y(x)=C_1J_5(x)+C_2Y_5(x),\\qquad x>0,\\quad C_1,C_2\\in\\mathbb R"
+          ]
+        ],
+        "condition": true
+      }
     ],
     "ortho": [
-      [
-        "Sestavi integrand",
-        "Na podanem $[a,b]$ so $f,g,r$ zvezne, zato je tudi produkt zvezen in integrabilen. Utež $r(x)>0$ vsakemu delu intervala da pozitivno težo.",
-        "f(x)g(x)r(x)",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Seštej prispevke po intervalu",
-        "Za prispevek kratkega dela intervala upoštevaj tudi njegovo širino. Seštevanje po vsem intervalu da integral.",
-        "\\langle f,g\\rangle=\\int_a^b f(x)g(x)r(x)\\,dx"
-      ]
+      {
+        "title": "Kako v produktu upoštevava utež?",
+        "lines": [
+          [
+            "Pri istem $x$ pomnoživa vrednosti obeh funkcij in pozitivno utež.",
+            "f(x)g(x)r(x)"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kako iz vrednosti pri posameznem $x$ dobiva eno število?",
+        "lines": [
+          [
+            "Če vzameva $g=f$, zaradi pozitivne uteži dobiva povsod nenegativen izraz.",
+            "f(x)f(x)r(x)=f(x)^2r(x)\\ge0"
+          ],
+          [
+            "Prav vse te prispevke seštejeva z integralom od $a$ do $b$. Produkt je zvezen, zato integral obstaja.",
+            "\\langle f,g\\rangle=\\int_a^b f(x)g(x)r(x)\\,dx"
+          ]
+        ]
+      }
     ]
   }
 }

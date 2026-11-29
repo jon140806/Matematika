@@ -99,7 +99,10 @@ function chartModel(id,k,v){
   if(id==='sys22')twoSignals(t=>(2+t)*exp(-t),t=>(1.25+t/2)*exp(-t)-exp(t)/4,2.3,-2.5,2.4);
   else if(id==='sys23')twoSignals(t=>(1-t)*exp(t),t=>(2+t)*exp(t),2,-9,30);
   else if(id==='inverse'){x=[0,2];y=[-.7,4];label='t';let a=t=>exp(t)/2,b=t=>-exp(-t)/2,f=Math.sinh;graph('eᵗ / 2',a,lilac);graph('−e⁻ᵗ / 2',b,gold);graph('Vsota = sinh t',f);mark(v,f);caption='Pri t = '+fmt(v)+' se '+fmt(a(v))+' in '+fmt(b(v))+' seštejeta v '+fmt(f(v))+'.'}
-  else{let f=Math.cosh,g=Math.sinh;if(id==='system'&&k===0){x=[0,2];y=[0,4];label='t';points=[[0,1,mint],[0,0,lilac]];graph('y(0) = 1',t=>t===0?1:NaN);graph('z(0) = 0',t=>t===0?0:NaN);caption='Mesto začetnih podatkov je t = 0. Drsnik označuje čas opazovanja.';marks=[v]}else twoSignals(f,g,2,0,4)}
+  else if(id==='system'&&k===0){
+   x=[-.1,1];y=[-.15,1.25];points=[[0,1,mint],[0,0,lilac]];
+   caption='Pri času nič je lega 1 in hitrost 0.';
+  }else twoSignals(Math.cosh,Math.sinh,2,0,4);
  }else if(id==='devar'){x=[0,4];y=[-.5,.65];label='s';let f=s=>1/sqrt(3*s*s+4),g=s=>-3*s/(3*s*s+4)**1.5;graph('Y',f);graph('Y′',g,lilac);mark(v,f);caption='Pri s = '+fmt(v)+' se prispevka (3s² + 4)Y′ in 3sY izničita.'}
  else if(id==='shift'||id==='force24'||id==='force23'){
   const a=id==='shift'?v:id==='force24'?2:Math.PI/2, trig=id==='force23',u=t=>t-a;

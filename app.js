@@ -22,7 +22,11 @@ const current=()=>data(tab())[idx()];
 const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));canSave=true}catch{canSave=false}if(!canSave)$('saveState').textContent='Shranjevanje ni na voljo'}
 function counts(day){let total=0,done=0;for(const type of kinds){let items=course[type].filter(o=>!day||o.day===day);total+=items.length;let seen={};for(const item of items){let n=seen[item.day]||0;seen[item.day]=n+1;if(state.marks[idAt(type,n,item.day)])done++}}return {total,done,pct:Math.round(100*done/total)}}
-function resetView(){graphStage=tab()==='exercises'&&['atan','gauss'].includes(current()?.plot)?1:0;choice=null;flipped=false;notice='';sliderValue=undefined}
+function resetView(){
+ const plot=current()?.plot;
+ graphStage=tab()==='lessons'&&plot==='system'?2:tab()==='exercises'&&['atan','gauss'].includes(plot)?1:0;
+ choice=null;flipped=false;notice='';sliderValue=undefined;
+}
 function setDone(value=true){const id=currentId();const marks=inBank()?state.bank.marks:state.marks;if(value){marks[id]??=today()}else delete marks[id];save()}
 function migrateExerciseProgress(){
  if(state.originalExercises)return;
@@ -65,7 +69,7 @@ function layout(){
  $('tabs').innerHTML=kinds.map((t,i)=>'<button data-do="tab" data-val="'+t+'" class="'+(tab()===t?'selected':'')+'" aria-pressed="'+(tab()===t)+'">'+icon(['book','pen','cards'][i])+names[i]+'<span class="tabcount">'+data(t).length+'</span></button>').join('');
  dashboard();render();
 }
-function setDay(d){if(inBank())history.pushState(null,'',location.pathname+location.search);state.day=d;resetView();save();layout();$('side').classList.remove('open');$('menu').setAttribute('aria-expanded','false');window.scrollTo({top:0})}
+function setDay(d,showCardAnswer=false){if(inBank())history.pushState(null,'',location.pathname+location.search);state.day=d;resetView();flipped=showCardAnswer;save();layout();$('side').classList.remove('open');$('menu').setAttribute('aria-expanded','false');window.scrollTo({top:0})}
 function changeTab(t){state.tabs[state.day]=t;resetView();save();layout()}
 function selectItem(n){if(inBank())state.bank.selected[state.bank.topic]=data('drills')[n].plot;else state.indices[state.day+tab()]=n;resetView();save();render()}
 function showUnitStart(){const start=$('content').querySelector('h2');if(!$('dialog').open&&start){start.tabIndex=-1;start.focus({preventScroll:true});$('tabs').scrollIntoView({block:'start'})}}
@@ -103,38 +107,35 @@ function plotPanel(id,phase=graphStage){
  const cfg=plotSettings(id,phase), value=tab()==='lessons'?cfg[4]:(sliderValue??cfg[4]);
  const views={area:['Ploščina','Prirastek','Odvod'],gauss:['Začetna ploščina do R','Odvod in majoranta','Integral s kosinusom'],atan:['Ploščina','Notranji odvod'],betasub:['Prvotni integral','Nova spremenljivka','Vrednost integrala'],cubeta:['Prvotni integral','Nova spremenljivka'],loggamma:['Prvotni integral','Jedro gama'],leg:['Začetni člen','Koeficient','Polinom'],ortho:['Faktorja','Predznačena ploščina','Tekoči integral'],bessel:['Vodilni člen','Naslednja potenca','Regularna veja']};
  const chooser=tab()==='exercises'&&views[id]?'<div class="viewSelect"><label for="graphView">Pogled</label> <select id="graphView">'+views[id].map((name,i)=>'<option value="'+i+'" '+(i===graphStage?'selected':'')+'>'+name+'</option>').join('')+'</select></div>':'';
- return '<section class="plot" data-plot="'+id+'" data-phase="'+phase+'" aria-label="Interaktivni graf"><div class="plotHead">'+icon('wave')+(tab()==='lessons'?'Ponazoritev':'Graf naloge')+'</div>'+chooser+'<div class="drawing"></div><div class="legend"></div><div class="sliderbox"><label for="slide-'+phase+'">'+cfg[0]+'<output for="slide-'+phase+'"></output></label><input id="slide-'+phase+'" type="range" min="'+cfg[1]+'" max="'+cfg[2]+'" step="'+cfg[3]+'" value="'+value+'"></div><p class="caption"></p></section>';
+ const fixed=id==='system'&&phase===0;
+ const slider=fixed?'':'<div class="sliderbox"><label for="slide-'+phase+'">'+cfg[0]+'<output for="slide-'+phase+'"></output></label><input id="slide-'+phase+'" type="range" min="'+cfg[1]+'" max="'+cfg[2]+'" step="'+cfg[3]+'" value="'+value+'"></div>';
+ return '<section class="plot" data-plot="'+id+'" data-phase="'+phase+'" aria-label="Graf"><div class="plotHead">'+icon('wave')+(tab()==='lessons'?graphViews[id][phase]:'Graf naloge')+'</div>'+chooser+'<div class="drawing"></div><div class="legend"></div>'+slider+'<p class="caption"></p></section>';
 }
 function drawPlot(panel){
- const value=+panel.querySelector('input').value,phase=+panel.dataset.phase;
+ const value=Number(panel.querySelector('input')?.value??0),phase=+panel.dataset.phase;
  const m=chartModel(panel.dataset.plot,phase,value);
 
- panel.querySelector('output').textContent=fmt(value);
+ const output=panel.querySelector('output');
+ if(output)output.textContent=fmt(value);
  if(tab()==='lessons'){
-  panel.querySelector('.caption').innerHTML=current().steps[phase][3];
   if(current().plot==='area'){
    m.keys.x='x · spremenljivka integriranja';m.keys.y=phase===2?'Δf/h · sprememba višine na enoto parametra':'f · vrednost funkcije';
    m.keys.areas=[['F(0) · začetna ploščina','F(a) − F(0) · sprememba'],['F(a) · prvotna ploščina','ΔF · prirastek'],['F′(a) · odvod']][phase];
   }
-  if(m.caption)panel.querySelector('.caption').append(' '+m.caption);
- }else panel.querySelector('.caption').textContent=m.caption;
- if(tab()==='lessons')m.caption=panel.querySelector('.caption').textContent;
+ }
+ panel.querySelector('.caption').textContent=m.caption;
  panel.querySelector('.drawing').innerHTML=svgChart(m).replaceAll('graph-clip','graph-clip-'+phase);
  const legend=(kind,color,text)=>'<span class="graphKey '+kind+'" style="--key:'+color+'"><i></i>'+escapeGraph(text)+'</span>';
  panel.querySelector('.legend').innerHTML=[
+   ...(m.keys.points||[]).map((name,i)=>legend('pointKey',m.points[i][2],name)),
    ...m.curves.map((c,i)=>legend('curveKey',c.color,m.keys.curves[i]||c.name)),
    ...m.fills.map((f,i)=>legend('areaKey',f.color,m.keys.areas[i])),
    ...m.bars.map((bar,i)=>legend('areaKey',m.barColors[i],m.keys.bars[i]+' = '+fmt(bar[1])))
  ].join('');
- if(current().plot==='leib'&&phase<2){
-  const scene=panel.closest('.scene'),u=value/2,b=1+value,h=.24;
+ if(tab()==='lessons'&&current().plot==='leib'&&phase<2){
+  const scene=panel.closest('.graphLesson'),u=value/2,b=1+value,h=.24;
   const pair=(symbol,meaning,n,index)=>'<span class="boundary b'+index+'"><b>'+symbol+'</b> '+meaning+' <strong>'+fmt(n)+'</strong></span>';
   scene.querySelector('.boundaryKeys').innerHTML=pair('u','leva',u,0)+(phase?pair('u₊','nova leva',u+h/2,3):'')+pair('v','desna',b,1)+(phase?pair('v₊','nova desna',b+h,2):'');
-  scene.querySelectorAll('.formula mi,.formula msub,.calcLine mi,.calcLine msub').forEach(node=>{
-    if(node.parentElement.tagName.toLowerCase()==='msub')return;
-    const role={'u':0,'v':1,'v+':2,'u+':3}[node.textContent.trim()];
-    if(role!==undefined)node.setAttribute('mathcolor',['#006353','#613398','#835000','#a32a59'][role]);
-  });
  }
 
 }
@@ -169,44 +170,81 @@ function compactFigure(label,model,clip){
  const svg=svgChart(model).replaceAll('graph-clip',clip);
  return '<figure class="stepFigure"><strong>'+escapeGraph(label)+'</strong><div class="drawing">'+svg+'</div><div class="legend">'+keys.join('')+'</div><figcaption>'+escapeGraph(model.caption)+'</figcaption></figure>';
 }
-function exerciseProcedure(steps){
- const main=[];
- steps.forEach((step,index)=>{
-  const flow=step.flow?'<div role="list" aria-label="Pot računa" class="stepFlow">'+step.flow.map((part,i)=>
-   '<div role="listitem">'+(i?'<span class="flowArrow" aria-hidden="true"></span>':'')+'<span class="flowPart">'+part+'</span></div>').join('')+'</div>':'';
-  const reasonLabel=step.condition?'<b class="conditionLabel">Pogoj</b>':'<b>Zakaj?</b>';
-  const body='<h3>'+step.action+'</h3><p>'+reasonLabel+' '+step.reason+'</p>'+flow+'<div class="calcLine">'+step.equation+'</div>'+
-   (step.visual?stepFigure(step.visual,index):'');
-  if(!step.detail){main.push({body,notes:[]});return}
-  const notes=main[main.length-1].notes;
-  let group=notes[notes.length-1];
-  if(group?.title!==step.detail){group={title:step.detail,rows:[]};notes.push(group)}
-  group.rows.push('<div class="noteStep">'+body+'</div>');
+function exerciseProcedure(groups){
+ const steps=groups.map((group,index)=>{
+  const lines=group.lines.map(([reason,equation])=>
+   '<p class="explanationLine">'+reason+'</p><div class="calcLine">'+equation+'</div>').join('');
+  const figures=(group.visuals||[]).map((id,i)=>stepFigure(id,index+'-'+i)).join('');
+  return '<li><h3>'+group.title+'</h3>'+lines+figures+'</li>';
  });
- return '<div class="calculation exerciseProcedure"><ol>'+main.map(({body,notes})=>'<li>'+body+
-  notes.map(group=>'<details class="stepNote"><summary>'+group.title+'</summary>'+group.rows.join('')+'</details>').join('')+'</li>').join('')+'</ol></div>';
+ return '<div class="calculation exerciseProcedure"><ol>'+steps.join('')+'</ol></div>';
+}
+const graphViews={
+ area:['Začetna ploščina','Pas med krivuljama','Ploščina pod odvodom'],
+ leib:['Meji integrala','Premik obeh mej','Trije prispevki k odvodu'],
+ tail:['Odrezani integral','Ovojnici odvoda','Napaka po rezu'],
+ gamma:['Jedro gama','Zaporedna argumenta','Enakost ploščin'],
+ beta:['Jedro beta','Vsota in delež','Produkt gama in beta'],
+ betasub:['Pred zamenjavo','Po zamenjavi','Integral do izbrane meje'],
+ lap:['Signal in utež','Utežena ploščina','Transformiranka'],
+ deriv:['Uteženi odvod','Integral po delih','Faktor časa'],
+ system:['Začetna lega in hitrost','Eksponentna člena','Lega in hitrost skozi čas'],
+ gaussTheory:['Integral po polmeru','Ovojnici odvoda','Vrednost integrala'],
+ shift:['Preklop sile','Popravek po preklopu','Faktor zamika'],
+ conv:['Prekrivanje signalov','Ploščina produkta','Konvolucija skozi čas'],
+ impulse:['Ploščina sunka','Utežena ploščina','Limita pri oženju'],
+ radius:['Kvocient členov','Vsoti na krajiščih','Interval konvergence'],
+ series:['Razlika dveh vsot','Geometrijska vsota','Integrirana vrsta'],
+ uniform:['Meja člena','Meja celotnega repa','Vsota petih členov'],
+ leg:['Konstantni člen','Kvadratni člen','Legendrov polinom'],
+ bessel:['Vodilna potenca','Naslednji člen','Približek regularne rešitve'],
+ ortho:['Faktorja produkta','Predznačeni ploščini','Integral do meje'],
+ pde:['Prerez pri izbranem y','Primerjava prerezov','Odvoda prereza']
+};
+function graphLesson(o){
+ const options=graphViews[o.plot].map((name,i)=>'<option value="'+i+'" '+(i===graphStage?'selected':'')+'>'+name+'</option>').join('');
+ return '<div class="graphText"><h3>Kaj opazujem na grafu?</h3><label for="lessonView">Pogled</label><select id="lessonView">'+options+'</select><p>'+o.observations[graphStage]+'</p>'+(o.plot==='leib'&&graphStage<2?'<div class="boundaryKeys"></div>':'')+'</div>'+plotPanel(o.plot,graphStage);
+}
+function laplaceTable(pairs){
+ const entries=pairs?course.laplace.pairs:course.laplace.rules;
+ const rows=entries.map(([name,formula,note,proof],i)=>{
+  const key='proof-'+(pairs?'pair-':'rule-')+i;
+  const lines=proof.map(([why,eq])=>'<div class="proofLine"><p>'+why+'</p><div class="calcLine">'+eq+'</div></div>').join('');
+  return '<tr><th scope="row">'+name+'</th><td><div class="calcLine">'+formula+'</div><button class="showProof" type="button" aria-label="Izpeljava · '+name+'" aria-expanded="false" aria-controls="'+key+'">Od kod ta formula?</button></td><td>'+note+'</td></tr>'+
+   '<tr class="proofRow" id="'+key+'" hidden><td colspan="3">'+lines+'</td></tr>';
+ }).join('');
+ const title=pairs?'Osnovni pari Laplaceove transformacije':'Pravila računanja z Laplaceovo transformacijo';
+ const guide=pairs?'V zavitem oklepaju poišči svojo časovno funkcijo. Desno od enačaja preberi njeno transformiranko. Za inverz beri od desne proti levi.':'V tabeli <i>F</i> pomeni transformiranko funkcije <i>f</i>, <i>G</i> pa transformiranko funkcije <i>g</i>. Pravila veljajo za dovolj velik <i>s</i>, kjer navedene transformiranke obstajajo.';
+ return '<section class="laplaceTable" id="'+(pairs?'laplacePairs':'laplaceRules')+'" tabindex="-1"><h3>'+title+'</h3><p>'+guide+'</p><table aria-label="'+title+'"><thead><tr><th scope="col">'+(pairs?'Funkcija':'V izrazu vidiš')+'</th><th scope="col">Transformacija</th><th scope="col">'+(pairs?'Pogoj':'Kako uporabiš pravilo')+'</th></tr></thead><tbody>'+rows+'</tbody></table>'+(pairs?'<p class="tableExample">'+course.laplace.example+'</p>':'')+'</section>';
+}
+function story(o){
+ const intro='<dl class="theoryIntro"><dt>Kaj je to?</dt><dd>'+o.intro.meaning+'</dd><dt>Zakaj to uporabim?</dt><dd>'+o.intro.use+'</dd><dt>Kako to prepoznam?</dt><dd>'+o.intro.recognize+'</dd></dl>';
+ const [situation,formula,outcome]=o.example;
+ const example='<section class="theoryExample" id="theoryExample" tabindex="-1"><h3>Primer uporabe</h3><div class="exampleBody"><div class="exampleText"><p>'+situation+'</p><div class="calcLine">'+formula+'</div><p>'+outcome+'</p></div>'+exampleSketch(o.plot)+'</div></section>';
+ const rows=o.story.map(([prose,equation],i)=>{
+  const result=i===o.resultRow;
+  return '<div class="storyRow'+(result?' storyResult':'')+'"><p>'+prose+'</p><div class="calcLine">'+equation+'</div></div>';
+ }).join('');
+ return '<article class="derivation" id="derivation">'+intro+example+'<section class="storyStart" id="storyStart" tabindex="-1"><h3>Izpeljava</h3><p class="storyGoal">'+o.goal+'</p><div class="calcLine">'+o.given+'</div></section>'+rows+'</article>';
 }
 function lesson(){
  const o=current(),done=!!state.marks[currentId()];
- const lab=['gamma','beta'].includes(o.plot);
- const intuition='<h3>'+o.intuition[0]+'</h3><p>'+o.intuition[1]+'</p>';
- const start=lab?'<section class="intuitionLab lesson"><div class="explain"><h3>Prepoznaj zapis na primeru</h3><div class="labCalculation"></div>'+intuition+'</div>'+areaLab(o.plot)+'</section>':'';
+ const lab=['gamma','beta'].includes(o.plot)?'<section class="intuitionLab lesson"><div class="explain"><h3>Prepoznaj zapis na primeru</h3><div class="labCalculation"></div></div>'+areaLab(o.plot)+'</section>':'';
  const facts=[['Pogoji veljavnosti',o.conditions],['Oznake',o.symbols]];
- const intro='<section class="concept"><h3>Definicija</h3><p>'+o.definition+'</p><div class="labEquation calcLine">'+o.pattern+'</div><dl>'+facts.map(([name,value])=>'<div><dt>'+name+'</dt><dd>'+value+'</dd></div>').join('')+'</dl><h3>Kako prepoznaš obliko?</h3><p>'+o.recognition+'</p></section>';
- const rules='<section class="concept computeRules"><h3>Pravila računanja</h3>'+o.computeRules.map(([when,formula])=>'<div><p>'+when+'</p><div class="calcLine">'+formula+'</div></div>').join('')+'</section>';
- const scenes=o.steps.map(([heading,reason,formula,,rows],i)=>{
-  const result='<div class="formula calcLine">'+formula+'</div>';
-  const boundaries=o.plot==='leib'&&i<2?'<div class="boundaryKeys"></div>':'';
-  const given=o.plot==='gaussTheory'&&i===0;
-  const derivation=rows?calculation(rows,'Izpeljava po vrsticah'):'';
-  const details=rows?'<div class="derivationRows">'+(given?'<details><summary>Od kod pride začetna vrednost?</summary>'+derivation+'</details>':derivation+result)+'</div>':'';
-  return '<section class="lesson scene"><div class="explain">'+(!lab&&i===0?'<div class="firstLook">'+intuition+'<div class="quickCalc"><b>Kako računaš</b>'+o.quickCalc+'</div></div>':'')+'<div class="stepLabel">Izpeljava · '+(i+1)+' / '+o.steps.length+'</div><h2>'+heading+'</h2><p><b>Zakaj?</b> '+reason+'</p><p class="sceneCondition"><b>Pogoj za ta korak</b> '+o.stepConditions[i]+'</p>'+(rows&&!given?'':result)+boundaries+'</div>'+plotPanel(o.plot,i)+details+'</section>';
- });
- const cases=o.cases?'<section class="concept ruleCases"><h3>Kateri členi ostanejo?</h3><p>Za vsak premični rob pomnoži višino s hitrostjo meje. Če je integrand odvisen samo od <i>x</i>, je notranji odvod enak nič.</p><dl>'+o.cases.map(([label,formula])=>'<div><dt>'+label+'</dt><dd class="calcLine">'+formula+'</dd></div>').join('')+'</dl></section>':'';
+ const reference='<div class="concept"><h3>Definicija</h3><p>'+o.definition+'</p><div class="labEquation calcLine">'+o.pattern+'</div><dl>'+facts.map(([name,value])=>'<div><dt>'+name+'</dt><dd>'+value+'</dd></div>').join('')+'</dl><h3>Kako prepoznaš obliko?</h3><p>'+o.recognition+'</p></div>';
+ const rules='<div class="computeRules">'+o.computeRules.map(([when,formula])=>'<div><p>'+when+'</p><div class="calcLine">'+formula+'</div></div>').join('')+'</div>';
+ const cases=o.cases?'<div class="concept ruleCases"><h3>Kateri členi ostanejo?</h3><dl>'+o.cases.map(([label,formula])=>'<div><dt>'+label+'</dt><dd class="calcLine">'+formula+'</dd></div>').join('')+'</dl></div>':'';
  let practice='';
- if(o.plot==='leib')practice=unitLink('exercises','atan','Kolokvij 2023 · premična zgornja meja');
+ if(o.plot==='leib')practice=btn('goto','Teorija 2022 · izračun za obe premični meji','quiet','data-val="cards,1,1"')+unitLink('exercises','atan','Kolokvij 2023 · premična zgornja meja');
  if(o.plot==='gaussTheory')practice=unitLink('exercises','gauss','Gaussova naloga s kolokvija');
- return '<div class="lessonName"><h2>'+o.title+'</h2></div>'+lessonEvidence(o)+intro+start+rules+cases+scenes.join('')+practice+'<div class="finish"><span>'+nextName()+'</span>'+btn(done?'advance':'learn',done?'Nadaljuj':'Znam izpeljati · nadaljuj','action')+(done?btn('unlearn','Ponovno v učenje','quiet'):'')+'</div>';
+ const isLaplace=o.day===3||o.day===4;
+ const jump=(id,label)=>'<a href="#'+id+'" data-jump="'+id+'">'+label+'</a>';
+ const links=jump('theoryExample','Primer')+jump('storyStart','Izpeljava')+jump('lessonGraph','Graf')+(isLaplace?jump('laplacePairs','Osnovni pari')+jump('laplaceRules','Pravila računanja'):'');
+ const tables=isLaplace?'<div class="laplaceReference">'+laplaceTable(true)+laplaceTable(false)+'</div>':'';
+ return '<div class="lessonName"><h2>'+o.title+'</h2><div class="lessonLinks">'+links+'</div></div>'+story(o)+'<section class="graphLesson" id="lessonGraph" tabindex="-1">'+graphLesson(o)+'</section>'+lab+tables+
+  '<details class="base lessonReference"><summary>Definicija, formule in pogoji</summary>'+reference+rules+cases+'</details>'+
+  '<details class="base lessonReference"><summary>Kaj poiščem v predavanju in na kolokviju?</summary>'+lessonEvidence(o)+practice+'</details>'+
+  '<div class="finish"><span>'+nextName()+'</span>'+btn(done?'advance':'learn',done?'Nadaljuj':'Znam izpeljati · nadaljuj','action')+(done?btn('unlearn','Ponovno v učenje','quiet'):'')+'</div>';
 }
 function unitLink(kind,plot,label){
  const index=data(kind).findIndex(item=>item.plot===plot);
@@ -226,8 +264,8 @@ function exercise(){
  const prompt='<header class="exercisePrompt"><div class="taskmeta">'+icon('pen')+citation+'</div><h2>'+o.title+'</h2><div class="question">'+o.prompt+'</div></header>';
  const quiz='<div class="quiz"><h3>'+o.quiz[0]+'</h3><div class="options">'+order.map(i=>btn('answer',answers[i],choice===i?(i===0?'right':'wrong'):'','data-val="'+i+'"')).join('')+'</div><div class="feedback" role="status">'+(choice===0?'Pravilno. Pred potrditvijo samostojno zapiši še celoten postopek.':choice!==null?'Poskusi še enkrat. '+o.hint+'':'')+'</div><div class="actrow">'+(done?(inBank()&&course.drills.every(o=>state.bank.marks[o.plot])?'<strong>Vse vaje so rešene.</strong>':btn('advance','Nadaljuj','action'))+btn('unlearn','✓ Rešeno · ponovi','quiet'):choice===0?btn('learn','Znam rešiti brez pomoči','action'):'')+'</div></div>';
  const help='<details class="base exerciseHelp"><summary>Namig, razlaga in graf</summary><div class="helpBody">'+hint+reading(o.symbols)+application('Uporaba',o.purpose)+'<div class="method"><b>Kako prepoznaš metodo</b><p>'+o.cue+'</p>'+theoryLink(o)+'</div>'+guide+plotPanel(o.plot)+afterGraph+'</div></details>';
- const solution='<details class="base"><summary>Postopek po korakih</summary>'+exerciseProcedure(o.worked)+'<details class="base formulaReference"><summary>Uporabljene formule</summary>'+ruleBridge(o.rules)+'</details></details>';
- return '<article class="practice" data-unit="'+currentId()+'">'+prompt+quiz+help+solution+'</article>';
+ const solution='<details class="base solution" open><summary>Rešitev po korakih</summary>'+exerciseProcedure(o.worked)+'<details class="base formulaReference"><summary>Uporabljene formule</summary>'+ruleBridge(o.rules)+'</details></details>';
+ return '<article class="practice" data-unit="'+currentId()+'">'+prompt+solution+help+quiz+'</article>';
 }
 function flash(){
  const c=current(),done=!!state.marks[currentId()];
@@ -237,11 +275,9 @@ function render(){
  const active=document.activeElement,within=$('content').contains(active),oldAct=active?.dataset.do,oldVal=active?.dataset.val;
  const previous=$('content').querySelector('.practice');
  const opened=previous?.dataset.unit===currentId()?Array.from(previous.children).filter(el=>el.tagName==='DETAILS').map(el=>el.open):[];
- const openedNotes=previous?.dataset.unit===currentId()?Array.from(previous.querySelectorAll('.stepNote'),note=>note.open):[];
  const fin=state.day===6&&tab()==='exercises'?'<div class="dayfinish"><div><h2>Preizkus s staro polo</h2><p>Računska pola traja 90 minut, teoretična 30 minut.</p></div>'+btn('archive','Izberi kolokvij')+'</div>':'';
  $('content').innerHTML=toolbar()+(tab()==='lessons'?lesson():tab()==='cards'?flash():exercise())+fin;document.querySelectorAll('#content .plot[data-plot]').forEach(drawPlot);document.querySelectorAll('#content .areaLab').forEach(drawAreaLab);
  if(opened.length)document.querySelectorAll('#content .practice > details').forEach((el,i)=>el.open=opened[i]);
- if(openedNotes.length)document.querySelectorAll('#content .stepNote').forEach((note,i)=>note.open=openedNotes[i]);
  if(within){let match=oldAct&&Array.from($('content').querySelectorAll('[data-do]')).find(b=>b.dataset.do===oldAct&&b.dataset.val===oldVal);let next=match||$('content').querySelector('.explain h2,.practice h2,.flash h2');if(next){if(next.tagName==='H2')next.tabIndex=-1;next.focus({preventScroll:true})}}
 }
 function modal(title,html){
@@ -249,7 +285,7 @@ function modal(title,html){
 }
 const paperNames=['Račun 2022','Račun 2023','Račun 2024','Teorija 2022'];
 const paperEx=[['gauss','sys22','betasub','sum22'],['atan','cubeta','sys23','triple','force23'],['root','loggamma','betarec','force24','sum24']];
-const theoryRefs=[['Premikajoči se meji','lessons',1,1,'b'],['Četrti odvod','cards',3,2,'d'],['Faktor t in drugi odvod','exercises',3,'devar','d'],['Kontrapozicija M-testa','exercises',5,'mtest','a'],['Definicija enakomerne konvergence integrala','cards',1,2,''],['Razširitev funkcije gama','cards',2,2,''],['Vrednost B(3, ½)','cards',2,4,''],['Frobeniusov nastavek','cards',6,0,''],['Uteženi skalarni produkt','exercises',6,'ortho',''],['Besselova enačba','exercises',6,'bessel','']];
+const theoryRefs=[['Premikajoči se meji','cards',1,1,'b'],['Četrti odvod','cards',3,2,'d'],['Faktor t in drugi odvod','exercises',3,'devar','d'],['Kontrapozicija M-testa','exercises',5,'mtest','a'],['Definicija enakomerne konvergence integrala','cards',1,2,''],['Razširitev funkcije gama','cards',2,2,''],['Vrednost B(3, ½)','cards',2,4,''],['Frobeniusov nastavek','cards',6,0,''],['Uteženi skalarni produkt','exercises',6,'ortho',''],['Besselova enačba','exercises',6,'bessel','']];
 let pdfUrls={};
 function pdfLink(i){
  if(!pdfUrls[i]){const bytes=Uint8Array.from(atob(typeof i==='number'?course.papers[i]:course.sources[i]),c=>c.charCodeAt(0));pdfUrls[i]=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}))}
@@ -268,13 +304,31 @@ function showProgress(){const all=counts(),d=counts(state.day),n=Object.values(s
 $('menu').onclick=()=>{const open=$('side').classList.toggle('open');$('menu').setAttribute('aria-expanded',open)};
 document.addEventListener('change',e=>{if(e.target.id==='bankTopic'){state.bank.topic=+e.target.value;resetView();save();layout();$('bankTopic').focus()}if(e.target.id==='item'){selectItem(+e.target.value);$('item').focus({preventScroll:true})}if(e.target.id==='graphView'){graphStage=+e.target.value;sliderValue=undefined;render();$('graphView').focus({preventScroll:true})}});
 document.addEventListener('input',e=>{const lab=e.target.closest('.areaLab');if(lab){drawAreaLab(lab);return}if(e.target.matches('.plot input[type=range]')){if(tab()!=='lessons')sliderValue=+e.target.value;drawPlot(e.target.closest('.plot'))}});
+document.addEventListener('change',e=>{
+ if(e.target.id==='lessonView'){
+  graphStage=Number(e.target.value);
+  const graph=$('lessonGraph');
+  graph.innerHTML=graphLesson(current());
+  drawPlot(graph.querySelector('.plot'));
+  $('lessonView').focus({preventScroll:true});
+ }
+});
 document.addEventListener('click',e=>{
+ const proof=e.target.closest('.showProof');
+ if(proof){
+  const row=$(proof.getAttribute('aria-controls')),open=row.hidden;
+  row.hidden=!open;
+  proof.setAttribute('aria-expanded',String(open));
+  return;
+ }
+ const jump=e.target.closest('[data-jump]');
+ if(jump){e.preventDefault();const target=$(jump.dataset.jump);target.focus({preventScroll:true});target.scrollIntoView({block:'start'});return}
  const b=e.target.closest('[data-do]');if(!b)return;const act=b.dataset.do,val=b.dataset.val;
  if(act==='day'){setDay(+val);return}if(act==='tab'){changeTab(val);return}
  if(act==='materials'){modal('Gradivo za '+state.day+'. dan',basics()+extraMaterial());return}if(act==='archive'){openArchive();return}if(act==='paper'){archiveIndex=+val;openArchive();return}
  if(act==='sourcePDF'){modal(val,'<p>Izvirno gradivo za '+state.day+'. učni dan.</p><div class="paperActions"><a class="action" href="'+pdfLink(val)+'" target="_blank" rel="noopener">Odpri PDF</a></div>');return}
  if(act==='close'){$('dialog').close();return}if(act==='progress'){showProgress();return}
- if(act==='goto'){const [type,d,i]=val.split(',');$('dialog').close();state.tabs[d]=type;state.indices[d+type]=+i;setDay(+d);return}
+ if(act==='goto'){const [type,d,i]=val.split(',');$('dialog').close();state.tabs[d]=type;state.indices[d+type]=+i;setDay(+d,type==='cards');return}
  if(act==='starttimer'){state.timer={i:archiveIndex,end:Date.now()+(archiveIndex===3?30:90)*60000};save();openArchive();return}
  if(act==='stoptimer'){state.timer=null;save();openArchive();return}
  if(act==='answer')choice=+val;

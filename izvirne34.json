@@ -19,41 +19,46 @@
         ]
       ],
       "worked": [
-        [
-          "Dopolni kvadrat",
-          "Prva dva člena sta začetek kvadrata vsote. V kvadrat porabiš eno od obeh enic.",
-          "s^2+2s+2=(s^2+2s+1)+1=(s+1)^2+1^2"
-        ],
-        [
-          "Prilagodi števec",
-          "Kosinus potrebuje isti premik kot imenovalec. Prištej in odštej 3, da ohraniš prvotni števec.",
-          "3s=3s+3-3=3(s+1)-3"
-        ],
-        [
-          "Razdeli ulomek",
-          "Člena v števcu loči. Prvi ima števec za kosinus, drugi za sinus frekvence 1.",
-          "H(s)=3\\frac{s+1}{(s+1)^2+1}-3\\frac{1}{(s+1)^2+1}",
-          {
-            "flow": [
-              "$3(s+1)-3$",
-              "dva ulomka z istim imenovalcem",
-              "kosinusni člen minus sinusni člen"
+        {
+          "title": "Kateri premik se skriva v imenovalcu?",
+          "lines": [
+            [
+              "V imenovalcu dopolniva kvadrat. Za $(s+1)^2$ potrebujeva samo eno od obeh enic.",
+              "s^2+2s+2=(s^2+2s+1)+1=(s+1)^2+1^2"
+            ],
+            [
+              "Tudi v števcu želiva $s+1$. Zato prištejeva in odštejeva $3$.",
+              "3s=3s+3-3=3(s+1)-3"
             ]
-          }
-        ],
-        [
-          "Preberi para iz tabele",
-          "Imenovalec pri sinusu in kosinusu je isti. O tem, kateri par uporabiš, odloči števec. Zamenjava $s$ s $s+1$ v obeh parih pomeni faktor $e^{-t}$.",
-          "\\frac{s}{s^2+1}\\longleftrightarrow\\cos t,\\qquad \\frac1{s^2+1}\\longleftrightarrow\\sin t"
-        ],
-        [
-          "Vrni se v čas",
-          "Premik za 1 v obeh ulomkih doda isti faktor dušenja. Ohranita se oba koeficienta. Obe dobljeni funkciji vsebujeta $e^{-t}$, zato transformaciji konvergirata pri $s>-1$.",
-          "h(t)=3e^{-t}\\cos t-3e^{-t}\\sin t",
-          {
-            "condition": true
-          }
-        ]
+          ]
+        },
+        {
+          "title": "Ločiva kosinusni in sinusni del",
+          "lines": [
+            [
+              "Ulomek razdeliva na dva, po enega za vsak člen v števcu.",
+              "H(s)=3\\frac{s+1}{(s+1)^2+1}-3\\frac{1}{(s+1)^2+1}"
+            ],
+            [
+              "Pri prvem prepoznava števec za kosinus, pri drugem za sinus.",
+              "\\frac{s}{s^2+1}\\longleftrightarrow\\cos t,\\qquad \\frac1{s^2+1}\\longleftrightarrow\\sin t"
+            ]
+          ]
+        },
+        {
+          "title": "Kako premik vpliva na rezultat?",
+          "lines": [
+            [
+              "V obeh parih je $s$ zamenjan z $s+1$. V času zato pomnoživa z $e^{-t}$.",
+              "F(s+1)\\longleftrightarrow e^{-t}f(t)"
+            ],
+            [
+              "Sestaviva oba člena z njunima predznakoma. Transformiranka velja pri $s>-1$.",
+              "h(t)=3e^{-t}\\cos t-3e^{-t}\\sin t"
+            ]
+          ],
+          "condition": true
+        }
       ],
       "quiz": [
         "Kateri signal ima dano transformiranko?",
@@ -81,51 +86,59 @@
         ]
       ],
       "worked": [
-        [
-          "Prepoznaj konvolucijo",
-          "V integralu je ena funkcija odvisna od $t$, druga od razlike $x-t$. Zato ga lahko zapišeš z zvezdico.",
-          "g(u)=\\cos(au),\\quad \\int_0^x g(x-t)y(t)\\,dt=(g*y)(x)"
-        ],
-        [
-          "Transformiraj konvolucijo",
-          "Integral postane produkt. Vanj vpiši transformiranki znanih funkcij. Podana sta realna $a,b\\ne0$. Sinusni in kosinusni par veljata pri $s>0$.",
-          "\\frac{s}{s^2+a^2}Y(s)=\\frac{b}{s^2+b^2}",
-          {
-            "condition": true
-          }
-        ],
-        [
-          "Osami neznano transformiranko",
-          "Za pozitiven s lahko deliš s transformiranko jedra. Deljenje z ulomkom pomeni množenje z njegovo obratno vrednostjo.",
-          "Y(s)=\\frac{b}{s^2+b^2}\\frac{s^2+a^2}{s}=\\frac{b(s^2+a^2)}{s(s^2+b^2)}"
-        ],
-        [
-          "Pripravi časovna para",
-          "Člen 1/s se vrne v konstanto. Člen s/(s²+b²) se vrne v kosinus. Pomnoži razcep s skupnim imenovalcem.",
-          "Y(s)=\\frac{A}{s}+\\frac{Bs}{s^2+b^2},\\qquad b(s^2+a^2)=A(s^2+b^2)+Bs^2",
-          {
-            "flow": [
-              "racionalna funkcija",
-              "razcep na dva znana para",
-              "določi koeficienta"
+        {
+          "title": "Zakaj integral predstavlja konvolucijo?",
+          "lines": [
+            [
+              "Argumenta $t$ in $x-t$ povesta, da je to konvolucija.",
+              "g(u)=\\cos(au),\\quad \\int_0^x g(x-t)y(t)\\,dt=(g*y)(x)"
+            ],
+            [
+              "Iz tabele prebereva kosinus s frekvenco $a$ in sinus s frekvenco $b$.",
+              "\\mathcal L\\{\\cos(ax)\\}=\\frac{s}{s^2+a^2},\\qquad \\mathcal L\\{\\sin(bx)\\}=\\frac{b}{s^2+b^2}"
+            ],
+            [
+              "Pri $s>0$ oba para veljata. Levo konvolucijo zamenjava s produktom.",
+              "\\frac{s}{s^2+a^2}Y(s)=\\frac{b}{s^2+b^2}"
             ]
-          }
-        ],
-        [
-          "Primerjaj konstantna člena",
-          "Po odpravi imenovalca velja polinomska identiteta za vsak $s$. Vstavi $s=0$, nato deli z $b^2$, ker je $b$ neničeln.",
-          "ba^2=Ab^2\\quad\\Longrightarrow\\quad A=\\frac{a^2}{b}"
-        ],
-        [
-          "Primerjaj člena pri s²",
-          "Na levi je koeficient b, na desni je vsota A in B. Odštej že znani A.",
-          "b=A+B\\quad\\Longrightarrow\\quad B=b-\\frac{a^2}{b}=\\frac{b^2-a^2}{b}"
-        ],
-        [
-          "Preberi vhod",
-          "Vsak ulomek vrni v čas s pripadajočim parom. Pri enakih frekvencah kosinusni člen izgine.",
-          "y(t)=\\frac{a^2}{b}+\\frac{b^2-a^2}{b}\\cos(bt),\\qquad a=b\\ \\Longrightarrow\\ y(t)=a"
-        ]
+          ],
+          "condition": true
+        },
+        {
+          "title": "Kako izraziva $Y(s)$?",
+          "lines": [
+            [
+              "Za $Y$ deliva s transformiranko kosinusa. Zato drugi ulomek obrneva.",
+              "Y(s)=\\frac{b}{s^2+b^2}\\frac{s^2+a^2}{s}=\\frac{b(s^2+a^2)}{s(s^2+b^2)}"
+            ]
+          ]
+        },
+        {
+          "title": "Kako določiva oba števca?",
+          "lines": [
+            [
+              "Za inverz potrebujeva $1/s$ in $s/(s^2+b^2)$. Z njima nastaviva razcep.",
+              "Y(s)=\\frac{A}{s}+\\frac{Bs}{s^2+b^2},\\qquad b(s^2+a^2)=A(s^2+b^2)+Bs^2"
+            ],
+            [
+              "Po odpravi imenovalca vstaviva $s=0$. Ker je $b\\ne0$, lahko deliva z $b^2$.",
+              "ba^2=Ab^2\\quad\\Longrightarrow\\quad A=\\frac{a^2}{b}"
+            ],
+            [
+              "Primerjava še koeficienta pri $s^2$. Tako dobiva $B$.",
+              "b=A+B\\quad\\Longrightarrow\\quad B=b-\\frac{a^2}{b}=\\frac{b^2-a^2}{b}"
+            ]
+          ]
+        },
+        {
+          "title": "Vrnitev k iskani funkciji",
+          "lines": [
+            [
+              "Prvi ulomek da konstanto, drugi kosinus. Pri $a=b$ je koeficient kosinusa nič.",
+              "y(t)=\\frac{a^2}{b}+\\frac{b^2-a^2}{b}\\cos(bt),\\qquad a=b\\ \\Longrightarrow\\ y(t)=a"
+            ]
+          ]
+        }
       ],
       "quiz": [
         "Kateri signal reši enačbo?",

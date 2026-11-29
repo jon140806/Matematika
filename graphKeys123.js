@@ -80,7 +80,8 @@ const graphKeys123 = {
   }),
   system: k => ({
     x: 't · čas', y: ['začetni vrednosti y in z', 'vrednost eksponentnega člena', 'y, z · vrednosti signalov'][k],
-    curves: [['y(0) = 1 · lega', 'z(0) = 0 · hitrost'], ['exp(t)/2 · rastoči člen', 'exp(−t)/2 · padajoči člen'], ['y(t) · lega', 'z(t) · hitrost']][k],
+    points: k===0?['y(0) = 1 · lega','z(0) = 0 · hitrost']:[],
+    curves: [[], ['exp(t)/2 · rastoči člen', 'exp(−t)/2 · padajoči člen'], ['y(t) · lega', 'z(t) · hitrost']][k],
     marks: ['t'], areas: []
   }),
   inverse: () => ({

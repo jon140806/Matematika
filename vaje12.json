@@ -17,19 +17,29 @@
       "$\\sqrt y\\,\\arctan(z/\\sqrt y)$"
     ],
     "worked": [
-      [
-        "Pripravi menjavo",
-        "Ker je $y>0$, je $\\sqrt y$ realen in neničeln. Menjava je linearna in narašča.",
-        "x=\\sqrt y\\,u,\\quad dx=\\sqrt y\\,du,\\quad x^2+y=y(1+u^2)",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Vstavi meji in integriraj",
-        "Pri $x=0$ je $u=0$, pri $x=z$ pa $u=z/\\sqrt y$. Faktor pred integralom je razmerje diferenciala in imenovalca.",
-        "F(y)=\\frac1{\\sqrt y}\\int_0^{z/\\sqrt y}\\frac{du}{1+u^2}=\\frac{\\arctan(z/\\sqrt y)}{\\sqrt y}"
-      ]
+      {
+        "title": "Kako dobiva imenovalec $1+u^2$?",
+        "lines": [
+          [
+            "Odvod arkus tangensa ima imenovalec $1+u^2$. Zato iz $x^2+y$ izpostaviva $y$.",
+            "x^2+y=y\\left(1+\\left(\\frac{x}{\\sqrt y}\\right)^2\\right)"
+          ],
+          [
+            "Ker je $y>0$, lahko postaviva $u=x/\\sqrt y$ in izraziva $dx$.",
+            "x=\\sqrt y\\,u,\\quad dx=\\sqrt y\\,du,\\quad x^2+y=y(1+u^2)"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kateri kot dobiva na zgornji meji?",
+        "lines": [
+          [
+            "Vstaviva novi meji. Pred integralom ostane $\\sqrt y/y=1/\\sqrt y$.",
+            "F(y)=\\frac1{\\sqrt y}\\int_0^{z/\\sqrt y}\\frac{du}{1+u^2}=\\frac{\\arctan(z/\\sqrt y)}{\\sqrt y}"
+          ]
+        ]
+      }
     ],
     "rules": [
       [
@@ -58,24 +68,33 @@
       "$1/t$"
     ],
     "worked": [
-      [
-        "Izpostavi parameter",
-        "Ker je $t>0$, je $\\sqrt{t^2}=t$. Na danem intervalu je $x/t\\le1/2$, zato imenovalec ostane pozitiven.",
-        "\\sqrt{t^2-x^2}=t\\sqrt{1-(x/t)^2}",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Preslikaj interval",
-        "Zamenjaj tudi diferencial, ki pokrajša faktor pred korenom.",
-        "u=x/t,\\quad dx=t\\,du,\\quad x=0,t/2\\Rightarrow u=0,1/2"
-      ],
-      [
-        "Integriraj",
-        "Odvod arkus sinusa je ravno dobljeni integrand.",
-        "F(t)=[\\arcsin u]_0^{1/2}=\\pi/6"
-      ]
+      {
+        "title": "Kako iz korena odstraniva $t$?",
+        "lines": [
+          [
+            "Ker je $t>0$, lahko $t$ vzameva iz korena. Na danem intervalu je koren pozitiven.",
+            "\\sqrt{t^2-x^2}=t\\sqrt{1-(x/t)^2}"
+          ],
+          [
+            "Postaviva $u=x/t$ in izraziva $dx$. Zgornja meja postane $1/2$.",
+            "u=x/t,\\quad dx=t\\,du,\\quad x=0,t/2\\Rightarrow u=0,1/2"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Zakaj je rezultat ravno $\\pi/6$?",
+        "lines": [
+          [
+            "Faktorja $t$ se pokrajšata.",
+            "F(t)=\\int_0^{1/2}\\frac{t\\,du}{t\\sqrt{1-u^2}}=\\int_0^{1/2}\\frac{du}{\\sqrt{1-u^2}}"
+          ],
+          [
+            "Primitivna funkcija je arkus sinus. Ker je $\\sin(\\pi/6)=1/2$, dobiva $\\pi/6$.",
+            "F(t)=[\\arcsin u]_0^{1/2}=\\pi/6"
+          ]
+        ]
+      }
     ],
     "rules": [
       [
@@ -104,42 +123,51 @@
       "$2\\sin(2y)-\\sin y$"
     ],
     "worked": [
-      [
-        "Preveri pogoje",
-        "Ker je $x$ med 1 in 2, imenovalec ni nič. Integrand in odvod po $y$ sta zvezna na vsakem lokalnem pravokotniku.",
-        "1\\le x\\le2",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Odvajaj po y",
-        "$x$ ostane fiksen. Odvod notranjega izraza $xy$ pokrajša imenovalec.",
-        "\\partial_y\\frac{\\sin(xy)}x=\\frac{x\\cos(xy)}x=\\cos(xy)"
-      ],
-      [
-        "Integriraj po x",
-        "Za $y\\ne0$ primitivno funkcijo deliš z $y$. Odštej spodnjo vrednost od zgornje.",
-        "G'(y)=\\left[\\frac{\\sin(xy)}y\\right]_1^2=\\frac{\\sin(2y)-\\sin y}y"
-      ],
-      [
-        "Odvajaj števec",
-        "Odvod notranjega izraza $2y$ prispeva faktor 2.",
-        "N=\\sin(2y)-\\sin y,\\qquad N'=2\\cos(2y)-\\cos y"
-      ],
-      [
-        "Vstavi v pravilo za količnik",
-        "Za $y\\ne0$ je imenovalec neničeln. Njegov odvod je 1. Pri odštevanju ohrani celoten števec v oklepaju.",
-        "G''(y)=\\frac{yN'-N}{y^2}=\\frac{y(2\\cos(2y)-\\cos y)-\\sin(2y)+\\sin y}{y^2}",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Vstavi še nič neposredno pod integral",
-        "Prvotna funkcija je definirana tudi pri ničli. Drugi parcialni odvod je zvezen, zato lahko odvajaš pod integralom tudi drugič.",
-        "G'(0)=\\int_1^2\\cos(0)\\,dx=1,\\quad G''(0)=\\int_1^2-x\\sin(0)\\,dx=0"
-      ]
+      {
+        "title": "Prvi odvod pri stalnih mejah",
+        "lines": [
+          [
+            "Meji sta stalni in $x$ nikoli ni nič. Integrand in njegova odvoda po $y$ so zvezni.",
+            "1\\le x\\le2"
+          ],
+          [
+            "Pri odvajanju $\\sin(xy)$ po $y$ nastane faktor $x$. Pokrajša imenovalec.",
+            "\\partial_y\\frac{\\sin(xy)}x=\\frac{x\\cos(xy)}x=\\cos(xy)"
+          ],
+          [
+            "Zdaj integrirava kosinus po $x$. Odvod $\\sin(xy)$ bi prispeval še $y$.",
+            "G'(y)=\\int_1^2\\cos(xy)\\,dx,\\qquad \\partial_x\\sin(xy)=y\\cos(xy)"
+          ],
+          [
+            "Pri $y\\ne0$ zato deliva z $y$ in vstaviva obe meji.",
+            "G'(y)=\\left[\\frac{\\sin(xy)}y\\right]_1^2=\\frac{\\sin(2y)-\\sin y}y"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Drugi odvod pri $y\\ne0$",
+        "lines": [
+          [
+            "Za drugi odvod najprej odvajava števec. Pri $\\sin(2y)$ nastane še faktor $2$.",
+            "N=\\sin(2y)-\\sin y,\\qquad N'=2\\cos(2y)-\\cos y"
+          ],
+          [
+            "Uporabiva pravilo za odvod količnika. Odvod imenovalca $y$ je ena.",
+            "G''(y)=\\frac{yN'-N}{y^2}=\\frac{y(2\\cos(2y)-\\cos y)-\\sin(2y)+\\sin y}{y^2}"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kaj se zgodi pri $y=0$?",
+        "lines": [
+          [
+            "Pri $y=0$ se vrneva pod integral, da se izogneva deljenju z nič.",
+            "G'(0)=\\int_1^2\\cos(0)\\,dx=1,\\quad G''(0)=\\int_1^2-x\\sin(0)\\,dx=0"
+          ]
+        ]
+      }
     ],
     "rules": [
       [
@@ -174,24 +202,38 @@
       "$\\frac12\\arctan z-\\frac{z}{2(1+z^2)}$"
     ],
     "worked": [
-      [
-        "Odvajaj pod integralom",
-        "Ker je $y>0$, je imenovalec povsod pozitiven. Integrand in njegov odvod sta zvezna na vsakem lokalnem pravokotniku, meji sta stalni.",
-        "F'(y)=-\\int_0^z\\frac{dx}{(x^2+y)^2}",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Odvajaj znani produkt pri y = 1",
-        "Pri $y=1$ ima $y^{-1/2}$ odvod $-1/2$. Notranji izraz $zy^{-1/2}$ ima odvod $-z/2$. Seštej prispevka po pravilu za produkt.",
-        "F'(1)=-\\tfrac12\\arctan z+1\\cdot\\frac{1}{1+z^2}\\left(-\\frac z2\\right)"
-      ],
-      [
-        "Primerjaj oba izraza",
-        "Prvi način je dal minus iskani integral. Spremeni predznak obeh členov.",
-        "\\int_0^z\\frac{dx}{(x^2+1)^2}=-F'(1)=\\tfrac12\\arctan z+\\frac{z}{2(1+z^2)}"
-      ]
+      {
+        "title": "Kje se pri odvajanju pojavi iskani integral?",
+        "lines": [
+          [
+            "Meji sta stalni, pri $y>0$ pa je imenovalec pozitiven. Zvezni integrand lahko odvajava pod integralom.",
+            "F'(y)=-\\int_0^z\\frac{dx}{(x^2+y)^2}"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Odvod izračunava še iz znane funkcije",
+        "lines": [
+          [
+            "Drugi način je izračunati $F$ z menjavo $u=x/\\sqrt y$. Dobiva produkt z arkus tangensom.",
+            "F(y)=y^{-1/2}\\int_0^{z/\\sqrt y}\\frac{du}{1+u^2}=y^{-1/2}\\arctan(zy^{-1/2})"
+          ],
+          [
+            "Pri $y=1$ odvajava oba faktorja. Odvod prvega je $-1/2$, notranji odvod arkus tangensa pa $-z/2$.",
+            "F'(1)=-\\tfrac12\\arctan z+1\\cdot\\frac{1}{1+z^2}\\left(-\\frac z2\\right)"
+          ]
+        ]
+      },
+      {
+        "title": "Kateri predznak ostane?",
+        "lines": [
+          [
+            "Prvi način je dal minus iskani integral. Zato obrneva predznak.",
+            "\\int_0^z\\frac{dx}{(x^2+1)^2}=-F'(1)=\\tfrac12\\arctan z+\\frac{z}{2(1+z^2)}"
+          ]
+        ]
+      }
     ],
     "rules": [
       [
@@ -220,29 +262,42 @@
       "$\\pi/6$"
     ],
     "worked": [
-      [
-        "Odvajaj konstanto",
-        "Pri vsakem $t>0$ ima integral isto vrednost.",
-        "F'(t)=0"
-      ],
-      [
-        "Odvajaj integrand",
-        "Na intervalu je $t^2-x^2\\ge3t^2/4>0$. Integrand in odvod sta okoli vsakega takega intervala zvezna, meja je odvedljiva.",
-        "\\partial_t (t^2-x^2)^{-1/2}=-\\tfrac12(t^2-x^2)^{-3/2}2t",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Dodaj prispevek meje",
-        "Vrednost na robu pomnoži z odvodom meje, ki je $1/2$.",
-        "0=F'(t)=-t\\int_0^{t/2}(t^2-x^2)^{-3/2}dx+\\frac{1}{2\\sqrt{t^2-t^2/4}}"
-      ],
-      [
-        "Vstavi t = 1",
-        "Prenesi integral na nasprotno stran in poenostavi koren.",
-        "\\int_0^{1/2}\\frac{dx}{(1-x^2)^{3/2}}=\\frac1{2\\sqrt{3/4}}=\\frac1{\\sqrt3}"
-      ]
+      {
+        "title": "Prvi način uporablja odvod znane vrednosti",
+        "lines": [
+          [
+            "Vrednost $\\pi/6$ je konstanta, zato je njen odvod nič.",
+            "F'(t)=0"
+          ]
+        ]
+      },
+      {
+        "title": "Drugi način upošteva odvod integranda in premik meje",
+        "lines": [
+          [
+            "Pri $t>0$ je pod korenom vsaj $3t^2/4>0$. Zato je integrand z odvodom zvezen.",
+            "\\partial_t (t^2-x^2)^{-1/2}=-\\tfrac12(t^2-x^2)^{-3/2}2t"
+          ],
+          [
+            "Za zgornji rob vstaviva $x=t/2$ v prvotni integrand. Pomnoživa ga z odvodom meje $1/2$.",
+            "f(v(t),t)v'(t)=\\frac1{\\sqrt{t^2-(t/2)^2}}\\cdot\\frac12"
+          ],
+          [
+            "Notranji in robni prispevek seštejeva. Vsota je enaka že znanemu odvodu nič.",
+            "0=F'(t)=-t\\int_0^{t/2}(t^2-x^2)^{-3/2}dx+\\frac{1}{2\\sqrt{t^2-t^2/4}}"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kateri integral dobiva pri $t=1$?",
+        "lines": [
+          [
+            "Pri $t=1$ preneseva integral na drugo stran in poenostaviva koren.",
+            "\\int_0^{1/2}\\frac{dx}{(1-x^2)^{3/2}}=\\frac1{2\\sqrt{3/4}}=\\frac1{\\sqrt3}"
+          ]
+        ]
+      }
     ],
     "rules": [
       [
@@ -271,39 +326,50 @@
       "$3\\sin(y^3)/y$"
     ],
     "worked": [
-      [
-        "Preveri meji",
-        "Obe meji sta za $y>0$ pozitivni in odvedljivi. Med njima sta integrand in njegov parcialni odvod zvezna, saj $x$ ne doseže ničle.",
-        "u=2y,\\quad v=y^2,\\quad u^\\prime=2,\\quad v^\\prime=2y",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Izračunaj notranji prispevek",
-        "Odvod po $y$ je kosinus. Primitivno funkcijo ovrednoti pri obeh mejah.",
-        "A=\\int_{2y}^{y^2}\\cos(xy)dx=\\frac{\\sin(y^3)-\\sin(2y^2)}y"
-      ],
-      [
-        "Prištej zgornji in odštej spodnji rob",
-        "Višino na robu pomnoži z odvodom tiste meje.",
-        "D=2y\\frac{\\sin(y^3)}{y^2}-2\\frac{\\sin(2y^2)}{2y}=\\frac{2\\sin(y^3)-\\sin(2y^2)}y"
-      ],
-      [
-        "Seštej",
-        "Člena imata skupen imenovalec. Zberi iste sinuse.",
-        "H'=A+D=\\frac{3\\sin(y^3)-2\\sin(2y^2)}y"
-      ],
-      [
-        "Odvajaj števec prvega odvoda",
-        "Pri $\\sin(y^3)$ notranji odvod prispeva $3y^2$, pri $\\sin(2y^2)$ pa $4y$.",
-        "N=3\\sin(y^3)-2\\sin(2y^2),\\quad N^\\prime=9y^2\\cos(y^3)-8y\\cos(2y^2)"
-      ],
-      [
-        "Odvajaj količnik",
-        "Imenovalec $y$ je pozitiven. Uporabi pravilo za odvod količnika in vstavi še prvotni števec.",
-        "H^{\\prime\\prime}=\\frac{yN^\\prime-N}{y^2}=\\frac{9y^3\\cos(y^3)-8y^2\\cos(2y^2)-3\\sin(y^3)+2\\sin(2y^2)}{y^2}"
-      ]
+      {
+        "title": "Kaj prispevata notranjost in robova?",
+        "lines": [
+          [
+            "Ker se premikata obe meji, dodava zgornji rob in odštejeva spodnjega. Vmes integrirava odvod po $y$.",
+            "H'(y)=\\int_{u(y)}^{v(y)}\\partial_y f(x,y)\\,dx+f(v(y),y)v'(y)-f(u(y),y)u'(y)"
+          ],
+          [
+            "Pri $y>0$ sta meji pozitivni in odvedljivi. Med njima sta integrand in odvod zvezna.",
+            "u=2y,\\quad v=y^2,\\quad u^\\prime=2,\\quad v^\\prime=2y"
+          ],
+          [
+            "Notranji odvod je $\\cos(xy)$. Integrirava po $x$ in vstaviva obe meji.",
+            "A=\\int_{2y}^{y^2}\\cos(xy)dx=\\frac{\\sin(y^3)-\\sin(2y^2)}y"
+          ],
+          [
+            "Za vsak rob pomnoživa višino z odvodom pripadajoče meje.",
+            "D=2y\\frac{\\sin(y^3)}{y^2}-2\\frac{\\sin(2y^2)}{2y}=\\frac{2\\sin(y^3)-\\sin(2y^2)}y"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Prvi odvod",
+        "lines": [
+          [
+            "Seštejeva oba izraza in zbereva enake sinuse.",
+            "H'=A+D=\\frac{3\\sin(y^3)-2\\sin(2y^2)}y"
+          ]
+        ]
+      },
+      {
+        "title": "Drugi odvod",
+        "lines": [
+          [
+            "Za drugi odvod najprej odvajava števec po verižnem pravilu.",
+            "N=3\\sin(y^3)-2\\sin(2y^2),\\quad N^\\prime=9y^2\\cos(y^3)-8y\\cos(2y^2)"
+          ],
+          [
+            "Nato odvajava količnik s pozitivnim imenovalcem $y$.",
+            "H^{\\prime\\prime}=\\frac{yN^\\prime-N}{y^2}=\\frac{9y^3\\cos(y^3)-8y^2\\cos(2y^2)-3\\sin(y^3)+2\\sin(2y^2)}{y^2}"
+          ]
+        ]
+      }
     ],
     "rules": [
       [
@@ -332,24 +398,33 @@
       "$n!\\sqrt\\pi$"
     ],
     "worked": [
-      [
-        "Znižuj do polovice",
-        "Za naravni $n$ uporabi rekurzijo $n$-krat. Vsi vmesni argumenti so pozitivni. Pri $n=0$ neposredno uporabi $\\Gamma(1/2)$.",
-        "\\Gamma(n+1/2)=(n-1/2)(n-3/2)\\cdots(1/2)\\sqrt\\pi",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Izpiši lihe faktorje",
-        "Vsaka polovička prispeva dvojko v imenovalec. Števci so zaporedna liha števila.",
-        "\\Gamma(n+1/2)=\\frac{1\\cdot3\\cdots(2n-1)}{2^n}\\sqrt\\pi"
-      ],
-      [
-        "Izrazi lihi produkt",
-        "V $(2n)!$ so poleg lihih tudi sodi faktorji. Njihov produkt je $2^n n!$. Z njim deli in pokrajšaj.",
-        "\\Gamma(n+1/2)=\\frac{(2n)!}{(2^n n!)2^n}\\sqrt\\pi=\\frac{(2n)!}{4^n n!}\\sqrt\\pi"
-      ]
+      {
+        "title": "Zakaj se pojavijo liha števila?",
+        "lines": [
+          [
+            "Po pravilu za gama funkcijo zmanjšava argument za ena. Novi argument postane faktor pred funkcijo.",
+            "\\Gamma(n+\\tfrac12)=(n-\\tfrac12)\\Gamma(n-\\tfrac12)\\qquad(n\\ge1)"
+          ],
+          [
+            "Za $n\\ge1$ to ponoviva $n$-krat. Pri $n=0$ že imava $\\Gamma(1/2)=\\sqrt\\pi$.",
+            "\\Gamma(n+1/2)=(n-1/2)(n-3/2)\\cdots(1/2)\\sqrt\\pi"
+          ],
+          [
+            "Vsak faktor ima imenovalec $2$. V števcu ostanejo liha števila.",
+            "\\Gamma(n+1/2)=\\frac{1\\cdot3\\cdots(2n-1)}{2^n}\\sqrt\\pi"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kako produkt zapiševa s fakultetami?",
+        "lines": [
+          [
+            "V $(2n)!$ imajo sodi faktorji produkt $2^n n!$. Z deljenjem ostanejo le lihi.",
+            "\\Gamma(n+1/2)=\\frac{(2n)!}{(2^n n!)2^n}\\sqrt\\pi=\\frac{(2n)!}{4^n n!}\\sqrt\\pi"
+          ]
+        ]
+      }
     ],
     "rules": [
       [
@@ -378,19 +453,29 @@
       "$\\pi/4$"
     ],
     "worked": [
-      [
-        "Vstavi argumenta",
-        "Oba sta pozitivna, zato velja zveza beta z gama.",
-        "B(1/2,3/2)=\\frac{\\Gamma(1/2)\\Gamma(3/2)}{\\Gamma(2)}",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Znižaj argument in vstavi vrednosti",
-        "Uporabi $\\Gamma(3/2)=\\Gamma(1/2)/2$, $\\Gamma(1/2)=\\sqrt\\pi$ in $\\Gamma(2)=1$.",
-        "B(1/2,3/2)=\\frac{\\sqrt\\pi\\cdot(\\sqrt\\pi/2)}1=\\frac\\pi2"
-      ]
+      {
+        "title": "Kako uporabiva oba argumenta beta funkcije?",
+        "lines": [
+          [
+            "V imenovalcu gama funkcije potrebujeva vsoto obeh argumentov.",
+            "\\tfrac12+\\tfrac32=2"
+          ],
+          [
+            "Oba argumenta sta pozitivna. Vstaviva ju v zvezo med beta in gama funkcijama.",
+            "B(1/2,3/2)=\\frac{\\Gamma(1/2)\\Gamma(3/2)}{\\Gamma(2)}"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kaj dobiva po krajšanju?",
+        "lines": [
+          [
+            "Uporabiva $\\Gamma(3/2)=\\sqrt\\pi/2$, $\\Gamma(1/2)=\\sqrt\\pi$ in $\\Gamma(2)=1$.",
+            "B(1/2,3/2)=\\frac{\\sqrt\\pi\\cdot(\\sqrt\\pi/2)}1=\\frac\\pi2"
+          ]
+        ]
+      }
     ],
     "rules": [
       [
@@ -419,19 +504,29 @@
       "$(m+n-1)!/(m!n!)$"
     ],
     "worked": [
-      [
-        "Zapiši zvezo z gama",
-        "Beta integral obstaja pri $m,n>0$. Za splošna pozitivna argumenta uporabi zvezo z gama. Pri naravnih argumentih jo lahko še poenostaviš.",
-        "B(m,n)=\\frac{\\Gamma(m)\\Gamma(n)}{\\Gamma(m+n)}",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Pri naravnih argumentih uporabi fakultete",
-        "Pri pozitivnem celem $k$ je $\\Gamma(k)=(k-1)!$. Pravilo uporabi trikrat.",
-        "B(m,n)=\\frac{(m-1)!(n-1)!}{(m+n-1)!}"
-      ]
+      {
+        "title": "Kaj narekujeta argumenta $m$ in $n$?",
+        "lines": [
+          [
+            "Pri $m,n>0$ beta funkcijo izraziva z dvema gama funkcijama v števcu in eno v imenovalcu.",
+            "B(m,n)=\\frac{\\Gamma(m)\\Gamma(n)}{\\Gamma(m+n)}"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kako rezultat zapiševa s fakultetami?",
+        "lines": [
+          [
+            "Pri naravnem $k$ je $\\Gamma(k)=(k-1)!$. Zato morava pri fakulteti zmanjšati argument za ena.",
+            "\\Gamma(k)=(k-1)\\Gamma(k-1)=(k-1)!\\qquad(k=1,2,\\ldots)"
+          ],
+          [
+            "Pravilo uporabiva za $m$, $n$ in za njuno vsoto.",
+            "B(m,n)=\\frac{(m-1)!(n-1)!}{(m+n-1)!}"
+          ]
+        ]
+      }
     ],
     "rules": [
       [
@@ -460,24 +555,33 @@
       "$B(\\alpha/2,\\beta/2)$"
     ],
     "worked": [
-      [
-        "Preveri obe krajišči",
-        "Blizu ničle se sinus obnaša kot $x$, ob drugem robu pa kosinus kot $\\pi/2-x$. Potenca je integrabilna, če je njen eksponent večji od $-1$.",
-        "\\alpha>-1,\\qquad\\beta>-1",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Primerjaj oba eksponenta",
-        "Argument $p$ pripada kosinusu, $q$ sinusu. Pri obeh prištej 1 in deli z 2.",
-        "2p-1=\\beta,\\quad 2q-1=\\alpha,\\quad p=(\\beta+1)/2,\\ q=(\\alpha+1)/2"
-      ],
-      [
-        "Odpravi faktor 2",
-        "Definicija za $B$ ima pred integralom dvojko. Deli z 2 in uporabi simetrijo beta.",
-        "I=\\tfrac12 B(p,q)=\\tfrac12 B((\\alpha+1)/2,(\\beta+1)/2)"
-      ]
+      {
+        "title": "Kdaj integral obstaja?",
+        "lines": [
+          [
+            "Pri ničli se sinus obnaša kot $x$, pri $\\pi/2$ pa kosinus kot $\\pi/2-x$. Oba eksponenta morata biti večja od $-1$.",
+            "\\alpha>-1,\\qquad\\beta>-1"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kako iz eksponentov prebereva argumenta beta?",
+        "lines": [
+          [
+            "Zapiševa trigonometrično obliko beta funkcije, da lahko primerjava potenci.",
+            "B(p,q)=2\\int_0^{\\pi/2}(\\cos x)^{2p-1}(\\sin x)^{2q-1}\\,dx"
+          ],
+          [
+            "Primerjava eksponent pri kosinusu z $\\beta$ in tistega pri sinusu z $\\alpha$.",
+            "2p-1=\\beta,\\quad 2q-1=\\alpha,\\quad p=(\\beta+1)/2,\\ q=(\\alpha+1)/2"
+          ],
+          [
+            "Pred integralom v formuli stoji $2$. Deliva z $2$ in uporabiva simetrijo beta funkcije.",
+            "I=\\tfrac12 B(p,q)=\\tfrac12 B((\\alpha+1)/2,(\\beta+1)/2)"
+          ]
+        ]
+      }
     ],
     "rules": [
       [
@@ -506,29 +610,42 @@
       "$8/315$"
     ],
     "worked": [
-      [
-        "Preslikaj interval",
-        "Menjava je naraščajoča na $[0,1]$. Koren je tam realen. Ker je $du=3x^2 dx$, lahko uporabiš faktor $x^2$ brez deljenja z nič.",
-        "u=x^3,\\quad u(0)=0,\\quad u(1)=1,\\quad x^8dx=x^6x^2dx=u^2du/3",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Preberi argumenta",
-        "Prištej 1 vsakemu eksponentu. Oba argumenta sta pozitivna.",
-        "I=\\tfrac13\\int_0^1u^2(1-u)^{1/2}du=\\tfrac13 B(3,3/2)"
-      ],
-      [
-        "Znižaj imenovalec",
-        "V imenovalcu je vsota $3+3/2=9/2$. Z rekurzijo jo znižaj trikrat, da dobiš isto gama funkcijo kot v števcu.",
-        "I=\\frac{\\Gamma(3)\\Gamma(3/2)}{3\\Gamma(9/2)},\\quad \\Gamma(9/2)=\\tfrac72\\cdot\\tfrac52\\cdot\\tfrac32\\,\\Gamma(3/2)"
-      ],
-      [
-        "Pokrajšaj in izračunaj",
-        "Velja $\\Gamma(3)=2$. Preostale tri polovice v imenovalcu dajo faktor 8 v števcu.",
-        "I=\\frac{2\\cdot8}{3\\cdot7\\cdot5\\cdot3}=\\frac{16}{315}"
-      ]
+      {
+        "title": "Kako odpraviva kub pod korenom?",
+        "lines": [
+          [
+            "Ker je pod korenom $1-x^3$, postaviva $u=x^3$. Za $du$ prihraniva faktor $x^2dx$.",
+            "x^8\\,dx=(x^3)^2(x^2\\,dx),\\qquad du=3x^2\\,dx"
+          ],
+          [
+            "Preostali $x^6$ postane $u^2$. Meji sta po menjavi še vedno $0$ in $1$.",
+            "u=x^3,\\quad u(0)=0,\\quad u(1)=1,\\quad x^8dx=x^6x^2dx=u^2du/3"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Iz novega integrala do beta funkcije",
+        "lines": [
+          [
+            "K obema eksponentoma prištejeva ena. Dobiva pozitivna argumenta beta funkcije.",
+            "I=\\tfrac13\\int_0^1u^2(1-u)^{1/2}du=\\tfrac13 B(3,3/2)"
+          ]
+        ]
+      },
+      {
+        "title": "Vrednost beta funkcije",
+        "lines": [
+          [
+            "V imenovalcu je $\\Gamma(9/2)$. Trikrat zmanjšava argument, da prideva do $\\Gamma(3/2)$.",
+            "I=\\frac{\\Gamma(3)\\Gamma(3/2)}{3\\Gamma(9/2)},\\quad \\Gamma(9/2)=\\tfrac72\\cdot\\tfrac52\\cdot\\tfrac32\\,\\Gamma(3/2)"
+          ],
+          [
+            "Enaki gama funkciji se pokrajšata. Vstaviva še $\\Gamma(3)=2$.",
+            "I=\\frac{2\\cdot8}{3\\cdot7\\cdot5\\cdot3}=\\frac{16}{315}"
+          ]
+        ]
+      }
     ],
     "rules": [
       [
@@ -557,29 +674,42 @@
       "$1$"
     ],
     "worked": [
-      [
-        "Razdeli interval in preslikaj drugo polovico",
-        "Za nenegativen cel $n$ je potenca zvezna. Na drugem delu postavi $u=\\pi-\\varphi$. Velja $\\cos(\\pi-u)=-\\cos u$, zato je razlika le predznak.",
-        "I_n=(1+(-1)^n)\\int_0^{\\pi/2}\\cos^n u\\,du",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Loči primera",
-        "Pri lihem $n$ je faktor nič. Pri sodem $n=2k$ dvojka pretvori polovični integral v trigonometrično obliko beta.",
-        "I_{2k+1}=0,\\qquad I_{2k}=B(k+1/2,1/2)"
-      ],
-      [
-        "Vstavi gama vrednosti",
-        "Argumenta beta sta pozitivna. V imenovalcu je $\\Gamma(k+1)=k!$. V števcu uporabi formulo za polovični argument in $\\Gamma(1/2)=\\sqrt\\pi$.",
-        "I_{2k}=\\frac{(2k)!\\sqrt\\pi}{4^k k!}\\frac{\\sqrt\\pi}{k!}=\\frac{(2k)!\\pi}{4^k(k!)^2}"
-      ],
-      [
-        "Vrni prvotni eksponent",
-        "Za sod $n$ vstavi $k=n/2$. Tedaj je $4^k=2^n$.",
-        "I_n=\\frac{n!\\pi}{2^n((n/2)!)^2}\\qquad(n\\ \\mathrm{sod})"
-      ]
+      {
+        "title": "Kako sta povezani polovici intervala?",
+        "lines": [
+          [
+            "Pri $\\pi/2$ kosinus spremeni predznak. Zato tam razdeliva integral.",
+            "I_n=\\int_0^{\\pi/2}\\cos^n\\varphi\\,d\\varphi+\\int_{\\pi/2}^{\\pi}\\cos^n\\varphi\\,d\\varphi"
+          ],
+          [
+            "Za celo potenco $n\\ge0$ z menjavo $u=\\pi-\\varphi$ dobiva faktor $(-1)^n$ na drugi polovici.",
+            "I_n=(1+(-1)^n)\\int_0^{\\pi/2}\\cos^n u\\,du"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Zakaj je za lihe potence vsota nič?",
+        "lines": [
+          [
+            "Pri lihem $n$ se polovici odštejeta. Pri sodem se seštejeta in dobiva beta integral.",
+            "I_{2k+1}=0,\\qquad I_{2k}=B(k+1/2,1/2)"
+          ]
+        ]
+      },
+      {
+        "title": "Koliko ostane pri sodem eksponentu?",
+        "lines": [
+          [
+            "Vstaviva $\\Gamma(k+1)=k!$ in vrednosti gama pri polovičnih argumentih.",
+            "I_{2k}=\\frac{(2k)!\\sqrt\\pi}{4^k k!}\\frac{\\sqrt\\pi}{k!}=\\frac{(2k)!\\pi}{4^k(k!)^2}"
+          ],
+          [
+            "Za sodo potenco piševa $k=n/2$. Tako dobiva rezultat v oznaki iz vprašanja.",
+            "I_n=\\frac{n!\\pi}{2^n((n/2)!)^2}\\qquad(n\\ \\mathrm{sod})"
+          ]
+        ]
+      }
     ],
     "rules": [
       [

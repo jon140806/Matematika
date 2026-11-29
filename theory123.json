@@ -1,5 +1,15 @@
 {
   "area": {
+    "intro": {
+      "meaning": "Integral meri ploščino s predznakom. Parameter izbira, katero krivuljo gledaš.",
+      "use": "Če se spremeni oblika roba plošče, potrebuješ tudi drugačno količino materiala. Odvod ploščine ti pove, koliko sprememba ene nastavitve doda ali odvzame.",
+      "recognize": "Meji sta stalni. Pod integralom vidiš še eno črko poleg tiste, po kateri integriraš.",
+      "example": [
+        "Plošča je široka 2 m. Parameter $a$ povečaš za $0{,}3$. Pri vsakem $x$ se rob dvigne za $0{,}3x^2$ metra.",
+        "\\Delta F=\\int_0^2 0{,}3x^2\\,dx=0{,}8\\ \\mathrm{m}^2",
+        "Osenčeni pas pokaže, koliko dodatne pločevine potrebuješ."
+      ]
+    },
     "title": "Integral s parametrom in njegov odvod",
     "definition": "Vsak parameter določi eno funkcijo spremenljivke $x$. Njen določeni integral je nova funkcija parametra.",
     "conditions": "Na končnem pravokotniku naj bosta $f$ in njen parcialni odvod po parametru zvezna. Meji integracije sta stalni.",
@@ -10,7 +20,7 @@
         "Družina krivulj",
         "Pri stalnem parametru seštejemo prispevke vzdolž osi $x$. Parameter ostane argument dobljene funkcije.",
         "F(a)=\\int_A^B f(x,a)\\,dx",
-        "Vse krivulje imajo isti interval integracije.",
+        "Postavi $a=0$. Med 0 in 2 vidiš pravokotnik višine 1. Povečaj $a$ in poglej proti desnemu robu, kjer je dodatni obarvani pas najdebelejši.",
         [
           [
             "Izberi eno vrednost parametra. Tako dobiš eno samo krivuljo, katere višine seštevamo.",
@@ -26,7 +36,7 @@
         "Razlika integralov",
         "Linearnost integrala spremeni razliko dveh ploščin v integral razlike višin.",
         "F(a+h)-F(a)=\\int_A^B [f(x,a+h)-f(x,a)]\\,dx",
-        "Pas med krivuljama prikazuje spremembo ploščine.",
+        "Pri istem $x$ primerjaj višini obeh krivulj. Na levi je razlika nič, na desni pri $x=2$ pa $0{,}3\\cdot 2^2=1{,}2$. Celoten pas meri $0{,}8$.",
         [
           [
             "Za spremembo ploščine potrebujemo dve meritvi. Meji sta isti, zamenjamo samo parameter.",
@@ -42,7 +52,7 @@
         "Prehod k odvodu",
         "Po deljenju s $h$ dobimo diferenčni količnik višin. Zveznost parcialnega odvoda na kompaktnem pravokotniku zagotovi enakomeren prehod k limiti pod integralom.",
         "F'(a)=\\lim_{h\\to0}\\int_A^B\\frac{f(x,a+h)-f(x,a)}h\\,dx=\\int_A^B\\partial_a f(x,a)\\,dx",
-        "Ploščina pod krivuljo parcialnega odvoda predstavlja odvod celotnega integrala.",
+        "Premakni $a$. Krivulja ostane $x^2$, saj je razlika višin, deljena s premikom, pri vsakem $a$ enaka. Njena ploščina je iskani odvod $8/3$.",
         [
           [
             "Za vsak $x$ je diferenčni količnik enak parcialnemu odvodu pri vmesnem parametru $a+\\theta_x h$.",
@@ -85,9 +95,52 @@
         "Stalni meji, parameter v integrandu. Če sta $f$ in $f_a$ zvezna na pravokotniku, odvajaj samo integrand.",
         "F'(a)=\\int_A^B f_a(x,a)\\,dx"
       ]
-    ]
+    ],
+    "goal": "Kako dobiva odvod ploščine, če spreminjava samo višino zgornjega roba?",
+    "story": [
+      [
+        "Pri izbranem $a$ dobiva eno ploščo. Na mestu $x$ ima ozek trak višino $1+ax^2$ in širino $dx$. Ploščine trakov seštejeva po vsej širini plošče.",
+        "F(a)=\\int_0^2(1+ax^2)\\,dx"
+      ],
+      [
+        "Povečajva $a$ za $h$. Da dobiva samo dodano višino, pri istem $x$ od nove višine odštejeva staro. Člena 1 se pokrajšata in prav tako člena $ax^2$.",
+        "f(x,a+h)-f(x,a)=1+(a+h)x^2-(1+ax^2)=hx^2"
+      ],
+      [
+        "Dodani trak ima višino $hx^2$. Integral vseh takih trakov da prirastek ploščine. Če ga deliva s premikom $h$, dobiva spremembo na enoto parametra.",
+        "\\frac{F(a+h)-F(a)}{h}=\\int_0^2\\frac{hx^2}{h}\\,dx=\\left[\\frac{x^3}{3}\\right]_0^2=\\frac83"
+      ],
+      [
+        "Ta količnik je pri našem robu isti za vsak $h\\ne0$, zato je tudi njegova limita $8/3$. Za premik za $0{,}3$ to da točno $0{,}8$ dodatne ploščine.",
+        "F'(a)=\\frac83,\\qquad F(a+0{,}3)-F(a)=0{,}3\\cdot\\frac83=0{,}8"
+      ],
+      [
+        "Kaj bi se zgodilo pri drugi obliki roba? Pri istem $x$ deliva spremembo višine s premikom $h$. Izrek o srednji vrednosti pove, da ta količnik ustreza odvodu pri nekem parametru med $a$ in $a+h$.",
+        "q_h(x)=\\frac{f(x,a+h)-f(x,a)}{h}=f_a(x,a+\\theta_xh),\\qquad 0<\\theta_x<1"
+      ],
+      [
+        "Ko se $h$ manjša, se vmesni parameter bliža $a$. Zveznost odvoda na zaprtem pravokotniku zagotovi, da enako majhen $h$ zadošča za vse $x$. Napako celotne ploščine omejiva s širino intervala krat največjo napako višine.",
+        "\\left|\\int_A^B(q_h(x)-f_a(x,a))\\,dx\\right|\\le(B-A)\\max_{A\\le x\\le B}|q_h(x)-f_a(x,a)|\\to0"
+      ],
+      [
+        "Tako lahko pri stalnih mejah seštejeva lokalne spremembe višin in dobiva odvod celotne ploščine.",
+        "F'(a)=\\lim_{h\\to0}\\int_A^B q_h(x)\\,dx=\\int_A^B f_a(x,a)\\,dx"
+      ]
+    ],
+    "given": "f(x,a)=1+ax^2,\\qquad F(a)=\\int_0^2 f(x,a)\\,dx",
+    "resultRow": 6
   },
   "leib": {
+    "intro": {
+      "meaning": "Leibnizovo pravilo pove, kako se spremeni integral, če parameter premakne meji ali spremeni funkcijo pod integralom.",
+      "use": "Ko se spremeni dolžina kosa in hkrati njegov profil, se ploščina spremeni iz dveh razlogov. Leibnizovo pravilo upošteva tako spremembo znotraj kosa kot material pri obeh robovih.",
+      "recognize": "Odvajaš po $y$, v meji integrala pa vidiš izraz z $y$, na primer $y^2$.",
+      "example": [
+        "Izrez pod premico $x+a$ sega od $a/2$ do $1+a$. Kako hitro se ploščina spreminja pri $a=1$?",
+        "F'(1)=1{,}5+3-0{,}75=3{,}75",
+        "Dvig premice in desni rob ploščino povečata, levi rob jo zmanjša. Če $a$ povečaš za $0{,}01$, pridobiš približno $0{,}0375$ ploščinske enote."
+      ]
+    },
     "title": "Leibnizovo pravilo z mejama u(y) in v(y)",
     "definition": "Pri integralu s spremenljivima mejama se lahko s parametrom spreminjajo višina krivulje in oba robova intervala.",
     "conditions": "Funkciji $f$ in $\\partial_y f$ naj bosta zvezni na pravokotniku, ki zajema vse obravnavane meje, $u$ in $v$ pa zvezno odvedljivi.",
@@ -98,7 +151,7 @@
         "Predznačena ploščina",
         "Pri izbranem $y$ sta obe meji določeni. Ko se $y$ spremeni, novi integral zajame drugo območje.",
         "F(y)=\\int_{u(y)}^{v(y)}f(x,y)\\,dx",
-        "Navpični oznaki omejujeta prvotni interval.",
+        "Nastavi $a=1$ in poišči označena robova pri $x=0{,}5$ in $x=2$. Osenčeni del med njima je stara ploščina. Ob spremembi $a$ spremljaj oba robova in višino premice.",
         [
           [
             "Najprej zamrzni parameter. Leva in desna meja sta zdaj števili.",
@@ -114,7 +167,7 @@
         "Razcep prirastka",
         "Naj bosta $u_+=u(y+h)$ in $v_+=v(y+h)$. Na starem intervalu je $\\Delta f=f(x,y+h)-f(x,y)$. Desni pas se prišteje, levi odšteje.",
         "F(y+h)-F(y)=\\int_u^v\\Delta f\\,dx+\\int_v^{v_+}f(x,y+h)\\,dx-\\int_u^{u_+}f(x,y+h)\\,dx",
-        "Od stare do nove meje potekata dva robna pasova.",
+        "Poglej pas med premicama nad starim intervalom, nato pas ob desni in pas ob levi meji. Desni se prišteje, levi se odšteje. Zaradi tega ima odvod tri člene.",
         [
           [
             "Novo krivuljo označi z eno črko. Za primerjavo območij jo najprej integriraj od stare leve meje.",
@@ -134,7 +187,7 @@
         "Vsota treh prispevkov",
         "Po deljenju s $h$ notranji člen preide v integral $f_y$. Povprečna višina robnega pasu teži k robni višini, širina pasu na enoto $h$ pa k odvodu meje.",
         "F'(y)=\\int_{u(y)}^{v(y)}f_y(x,y)\\,dx+v'(y)f(v(y),y)-u'(y)f(u(y),y)",
-        "Trije predznačeni stolpci predstavljajo notranjost, desni rob in levi rob.",
+        "Pri $a=1$ preberi tri stolpce od leve proti desni. Njihove vrednosti $1{,}5$, $3$ in $-0{,}75$ seštej s predznaki. Dobiš $3{,}75$.",
         [
           [
             "Na starem intervalu deljenje s $h$ da diferenčni količnik višine. Zvezni parcialni odvod dovoljuje prehod pod integral.",
@@ -208,9 +261,52 @@
         "Levi rob: enak račun pri spodnji meji odštej. Pri stalni meji je hitrost nič.",
         "-f(u(y),y)u'(y)"
       ]
-    ]
+    ],
+    "goal": "Zakaj pri premikajočih se mejah poleg odvoda višine dobiva še dva robna člena?",
+    "story": [
+      [
+        "Najprej povečava parameter $y$ za majhen $h$. Da bo razcep ploščine pregleden, staro lego robov označiva z $u,v$, novo pa s plusom.",
+        "u=u(y),\\quad v=v(y),\\quad u_+=u(y+h),\\quad v_+=v(y+h)"
+      ],
+      [
+        "Najprej vzemiva novo višino nad starim intervalom. Da dobiva novi interval, prištejeva pas pri desnem robu in odštejeva pas pri levem. Če se rob premakne v nasprotno smer, predznak uredi vrstni red mej integrala.",
+        "F(y+h)=\\int_u^v f(x,y+h)\\,dx+\\int_v^{v_+} f(x,y+h)\\,dx-\\int_u^{u_+} f(x,y+h)\\,dx"
+      ],
+      [
+        "Za odvod potrebujeva spremembo na enoto $y$. Odštejeva staro ploščino in deliva s $h$. Nad starim intervalom se spremenijo samo višine, zato tukaj dobiva integral parcialnega odvoda.",
+        "\\lim_{h\\to0}\\int_u^v\\frac{f(x,y+h)-f(x,y)}h\\,dx=\\int_u^v f_y(x,y)\\,dx"
+      ],
+      [
+        "Desni pas je širok $v_+-v$. Ker je višina zvezna, je njegova ploščina enaka širini krat višini v neki vmesni točki $\\xi_h$. Po deljenju s $h$ ostane hitrost roba krat njegova višina.",
+        "\\frac1h\\int_v^{v_+}f(x,y+h)\\,dx=\\frac{v_+-v}h f(\\xi_h,y+h)\\to v'(y)f(v(y),y)"
+      ],
+      [
+        "Na levi dobiva enak račun z $u$. Minus ostane iz razcepa ploščine. Tako sestaviva celotni odvod iz spremembe notranjosti in dveh robnih prispevkov.",
+        "F'(y)=\\int_{u(y)}^{v(y)}f_y(x,y)\\,dx+v'(y)f(v(y),y)-u'(y)f(u(y),y)"
+      ],
+      [
+        "Poskusiva še s številkami. Naj bo $f(x,a)=x+a$, leva meja $a/2$ in desna $1+a$. Pri $a=1$ najprej izračunava meje in hitrosti obeh robov.",
+        "u=\\tfrac12,\\quad v=2,\\quad u'=\\tfrac12,\\quad v'=1,\\quad f_a=1"
+      ],
+      [
+        "Notranji prispevek je dolžina intervala, ker povsod integrirava 1. Za desni rob uporabiva višino $2+1$, za levega $1/2+1$.",
+        "F'(1)=\\int_{1/2}^2 1\\,dx+1(2+1)-\\frac12\\left(\\frac12+1\\right)=\\frac32+3-\\frac34=\\frac{15}{4}"
+      ]
+    ],
+    "given": "F(y)=\\int_{u(y)}^{v(y)}f(x,y)\\,dx",
+    "resultRow": 4
   },
   "tail": {
+    "intro": {
+      "meaning": "Enakomerna konvergenca pomeni, da lahko pri dani natančnosti izbereš isto končno mejo integriranja za vse obravnavane vrednosti parametra.",
+      "use": "Pri računanju do neskončnosti se moraš v praksi nekje ustaviti. Z oceno izpuščenega dela izbereš končno mejo in vnaprej veš, kako veliko napako dopuščaš pri vseh vrednostih parametra.",
+      "recognize": "Vidiš mejo $\\infty$ in parameter. Naloga zahteva, da ocena napake velja za vsak parameter.",
+      "example": [
+        "Do kod moraš integrirati odvod pri kosinusnem Gaussovem integralu, če dovoliš napako $0{,}01$? Po rezu pri 2 je napaka največ tolikšna kot rep te zgornje meje.",
+        "\\int_2^\\infty xe^{-x^2}\\,dx=\\tfrac12 e^{-4}\\approx0{,}0092",
+        "Že pri 2 lahko nehaš računati. Ista meja zadošča pri vsaki frekvenci $a$."
+      ]
+    },
     "title": "Enakomerna konvergenca nepravega integrala",
     "definition": "Integral konvergira enakomerno glede na parameter, kadar lahko njegov rep hkrati omejimo za vse parametre z enim mestom reza.",
     "conditions": "Za spodnji izrek o odvajanju naj bosta $f$ in $\\partial_a f$ zvezni na vsakem končnem pravokotniku. Integral parcialnega odvoda naj konvergira lokalno enakomerno glede na parameter. Prvotni integral naj obstaja za vsaj en parameter iz obravnavanega zaprtega intervala.",
@@ -221,7 +317,7 @@
         "En rez za vse parametre",
         "Pri točkovni konvergenci lahko rez izbiramo posebej za vsak parameter. Enakomerna konvergenca zahteva, da največja napaka na celotnem intervalu parametrov teži k nič.",
         "I_R(a)=\\int_A^R f(x,a)\\,dx,\\qquad\\sup_{a\\in J}|I(a)-I_R(a)|\\longrightarrow0\\quad(R\\to\\infty)",
-        "Meja reza loči obdržani del krivulje od njenega repa.",
+        "Premikaj rez $R$ proti desni. Osenčeni del je že zajet v integralu, nihaji desno od črte pa so njegov rep. Na tem grafu je $a=4$.",
         [
           [
             "Ob izbranem parametru približaj neskončno mejo s končno. Nepokriti del je limita razlike dveh odrezanih integralov.",
@@ -237,7 +333,7 @@
         "Majoranta odvoda",
         "Če odvod po absolutni vrednosti omejuje integrabilna funkcija $g$, neodvisna od $a$, potem njegov rep omejuje isti rep majorante za vse parametre.",
         "|\\partial_a f(x,a)|\\le g(x),\\qquad\\left|\\int_R^\\infty\\partial_a f(x,a)\\,dx\\right|\\le\\int_R^\\infty g(x)\\,dx",
-        "Odvod ostaja med zgornjo in spodnjo ovojnico.",
+        "Poišči zeleno krivuljo med ovojnicama. Zlati pas nad osjo desno od $R$ ocenjuje tudi morebitne negativne prispevke po velikosti. S premikom reza desno se pas zoži.",
         [
           [
             "Na končnem repu najprej integriraj točkovno oceno. Desna stran je neodvisna od parametra.",
@@ -253,7 +349,7 @@
         "Odvod nepravega integrala",
         "Na vsakem končnem intervalu velja pravilo za odvod. Ker odvodi odrezanih integralov konvergirajo enakomerno in prvotni integrali konvergirajo v eni točki, lahko tudi v limiti odvajamo pod integralom.",
         "I'(a)=\\lim_{R\\to\\infty}I_R'(a)=\\int_A^\\infty\\partial_a f(x,a)\\,dx",
-        "Krivulja ocene repa pada proti nič z oddaljevanjem reza.",
+        "Na vodoravni osi izberi $R=2$. Višina točke je približno $0{,}0092$. To je zgornja meja napake pri integralu odvoda za vsak $a$.",
         [
           [
             "Odreži neskončno mejo pri $R$. Na končnem pravokotniku sta funkcija in parcialni odvod zvezna, zato smeš odvajati.",
@@ -309,9 +405,52 @@
         "Če $|f(x,a)|\\le g(x)$ za vse parametre in je $g$ integrabilna, isti rep omeji napako za vsak $a$.",
         "\\left|I(a)-I_R(a)\\right|\\le\\int_R^\\infty g(x)\\,dx"
       ]
-    ]
+    ],
+    "goal": "Kako izbereva eno mejo reza za vse parametre, da lahko neskončni integral odvajava?",
+    "story": [
+      [
+        "Ustaviva se pri končnem $R$ in tako dobljen integral označiva z $I_R(a)$. Razlika do polnega integrala je napaka. Želiva, da je majhna pri vseh $a$ hkrati. Znak $\\sup$ spodaj pomeni zgornjo mejo vseh teh napak, vzeto čim tesneje.",
+        "I_R(a)=\\int_0^R f(x,a)\\,dx,\\qquad \\sup_{a\\in J}|I(a)-I_R(a)|\\xrightarrow{R\\to\\infty}0"
+      ],
+      [
+        "Najprej oceniva del za rezom, ki mu pravimo rep. Kosinus je po velikosti največ 1. Za $x\\ge1$ velja tudi $e^{-x^2}\\le e^{-x}$. Tako rep omejiva z integralom, ki ga znava izračunati.",
+        "R\\ge1:\\qquad \\left|\\int_R^\\infty e^{-x^2}\\cos(ax)\\,dx\\right|\\le\\int_R^\\infty e^{-x}\\,dx=e^{-R}"
+      ],
+      [
+        "Zdaj obravnavajva odvod. Na končnem intervalu odvajava kosinus po $a$. Verižni zakon prinese faktor $x$. Ker je sinus po velikosti največ 1, je velikost odvoda največ $xe^{-x^2}$. Taki skupni zgornji meji pravimo majoranta.",
+        "I_R'(a)=\\int_0^R -xe^{-x^2}\\sin(ax)\\,dx,\\qquad |f_a(x,a)|\\le xe^{-x^2}"
+      ],
+      [
+        "Integrirajva majoranto za rezom $R$. Njena ploščina omejuje velikost izpuščenega dela za vsak $a$. Prepoznava odvod eksponenta in dobiva uporabno številčno oceno.",
+        "\\left|\\int_R^\\infty f_a(x,a)\\,dx\\right|\\le\\left[-\\frac12e^{-x^2}\\right]_R^\\infty=\\frac12e^{-R^2},\\qquad \\frac12e^{-4}\\approx0{,}00916"
+      ],
+      [
+        "Zakaj to dovoljuje odvajanje? Izbereva začetni parameter $a_0$, kjer prvotni integral obstaja. Pri končnem rezu osnovni izrek izrazi spremembo funkcije z njenim odvodom.",
+        "I_R(a)=I_R(a_0)+\\int_{a_0}^a I_R'(b)\\,db"
+      ],
+      [
+        "Ime $G(a)$ dajva limiti odvodov. Ker prejšnja ocena velja hkrati pri vseh parametrih, je napaka integrala po $b$ največ dolžina intervala krat največja napaka odvoda. Tako smeva limito prenesti v integral.",
+        "G(a)=\\lim_{R\\to\\infty}I_R'(a)=\\int_0^\\infty f_a(x,a)\\,dx,\\qquad I(a)=I(a_0)+\\int_{a_0}^aG(b)\\,db"
+      ],
+      [
+        "Na desni je od $a$ odvisna le zgornja meja. Odvod takega integrala je vrednost zvezne funkcije $G$ v tej meji. Zato sva upravičila odvajanje pod prvotnim neskončnim integralom.",
+        "I'(a)=G(a)=\\int_0^\\infty f_a(x,a)\\,dx"
+      ]
+    ],
+    "given": "I(a)=\\int_0^\\infty e^{-x^2}\\cos(ax)\\,dx",
+    "resultRow": 6
   },
   "gamma": {
+    "intro": {
+      "meaning": "Funkcija gama povezuje integrale oblike $x^{p-1}e^{-x}$ s fakulteto. Pri celem $n>0$ velja $\\Gamma(n)=(n-1)!$. Definicija z integralom velja tudi pri pozitivnih necelih argumentih.",
+      "use": "Kadar poznaš hitrost nekega procesa skozi čas, dobiš celotno količino z integriranjem. Če je ta hitrost potenca časa krat padajoča eksponentna funkcija, pravilo gama prihrani večkratno integracijo po delih.",
+      "recognize": "Integral teče od 0 do $\\infty$. Pod njim išči potenco $x^{p-1}$, pomnoženo z $e^{-x}$.",
+      "example": [
+        "Dotok v zbiralnik je $t^2e^{-t}$ litra na minuto. Koliko vode priteče skupaj? Iz potence 2 prebereš argument gama, $p=3$.",
+        "\\int_0^\\infty t^2e^{-t}\\,dt=\\Gamma(3)=2!=2",
+        "Skupaj pritečeta 2 litra. Količino predstavlja ploščina pod celotno krivuljo dotoka."
+      ]
+    },
     "title": "Funkcija gama in njena rekurzija",
     "definition": "Gama izbranemu pozitivnemu številu $p$ priredi ploščino pod krivuljo $x^{p-1}e^{-x}$ na pozitivni polosi. Pri naravnih argumentih jo lahko izračunaš s fakulteto.",
     "conditions": "V integralski definiciji velja $p>0$. To zagotovi integrabilnost pri ničli, eksponentni faktor pa konvergenco v neskončnosti.",
@@ -322,7 +461,7 @@
         "Integralska definicija",
         "Potenca določa vedenje pri ničli, eksponentna utež pa v neskončnosti prevlada nad vsako potenco.",
         "\\Gamma(p)=\\int_0^\\infty x^{p-1}e^{-x}\\,dx",
-        "Parameter spremeni obliko jedra.",
+        "Izberi $p=1$. Višina pri ničli je 1, nato krivulja pada. Gama meri celotno ploščino pod krivuljo na poltraku, graf pokaže del do 10.",
         [
           [
             "Preverjamo, ali definicija da končno število. Težavi sta lahko pri ničli in v neskončnosti. Razdelimo pri 1, ker je to priročna pozitivna meja; delovala bi vsaka pozitivna meja. Za krajši zapis označimo jedro z $g$.",
@@ -362,7 +501,7 @@
         "Integracija po delih",
         "Pri argumentu $p+1$ nastopi potenca $x^p$. Njen odvod je $p x^{p-1}$, primitivna funkcija uteži pa $-e^{-x}$. Robni člen izgine pri obeh mejah.",
         "\\Gamma(p+1)=\\left[-x^p e^{-x}\\right]_0^\\infty+p\\int_0^\\infty x^{p-1}e^{-x}\\,dx",
-        "Primerjani jedri se razlikujeta za eno potenco spremenljivke.",
+        "Pri $p=2$ primerjaj krivulji levo in desno od 1. Množenje z $x$ zmanjša višino levo in jo poveča desno. Tako iz jedra za $\\Gamma(2)$ dobiš jedro za $\\Gamma(3)$.",
         [
           [
             "Želimo povezavo med zaporednima argumentoma. V definicijo vstavimo $p+1$: eksponent potence je zdaj $p$.",
@@ -386,7 +525,7 @@
         "Rekurzija in fakulteta",
         "Preostali integral je po definiciji $\\Gamma(p)$. Ponavljanje rekurzije iz $\\Gamma(1)=1$ pojasni povezavo s fakulteto. V obratni smeri razmerje določi tudi vrednosti pri negativnih necelih argumentih.",
         "\\Gamma(p+1)=p\\Gamma(p),\\qquad \\Gamma(n+1)=n!\\quad(n\\in\\mathbb N_0)",
-        "Krivulji zadnjega prikaza imata na pozitivni polosi enaki ploščini.",
+        "Pri $p=2$ primerjaj višini pri $x=2$, kjer se krivulji sekata. Ena prevlada levo, druga desno. Izpeljava pove, da sta njuni celotni ploščini enaki.",
         [
           [
             "Po izginotju robnega člena prepoznamo integral z istim jedrom kot v definiciji pri argumentu $p$.",
@@ -453,9 +592,48 @@
         "Negativen necel argument: rekurzijo obrni in argument povečaj za 1. Ponavljaj, dokler ne prideš do pozitivnega.",
         "\\Gamma(p)=\\Gamma(p+1)/p"
       ]
-    ]
+    ],
+    "goal": "Kako iz integrala za $\\Gamma(p+1)$ dobiva $\\Gamma(p)$?",
+    "story": [
+      [
+        "Najprej v definicijo vstaviva $p+1$. Nova potenca je za eno višja od stare. Če jo znižava za 1, bova v računu spet prepoznala $\\Gamma(p)$.",
+        "\\Gamma(p)=\\int_0^\\infty x^{p-1}e^{-x}\\,dx,\\qquad \\Gamma(p+1)=\\int_0^\\infty x^pe^{-x}\\,dx"
+      ],
+      [
+        "Zato izbereva integracijo po delih. Potenco odvajava, da se zniža. Eksponentno funkcijo integrirava, ker pri tem spremeni le predznak.",
+        "u=x^p,\\quad du=px^{p-1}dx,\\quad dv=e^{-x}dx,\\quad v=-e^{-x}"
+      ],
+      [
+        "Najprej računava med končnima mejama $\\varepsilon$ in $T$. Minus pred integralom v pravilu in minus v $v$ dasta plus.",
+        "\\int_\\varepsilon^T x^pe^{-x}\\,dx=[-x^pe^{-x}]_\\varepsilon^T+p\\int_\\varepsilon^T x^{p-1}e^{-x}\\,dx"
+      ],
+      [
+        "Preveriva oba robova. Spodnji izgine zaradi $p>0$. Zgornji izgine, ker eksponent v imenovalcu raste hitreje od potence v števcu.",
+        "\\lim_{\\varepsilon\\to0^+}\\varepsilon^pe^{-\\varepsilon}=0,\\qquad \\lim_{T\\to\\infty}\\frac{T^p}{e^T}=0"
+      ],
+      [
+        "Ostane $p$ krat integral s potenco $p-1$. Po začetni definiciji je ta integral prav $\\Gamma(p)$.",
+        "\\Gamma(p+1)=p\\int_0^\\infty x^{p-1}e^{-x}\\,dx=p\\Gamma(p)"
+      ],
+      [
+        "Da bi videla zvezo s fakulteto, najprej izračunava $\\Gamma(1)$. Nato po istem pravilu večkrat znižava celoštevilski argument.",
+        "\\Gamma(1)=[-e^{-x}]_0^\\infty=1,\\quad\\Gamma(4)=3\\Gamma(3)=3\\cdot2\\cdot1\\Gamma(1)=3!,\\quad \\Gamma(n+1)=n!"
+      ]
+    ],
+    "given": "\\Gamma(p)=\\int_0^\\infty x^{p-1}e^{-x}\\,dx,\\qquad p>0",
+    "resultRow": 4
   },
   "beta": {
+    "intro": {
+      "meaning": "Beta je ime za integral, v katerem nastopata potenci $x$ in $1-x$.",
+      "use": "Pri računanju z deleži se pogosto pojavita $u$ in njegov preostanek $1-u$. Integral beta pove, kolikšna je celotna ploščina pod takim profilom. Z njo lahko nastaviš tudi verjetnostno gostoto, ki mora imeti ploščino 1.",
+      "recognize": "Meji sta 0 in 1. Pod integralom išči produkt $x^{p-1}(1-x)^{q-1}$.",
+      "example": [
+        "Delež $u$ ima med 0 in 1 gostoto $Cu(1-u)$. Kako izbereš $C$, da bo skupna verjetnost enaka 1?",
+        "\\int_0^1 Cu(1-u)\\,du=C B(2,2)=\\frac C6=1\\quad\\Rightarrow\\quad C=6",
+        "Krivulja $6u(1-u)$ zapre ploščino 1 in tako zajame vse možne izide."
+      ]
+    },
     "title": "Funkcija beta in zveza z gama",
     "definition": "Izberi dve pozitivni števili $p$ in $q$. Izraz $x^{p-1}(1-x)^{q-1}$ pove višino krivulje pri posameznem $x$. Zapis $B(p,q)$ pomeni celotno ploščino od 0 do 1: ko izbereš oba argumenta, je rezultat eno število.",
     "conditions": "Argumenta $p$ in $q$ sta pozitivna. Tako je jedro integrabilno ob obeh krajiščih.",
@@ -466,7 +644,7 @@
         "Simetrija krajišč",
         "Zamenjava $u$ z $1-u$ zamenja le vlogi obeh krajišč, zato se vrednost integrala ohrani.",
         "B(p,q)=\\int_0^1 u^{p-1}(1-u)^{q-1}\\,du=B(q,p)",
-        "Potenci določata obliko profila ob levem in desnem robu.",
+        "Nastavi $p=2$ (tudi $q=2$). Levi in desni del krivulje sta zrcalna, ker je jedro $u(1-u)$. Osenčena ploščina je $1/6$.",
         [
           [
             "Kadar integrand na robu ni omejen, razdeli integral pri $1/2$. Ob ničli je faktor $(1-u)^{q-1}$ omejen.",
@@ -482,7 +660,7 @@
         "Skupna velikost in delež",
         "V produktu dveh integralov gama uvedemo $r=x+y$ in $u=x/(x+y)$. Pozitivni kvadrant tako opišeta velikost in delež, Jacobijeva determinanta po absolutni vrednosti znaša $r$.",
         "x=ru,\\qquad y=r(1-u),\\qquad dx\\,dy=r\\,dr\\,du",
-        "Točka na daljici predstavlja par (x, y). Premakni delež in opazuj obe koordinati.",
+        "Vsota je tu ves čas $r=3$. Nastavi $u=0$, nato $1/2$, nato 1. Točka prepotuje od $(0,3)$ prek sredine do $(3,0)$, ker $u$ deli isto vsoto med $x$ in $y$.",
         [
           [
             "Zmnoži integrala gama. Ker sta faktorja nenegativna, lahko njun produkt zapišeš kot integral po pozitivnem kvadrantu.",
@@ -502,7 +680,7 @@
         "Razcep produkta",
         "Po zamenjavi koordinat nastane faktor $r^{p+q-1}e^{-r}$ in ločen faktor, odvisen od $u$. Ker je jedro nenegativno, se dvojni integral razcepi na produkt dveh integralov.",
         "\\Gamma(p)\\Gamma(q)=\\Gamma(p+q)B(p,q),\\qquad B(p,q)=\\frac{\\Gamma(p)\\Gamma(q)}{\\Gamma(p+q)}",
-        "Zeleno ploščino dobiš tako, da vsako višino jedra beta pomnožiš z istim faktorjem gama.",
+        "Nastavi $p=2$. Vsaka višina jedra beta je sedaj pomnožena z $\\Gamma(4)=6$. Zato ima obarvani del ploščino $6\\cdot(1/6)=1$, kar ustreza $\\Gamma(2)\\Gamma(2)$.",
         [
           [
             "Vstavi novi koordinati. Faktor $r$ iz ploščinskega elementa prispeva še eno potenco.",
@@ -565,9 +743,56 @@
         "Če povečaš drugi argument za ena, uporabi rekurzijo gama v števcu in imenovalcu.",
         "B(p,q+1)=\\frac{q}{p+q}B(p,q)"
       ]
-    ]
+    ],
+    "goal": "Kako iz dveh integralov gama izračunava integral beta?",
+    "story": [
+      [
+        "Najprej opaziva simetrijo. Zamenjava $v=1-u$ zamenja oba faktorja in obrne meji. Minus iz $du=-dv$ porabiva, da meji spet zapiševa od 0 do 1.",
+        "B(p,q)=\\int_0^1u^{p-1}(1-u)^{q-1}\\,du=\\int_0^1v^{q-1}(1-v)^{p-1}\\,dv=B(q,p)"
+      ],
+      [
+        "Za zvezo z gama zapišiva produkt dveh integralov gama. V prvem uporabiva $x$, v drugem $y$. Obe spremenljivki tečeta neodvisno po pozitivni polosi, zato skupaj pretečeta prvo četrtino ravnine.",
+        "\\Gamma(p)\\Gamma(q)=\\int_0^\\infty\\!\\int_0^\\infty x^{p-1}y^{q-1}e^{-(x+y)}\\,dy\\,dx"
+      ],
+      [
+        "Eksponent že vsebuje vsoto $x+y$, zato jo izbereva za novo spremenljivko $r$. Da bi opisala tudi razdelitev vsote, kot drugo spremenljivko vzameva delež $u=x/r$.",
+        "r=x+y,\\quad u=\\frac{x}{r},\\quad x=ru,\\quad y=r(1-u),\\quad r>0,\\ \\ 0<u<1"
+      ],
+      [
+        "Pri menjavi koordinat se spremeni tudi površina drobnega pravokotnika. Faktor povečave izračunava iz štirih odvodov. Njihov razpored v dveh vrsticah omogoča kratek račun, ki mu pravimo determinanta.",
+        "\\frac{\\partial x}{\\partial r}=u,\\quad \\frac{\\partial x}{\\partial u}=r,\\quad \\frac{\\partial y}{\\partial r}=1-u,\\quad \\frac{\\partial y}{\\partial u}=-r"
+      ],
+      [
+        "Pomnoživa odvoda na prvi diagonali in odštejeva produkt na drugi. Dobiva $-r$. Za velikost ploščine vzameva absolutno vrednost, zato v integralu nastopi $r$.",
+        "\\frac{\\partial(x,y)}{\\partial(r,u)}=u(-r)-r(1-u)=-r,\\qquad dx\\,dy=r\\,dr\\,du"
+      ],
+      [
+        "Poberiva potence $r$. Iz $x^{p-1}$ pride $r^{p-1}$, iz $y^{q-1}$ pride $r^{q-1}$ in iz ploščinskega elementa še $r$. Ker so meje za $u$ neodvisne od $r$, se integral razcepi.",
+        "\\Gamma(p)\\Gamma(q)=\\left(\\int_0^\\infty r^{p+q-1}e^{-r}\\,dr\\right)\\left(\\int_0^1u^{p-1}(1-u)^{q-1}\\,du\\right)"
+      ],
+      [
+        "Prvi oklepaj je $\\Gamma(p+q)$, drugi je $B(p,q)$. Da beta ostane sama, deliva z $\\Gamma(p+q)$.",
+        "B(p,q)=\\frac{\\Gamma(p)\\Gamma(q)}{\\Gamma(p+q)}"
+      ],
+      [
+        "Preizkusiva zvezo pri $p=q=2$. Vrednosti gama pri celih številih znava zapisati s fakultetami.",
+        "B(2,2)=\\frac{\\Gamma(2)\\Gamma(2)}{\\Gamma(4)}=\\frac{1!\\,1!}{3!}=\\frac16"
+      ]
+    ],
+    "given": "B(p,q)=\\int_0^1u^{p-1}(1-u)^{q-1}\\,du,\\qquad p,q>0",
+    "resultRow": 6
   },
   "betasub": {
+    "intro": {
+      "meaning": "Pri menjavi del izraza poimenuješ z novo črko in integral prepišeš v tej spremenljivki.",
+      "use": "Pri ploščini s krivim robom je lahko že zapis integrala preprost, izračun pa težaven. Z menjavo izbereš novo koordinato, v kateri koren dobi prepoznavno obliko. Pri tem ostane iskana ploščina ista.",
+      "recognize": "V korenu $\\sqrt{4-x^2}$ opaziš $4(1-x^2/4)$. Z izbiro $u=x^2/4$ dobiš znano obliko $1-u$.",
+      "example": [
+        "Izrežeš šablono z zgornjim robom $x^2\\sqrt{4-x^2}$ od 0 do 2. Koliko materiala potrebuješ? Z menjavo $u=x^2/4$ dobiš integral beta.",
+        "\\int_0^2 x^2\\sqrt{4-x^2}\\,dx=8B(3/2,3/2)=\\pi",
+        "Šablona meri približno $3{,}14$ ploščinske enote."
+      ]
+    },
     "title": "Menjava spremenljivke v integralu",
     "definition": "Zamenjava integracijske spremenljivke je drugačen opis iste predznačene ploščine. Skupaj z višino integranda se spremeni tudi širina traku.",
     "conditions": "Za standardno izpeljavo naj bo $f$ zvezna, $x=\\varphi(u)$ pa naraščajoča in zvezno odvedljiva. Pri nepravem krajišču uporabimo pravilo na notranjem intervalu in nato preidemo k limiti.",
@@ -578,7 +803,7 @@
         "Primitivna funkcija in meji",
         "Naj bo $G$ primitivna funkcija funkcije $f$. Stari meji $a,b$ sta sliki novih mej $\\alpha,\\beta$. Vrednosti primitivne funkcije na robovih sta tako enolično določeni.",
         "G'=f,\\qquad \\varphi(\\alpha)=a,\\quad \\varphi(\\beta)=b",
-        "Prvi graf kaže območje v prvotni koordinati.",
+        "Postavi zgornjo mejo na $x=1$. Obarvani del sega od 0 do 1. Njegovo ploščino bova v novem pogledu našla pod drugačno krivuljo.",
         [
           [
             "Novo spremenljivko izberi tako, da poenostavi izraz pod integralom. Naraščajoča menjava ohrani vrstni red mej.",
@@ -594,7 +819,7 @@
         "Verižni zakon",
         "Odvod sestavljene funkcije vsebuje odvod zunanje in odvod notranje funkcije. Prav notranji odvod pretvarja širine intervalov med koordinatama.",
         "(G\\circ\\varphi)'(u)=f(\\varphi(u))\\varphi'(u),\\qquad dx=\\varphi'(u)\\,du",
-        "Višina v novi koordinati vključuje tudi spremembo širine.",
+        "Na drsniku spet izberi $x=1$. Obarvani del zdaj sega le do $u=1/4$. Višina vključuje faktor za spremembo širine traku, zato je ploščina ista kot na prvem grafu.",
         [
           [
             "Najprej odvajaj zunanjo funkcijo po njenem argumentu. Ker je $G$ primitivna funkcija, spet dobiš $f$.",
@@ -610,7 +835,7 @@
         "Enakost integralov",
         "Po osnovnem izreku integralnega računa oba zapisa dasta isto razliko robnih vrednosti. Enakost velja tudi za vsako ustrezno premaknjeno zgornjo mejo.",
         "\\int_\\alpha^\\beta f(\\varphi(u))\\varphi'(u)\\,du=G(b)-G(a)=\\int_a^b f(x)\\,dx",
-        "Krivulja zbrane ploščine pokaže, katera količina se ohranja.",
+        "Tukaj vodoravna os prikazuje zgornjo mejo $b$, višina pa ves integral do nje. Premakni drsnik na 2. Točka na desnem robu ima višino $\\pi$.",
         [
           [
             "Integriraj dobljeni odvod v novi spremenljivki. Osnovni izrek ga spremeni v razliko robnih vrednosti.",
@@ -658,9 +883,367 @@
         "Po menjavi prepiši tudi diferencial in obe meji. Pri nepravem robu vzemi limito na koncu.",
         "\\int_a^b f(x)\\,dx=\\int_\\alpha^\\beta f(\\varphi(u))\\varphi'(u)\\,du"
       ]
-    ]
+    ],
+    "goal": "Katero menjavo izbereva, da iz korena nastane integral beta?",
+    "story": [
+      [
+        "V definiciji beta iščeva $u$ in $1-u$. Da se pod korenom pojavi 1, najprej izpostaviva 4. Ostane $1-x^2/4$, zato izbereva $u=x^2/4$.",
+        "\\sqrt{4-x^2}=2\\sqrt{1-\\frac{x^2}{4}},\\qquad u=\\frac{x^2}{4}"
+      ],
+      [
+        "V novi izraz za $u$ vstaviva obe stari meji. Potrebujeva še $x$ kot funkcijo $u$. Ker je $x$ na najinem intervalu nenegativen, vzameva pozitivni koren.",
+        "x=0\\Rightarrow u=0,\\quad x=2\\Rightarrow u=1,\\qquad x=2\\sqrt u"
+      ],
+      [
+        "Zamenjati morava še širino traku $dx$. Odvajava $x=2\\sqrt{u}$ po $u$ in nato pomnoživa z $du$. Ta popravek je prav faktor iz verižnega zakona.",
+        "\\frac{dx}{du}=\\frac{d}{du}(2\\sqrt u)=\\frac1{\\sqrt u},\\qquad dx=\\frac{du}{\\sqrt u}"
+      ],
+      [
+        "Vstaviva $x^2=4u$, novi koren in novi $dx$. Pri ničli menjavo razumemo kot limito z desne. V produktu se $u/\\sqrt u$ poenostavi v $\\sqrt u$, zato novi integral pri ničli obstaja.",
+        "I=\\int_0^1(4u)\\,2\\sqrt{1-u}\\,\\frac{du}{\\sqrt u}=8\\int_0^1u^{1/2}(1-u)^{1/2}\\,du"
+      ],
+      [
+        "V definiciji beta sta eksponenta $p-1$ in $q-1$. Prištejeva 1 in dobiva dvakrat $3/2$. Uporabiva zvezo z gama in vrednost $\\Gamma(1/2)=\\sqrt\\pi$.",
+        "I=8B(3/2,3/2)=8\\frac{\\Gamma(3/2)^2}{\\Gamma(3)}=8\\frac{(\\sqrt\\pi/2)^2}{2}=\\pi"
+      ]
+    ],
+    "given": "I=\\int_0^2x^2\\sqrt{4-x^2}\\,dx",
+    "resultRow": 4
   },
   "lap": {
+    "table": {
+      "pairs": [
+        [
+          "Konstanta",
+          "\\mathcal L\\{1\\}=\\frac1s",
+          "s>0",
+          [
+            [
+              "Pri stalnem signalu je pod integralom samo utež. Najprej integrirava do časa $T$.",
+              "F_T(s)=\\int_0^T e^{-st}\\,dt=\\left[-\\frac{e^{-st}}s\\right]_0^T=\\frac{1-e^{-sT}}s"
+            ],
+            [
+              "Če je $s>0$, eksponentni člen izgine, ko $T$ raste.",
+              "F(s)=\\lim_{T\\to\\infty}F_T(s)=\\frac1s"
+            ]
+          ]
+        ],
+        [
+          "Čas",
+          "\\mathcal L\\{t\\}=\\frac1{s^2}",
+          "s>0",
+          [
+            [
+              "V definicijo vstaviva $t$. Računava po delih, ker se odvod $t$ poenostavi v 1.",
+              "u=t,\\quad du=dt,\\quad dv=e^{-st}dt,\\quad v=-\\frac1s e^{-st}"
+            ],
+            [
+              "Za $s>0$ je robni člen nič. Preostane integral za konstanto 1.",
+              "\\mathcal L\\{t\\}=\\left[-\\frac{t e^{-st}}s\\right]_0^\\infty+\\frac1s\\int_0^\\infty e^{-st}dt=\\frac1{s^2}"
+            ]
+          ]
+        ],
+        [
+          "Potenca",
+          "\\mathcal L\\{t^n\\}=\\frac{n!}{s^{n+1}}",
+          "s>0,\\quad n=0,1,2,\\ldots",
+          [
+            [
+              "Integral za $t^n$ označiva z $I_n$. Pri računu po delih odvajava potenco. Za $n\\ge1$ in $s>0$ robni člen izgine.",
+              "I_n=\\int_0^\\infty t^n e^{-st}dt=\\frac ns\\int_0^\\infty t^{n-1}e^{-st}dt=\\frac ns I_{n-1}"
+            ],
+            [
+              "Vsak korak zniža potenco za ena. Na koncu ostane znani $I_0=1/s$.",
+              "I_n=\\frac ns\\frac{n-1}s\\cdots\\frac1s I_0=\\frac{n!}{s^{n+1}}"
+            ]
+          ]
+        ],
+        [
+          "Eksponentna funkcija",
+          "\\mathcal L\\{e^{at}\\}=\\frac1{s-a}",
+          "s>a",
+          [
+            [
+              "Združiva eksponenta, da v integralu ostane ena sama eksponentna funkcija.",
+              "\\mathcal L\\{e^{at}\\}=\\int_0^\\infty e^{-st}e^{at}\\,dt=\\int_0^\\infty e^{-(s-a)t}dt"
+            ],
+            [
+              "Pri $s>a$ vrednost na zgornji meji izgine. Na spodnji meji je eksponentna funkcija enaka 1.",
+              "\\left[-\\frac{e^{-(s-a)t}}{s-a}\\right]_0^\\infty=\\frac1{s-a}"
+            ]
+          ]
+        ],
+        [
+          "Sinus",
+          "\\mathcal L\\{\\sin(\\omega t)\\}=\\frac{\\omega}{s^2+\\omega^2}",
+          "s>0",
+          [
+            [
+              "Transformiranko sinusa označiva s $S$, kosinusa pa s $C$. Odvajava sinus in uporabiva $\\sin(0)=0$.",
+              "sS=\\mathcal L\\{(\\sin(\\omega t))'\\}=\\omega C"
+            ],
+            [
+              "Odvajava še kosinus. Tokrat je začetna vrednost 1.",
+              "sC-1=\\mathcal L\\{(\\cos(\\omega t))'\\}=-\\omega S"
+            ],
+            [
+              "Iz druge vrstice izraziva $C$ in ga vstaviva v prvo. Tako dobiva števec sinusa.",
+              "sS=\\omega\\frac{1-\\omega S}{s}\\quad\\Longrightarrow\\quad(s^2+\\omega^2)S=\\omega\\quad\\Longrightarrow\\quad S=\\frac{\\omega}{s^2+\\omega^2}"
+            ]
+          ]
+        ],
+        [
+          "Kosinus",
+          "\\mathcal L\\{\\cos(\\omega t)\\}=\\frac{s}{s^2+\\omega^2}",
+          "s>0",
+          [
+            [
+              "Naj bo $C$ transformiranka kosinusa in $S$ transformiranka sinusa. Odvod kosinusa ima minus, njegova začetna vrednost pa je 1.",
+              "sC-1=-\\omega S"
+            ],
+            [
+              "Odvod sinusa da kosinus. Ker je $\\sin(0)=0$, iz te vrstice dobiva $S$.",
+              "sS=\\omega C\\quad\\Longrightarrow\\quad S=\\frac{\\omega C}{s}"
+            ],
+            [
+              "Vstaviva $S$ v prvo vrstico in pomnoživa s $s$. Zato v števcu kosinusa ostane $s$.",
+              "s^2C-s=-\\omega^2 C\\quad\\Longrightarrow\\quad C=\\frac{s}{s^2+\\omega^2}"
+            ]
+          ]
+        ],
+        [
+          "Hiperbolični sinus",
+          "\\mathcal L\\{\\sinh(at)\\}=\\frac{a}{s^2-a^2}",
+          "s>|a|",
+          [
+            [
+              "Hiperbolični sinus je polovica razlike dveh eksponentnih funkcij. Obe že znava transformirati.",
+              "\\sinh(at)=\\frac{e^{at}-e^{-at}}2,\\qquad\\mathcal L\\{\\sinh(at)\\}=\\frac12\\left(\\frac1{s-a}-\\frac1{s+a}\\right)"
+            ],
+            [
+              "Ulomka odštejeva na skupnem imenovalcu. V števcu se oba $s$ odštejeta.",
+              "\\frac{(s+a)-(s-a)}{2(s-a)(s+a)}=\\frac{a}{s^2-a^2}"
+            ]
+          ]
+        ],
+        [
+          "Hiperbolični kosinus",
+          "\\mathcal L\\{\\cosh(at)\\}=\\frac{s}{s^2-a^2}",
+          "s>|a|",
+          [
+            [
+              "Pri hiperboličnem kosinusu se eksponentni funkciji seštejeta.",
+              "\\cosh(at)=\\frac{e^{at}+e^{-at}}2,\\qquad\\mathcal L\\{\\cosh(at)\\}=\\frac12\\left(\\frac1{s-a}+\\frac1{s+a}\\right)"
+            ],
+            [
+              "Ulomka seštejeva na skupnem imenovalcu. V števcu se tokrat odštejeta oba $a$.",
+              "\\frac{(s+a)+(s-a)}{2(s-a)(s+a)}=\\frac{s}{s^2-a^2}"
+            ]
+          ]
+        ],
+        [
+          "Potenca z eksponentno funkcijo",
+          "\\mathcal L\\{t^ne^{at}\\}=\\frac{n!}{(s-a)^{n+1}}",
+          "s>a,\\quad n=0,1,2,\\ldots",
+          [
+            [
+              "Najprej uporabiva znani par za samo potenco. Spremenljivko začasno označiva s $p$.",
+              "\\int_0^\\infty t^n e^{-pt}dt=\\frac{n!}{p^{n+1}}\\quad(p>0)"
+            ],
+            [
+              "Dodatni faktor $e^{at}$ spremeni $p$ v $s-a$. Vstaviva ga v isti rezultat.",
+              "\\int_0^\\infty t^n e^{at}e^{-st}dt=\\int_0^\\infty t^n e^{-(s-a)t}dt=\\frac{n!}{(s-a)^{n+1}}"
+            ]
+          ]
+        ]
+      ],
+      "rules": [
+        [
+          "Vsota in konstante",
+          "\\mathcal L\\{A f(t)+B g(t)\\}=A F(s)+B G(s)",
+          "Vsak člen pretvori posebej in obdrži njegov koeficient.",
+          [
+            [
+              "Celotno vsoto vstaviva v definicijo. Utež množi oba člena.",
+              "\\mathcal L\\{Af+Bg\\}=\\int_0^\\infty\\big(Ae^{-st}f(t)+Be^{-st}g(t)\\big)\\,dt"
+            ],
+            [
+              "Vsak člen integrirava posebej. Konstanti postaviva pred integrala, ki sta ravno $F$ in $G$.",
+              "A\\int_0^\\infty e^{-st}f(t)dt+B\\int_0^\\infty e^{-st}g(t)dt=AF(s)+BG(s)"
+            ]
+          ]
+        ],
+        [
+          "Prvi odvod",
+          "\\mathcal L\\{f'(t)\\}=sF(s)-f(0)",
+          "Pomnoži s $s$ in odštej začetno vrednost.",
+          [
+            [
+              "Integrirava po delih. Člen $f'$ integrirava, utež pa odvajava, zato se pojavi faktor $-s$.",
+              "\\int_0^T e^{-st}f'(t)dt=[e^{-st}f(t)]_0^T+s\\int_0^T e^{-st}f(t)dt"
+            ],
+            [
+              "Pri dovolj velikem $s$ zgornji rob izgine. Spodnji rob odštejeva, zato ima $f(0)$ minus.",
+              "\\mathcal L\\{f'\\}=0-f(0)+sF(s)"
+            ]
+          ]
+        ],
+        [
+          "Drugi odvod",
+          "\\mathcal L\\{f''(t)\\}=s^2F(s)-sf(0)-f'(0)",
+          "Uporabi začetno vrednost funkcije in njenega prvega odvoda.",
+          [
+            [
+              "Drugi odvod je prvi odvod funkcije $f'$. Zato ob prvem koraku odštejeva $f'(0)$.",
+              "\\mathcal L\\{f''\\}=s\\mathcal L\\{f'\\}-f'(0)"
+            ],
+            [
+              "Za transformiranko $f'$ vstaviva pravilo za prvi odvod. Nato $s$ pomnoživa z obema členoma v oklepaju.",
+              "s[sF(s)-f(0)]-f'(0)=s^2F(s)-sf(0)-f'(0)"
+            ]
+          ]
+        ],
+        [
+          "Višji odvodi",
+          "\\mathcal L\\{f^{(n)}(t)\\}=s^nF(s)-\\sum_{k=0}^{n-1}s^{n-1-k}f^{(k)}(0)",
+          "Pri vsakem novem odvodu prejšnji izraz pomnožiš s $s$ in odšteješ naslednji začetni podatek.",
+          [
+            [
+              "Pri vsakem dodatnem odvodu dosedanji izraz pomnoživa s $s$ in odštejeva novo začetno vrednost.",
+              "\\mathcal L\\{f^{(k+1)}\\}=s\\mathcal L\\{f^{(k)}\\}-f^{(k)}(0)"
+            ],
+            [
+              "Pri tretjem odvodu se lepo vidi, kaj to naredi s potencami. Najstarejši začetni podatek ima največ faktorjev $s$.",
+              "\\mathcal L\\{f'''\\}=s^3F-s^2f(0)-sf'(0)-f''(0)"
+            ],
+            [
+              "Po $n$ korakih ima $F$ faktor $s^n$. Podatek $f^{(k)}(0)$ je dobil še $n-1-k$ faktorjev $s$.",
+              "\\mathcal L\\{f^{(n)}\\}=s^nF-\\sum_{k=0}^{n-1}s^{n-1-k}f^{(k)}(0)"
+            ]
+          ]
+        ],
+        [
+          "Množenje s časom",
+          "\\mathcal L\\{t f(t)\\}=-F'(s)",
+          "Odvajaj transformiranko po $s$ in spremeni predznak.",
+          [
+            [
+              "V definiciji $F$ odvajava po $s$. Od $s$ je odvisna samo utež.",
+              "\\frac{\\partial}{\\partial s}e^{-st}=-t e^{-st}"
+            ],
+            [
+              "Pri dovolj velikem $s$ smemo odvajati pod integralom. Odvod uteži prinese natanko manjkajoči $t$ in minus.",
+              "F'(s)=-\\int_0^\\infty e^{-st}t f(t)dt\\quad\\Longrightarrow\\quad\\mathcal L\\{tf(t)\\}=-F'(s)"
+            ]
+          ]
+        ],
+        [
+          "Integral od začetka",
+          "\\mathcal L\\!\\left\\{\\int_0^t f(u)\\,du\\right\\}=\\frac{F(s)}{s}",
+          "Integral v času pomeni deljenje s $s$.",
+          [
+            [
+              "Integral poimenujva $h(t)$. Njegov odvod je prvotna funkcija. Na začetku je interval integracije dolg nič.",
+              "h(t)=\\int_0^t f(u)du,\\qquad h'(t)=f(t),\\qquad h(0)=0"
+            ],
+            [
+              "Uporabiva pravilo za odvod na $h$, nato deliva s $s$.",
+              "F(s)=s\\mathcal L\\{h\\}-h(0)=s\\mathcal L\\{h\\}\\quad\\Longrightarrow\\quad\\mathcal L\\{h\\}=\\frac{F(s)}s"
+            ]
+          ]
+        ],
+        [
+          "Množenje z eksponentno funkcijo",
+          "\\mathcal L\\{e^{at}f(t)\\}=F(s-a)",
+          "V znani transformiranki zamenjaj $s$ z $s-a$.",
+          [
+            [
+              "Faktor $e^{at}$ prišteje $at$ k eksponentu uteži.",
+              "e^{-st}e^{at}=e^{-(s-a)t}"
+            ],
+            [
+              "Integral ima isto obliko kot definicija $F$. Na mestu parametra $s$ je zdaj $s-a$.",
+              "\\mathcal L\\{e^{at}f(t)\\}=\\int_0^\\infty e^{-(s-a)t}f(t)dt=F(s-a)"
+            ]
+          ]
+        ],
+        [
+          "Razteg časa",
+          "\\mathcal L\\{f(at)\\}=\\frac1a F\\!\\left(\\frac{s}{a}\\right)",
+          "Za $a>0$ zamenjaj $s$ s $s/a$ in deli še z $a$.",
+          [
+            [
+              "Za $a>0$ uvedeva $u=at$. Obe meji ostaneta enaki, $dt$ pa da faktor $1/a$.",
+              "u=at,\\qquad t=\\frac ua,\\qquad dt=\\frac{du}{a}"
+            ],
+            [
+              "V uteži se pojavi $s/a$. Preostali integral zato prebereva kot $F(s/a)$.",
+              "\\int_0^\\infty e^{-st}f(at)dt=\\frac1a\\int_0^\\infty e^{-(s/a)u}f(u)du=\\frac1a F(s/a)"
+            ]
+          ]
+        ],
+        [
+          "Časovni zamik",
+          "\\mathcal L\\{H(t-a)f(t-a)\\}=e^{-as}F(s)",
+          "Stopnica $H(t-a)$ vklopi zamaknjeni signal ob času $a\\ge0$.",
+          [
+            [
+              "Pred časom $a$ je stopnica nič. Integral lahko začneva ob vklopu.",
+              "\\mathcal L\\{H(t-a)f(t-a)\\}=\\int_a^\\infty e^{-st}f(t-a)dt"
+            ],
+            [
+              "Po vklopu meriva čas z $u=t-a$. Faktor $e^{-as}$ je za ves integral enak.",
+              "\\int_0^\\infty e^{-s(u+a)}f(u)du=e^{-as}\\int_0^\\infty e^{-su}f(u)du=e^{-as}F(s)"
+            ]
+          ]
+        ],
+        [
+          "Konvolucija",
+          "\\mathcal L\\{(f*g)(t)\\}=F(s)G(s)",
+          "Ko se signala v času povežeta s konvolucijo, njuni transformiranki pomnožiš.",
+          [
+            [
+              "Za konvolucijo vstaviva integral, ki sešteva prispevke od časa 0 do časa $t$.",
+              "\\mathcal L\\{f*g\\}=\\int_0^\\infty\\int_0^t e^{-st}f(u)g(t-u)\\,du\\,dt"
+            ],
+            [
+              "Naj bo $v=t-u$. Oba časa $u$ in $v$ sta nenegativna. Utež se tako razdeli na dva faktorja.",
+              "t=u+v,\\qquad e^{-st}=e^{-su}e^{-sv}"
+            ],
+            [
+              "Pri dovolj velikem $s$ integral absolutno konvergira. Zamenjava vrstnega reda nam da en integral za vsak signal.",
+              "\\mathcal L\\{f*g\\}=\\left(\\int_0^\\infty e^{-su}f(u)\\,du\\right)\\left(\\int_0^\\infty e^{-sv}g(v)\\,dv\\right)=F(s)G(s)"
+            ]
+          ]
+        ],
+        [
+          "Enotski impulz",
+          "\\mathcal L\\{\\delta(t-a)\\}=e^{-as}",
+          "Za sunek ob času $a>0$ v eksponent vstavi čas sunka.",
+          [
+            [
+              "Sunek ob času $a>0$ si predstavljaj kot pravokotnik s širino $h$ in ploščino 1. Njegova višina je zato $1/h$.",
+              "\\mathcal L\\{p_h\\}=\\frac1h\\int_a^{a+h} e^{-st}dt"
+            ],
+            [
+              "Desna stran je povprečna vrednost uteži med $a$ in $a+h$. Ko interval stisneva v eno točko, dobiva vrednost uteži v tej točki.",
+              "\\mathcal L\\{\\delta(t-a)\\}=\\lim_{h\\to0^+}\\frac1h\\int_a^{a+h} e^{-st}dt=e^{-as}"
+            ]
+          ]
+        ]
+      ],
+      "example": "Pri $\\sin(3t)$ je $\\omega=3$. Zato je $\\mathcal L\\{\\sin(3t)\\}=3/(s^2+9)$. V obratni smeri prebereš $\\mathcal L^{-1}\\{3/(s^2+9)\\}=\\sin(3t)$."
+    },
+    "intro": {
+      "meaning": "Funkcija $f(t)$ pove vrednost signala ob času $t$. Pri izbranem $s$ ga pomnožiš z utežjo $e^{-st}$ in integriraš po času. Dobljeno število je $F(s)$. Z inverzno transformacijo se vrneš k časovnemu poteku.",
+      "use": "Ko poznaš začetno stanje in enačbo z odvodom, lahko izračunaš stanje pozneje. V spodnjem primeru tako napoveš temperaturo čaja.",
+      "recognize": "Pogost namig sta diferencialna enačba in začetna vrednost pri $t=0$. Transformacija $\\mathcal L$ spremeni enačbo za $y(t)$ v enačbo za $Y(s)$, inverz $\\mathcal L^{-1}$ pa vrne časovno rešitev.",
+      "example": [
+        "Čaj ima 30 °C, soba pa 20 °C. Koliko bo imel čaj čez minuto? V tem modelu velja $y'=-y$, kjer je $t$ čas v minutah in $y$ razlika temperatur. Začetna razlika je $y(0)=10$.",
+        "sY-10=-Y\\quad\\Rightarrow\\quad Y=\\frac{10}{s+1}\\quad\\Rightarrow\\quad y(t)=10e^{-t}",
+        "Po minuti je razlika $10/e\\approx3{,}7$ °C. To prišteješ sobni temperaturi in dobiš približno 23,7 °C."
+      ]
+    },
     "title": "Laplaceova transformacija in njen inverz",
     "definition": "Laplaceova transformacija priredi časovnemu signalu funkcijo parametra dušenja. Vsaka vrednost transformiranke je integral uteženega signala.",
     "conditions": "Za obstoj zadoščata odsekoma zveznost na vsakem končnem intervalu in eksponentna omejenost v neskončnosti. Pri stopnji rasti $\\alpha$ vzamemo realni $s>\\alpha$.",
@@ -671,7 +1254,7 @@
         "Eksponentno jedro",
         "Jedro pripiše zgodnjim in poznim vrednostim signala različne uteži. Z integracijo po celotni pozitivni časovni osi nastane ena vrednost za vsak dopusten parameter.",
         "F(s)=\\mathcal L(f)(s)=\\int_0^\\infty e^{-st}f(t)\\,dt",
-        "Prikazana sta prvotni in uteženi signal.",
+        "Nastavi $s=2$. Pri $t=0$ se vse tri krivulje začnejo pri 1. Sledi uteženemu signalu v desno. Čeprav $e^t$ raste, produkt z $e^{-2t}$ pada kot $e^{-t}$.",
         [
           [
             "Izberi končni čas $T$ in seštej le prispevke do tega časa.",
@@ -687,7 +1270,7 @@
         "Pogoj za obstoj",
         "Če je signal od nekega časa naprej omejen z eksponentno funkcijo, utež njegove pozne vrednosti omeji s padajočim eksponentom. Njegov rep je integrabilen.",
         "|f(t)|\\le Me^{\\alpha t}\\quad\\Longrightarrow\\quad |e^{-st}f(t)|\\le M e^{-(s-\\alpha)t},\\qquad s>\\alpha",
-        "Močnejše dušenje skrajša rep uteženega signala.",
+        "Povečaj $s$ z 2 na 3. Primerjaj osenčeni del in rep na desni. Celotna ploščina na poltraku pade z 1 na $1/2$.",
         [
           [
             "Za $c=s-\\alpha>0$ in $R$ v območju eksponentne ocene izračunaj omejitev od $R$ do končnega $T$.",
@@ -707,7 +1290,7 @@
         "Enoličnost in inverz",
         "Za zvezne eksponentno omejene signale enakost transformirank za vse dovolj velike $s$ pomeni enakost signalov. Zato je na tem razredu smiselno govoriti o inverzni transformaciji.",
         "f,g\\ \\mathrm{zvezni}:\\quad\\mathcal L(f)=\\mathcal L(g)\\ \\Longrightarrow\\ f=g",
-        "Točka na grafu transformiranke ustreza eni izbiri uteži.",
+        "Zdaj je na vodoravni osi $s$. Pri $s=2$ preberi višino 1. To je ploščina iz časovnega grafa, zbrana v eni točki transformiranke.",
         [
           [
             "Če sta dve zvezni funkciji eksponentno omejeni in imata enako transformiranko, odštej njuna signala. Linearnost da ničelno transformiranko.",
@@ -763,9 +1346,48 @@
         "Faktor $e^{at}$ prestavi argument transformiranke. Izberi $s$, pri katerem $F(s-a)$ obstaja.",
         " \\mathcal L(e^{at}f(t))(s)=F(s-a)"
       ]
-    ]
+    ],
+    "goal": "Katerim vrednostim $s$ pripada transformiranka signala $e^t$ in kako iz nje spet prebereva signal?",
+    "story": [
+      [
+        "V definicijo vstavi $f(t)=e^t$. Eksponenta seštej. Do časa $T$ tako integriraš eno samo eksponentno funkcijo.",
+        "F_T(s)=\\int_0^T e^{-st}e^t\\,dt=\\int_0^T e^{-(s-1)t}\\,dt"
+      ],
+      [
+        "Naj bo $s>1$. Pri integriranju deliš s koeficientom $-(s-1)$. Ko $T$ raste, gre $e^{-(s-1)T}$ proti nič in ostane $1/(s-1)$.",
+        "F_T(s)=\\frac{1-e^{-(s-1)T}}{s-1},\\qquad F(s)=\\lim_{T\\to\\infty}F_T(s)=\\frac1{s-1}"
+      ],
+      [
+        "Preveri pogoj. Pri $s=1$ ves čas seštevaš enice. Pri $s<1$ funkcija celo raste. Integral je v obeh primerih neskončen.",
+        "F_T(1)=T,\\qquad e^{-(s-1)t}=e^{(1-s)t}\\ (s<1),\\qquad F(2)=1"
+      ],
+      [
+        "Enak razmislek velja širše. Če od nekega časa velja $|f(t)|\\le Me^{\\alpha t}$, utež pri $s>\\alpha$ dovolj hitro pada. Pri odsekoma zveznem signalu je tudi začetni del integrala končen.",
+        "\\int_R^\\infty |e^{-st}f(t)|\\,dt\\le M\\int_R^\\infty e^{-(s-\\alpha)t}\\,dt=\\frac{Me^{-(s-\\alpha)R}}{s-\\alpha}\\to0"
+      ],
+      [
+        "Zdaj beri nazaj. Pri ulomku $1/(s-a)$ dobiš signal $e^{at}$. V imenovalcu $s-1$ prebereš $a=1$, pri $s+2$ pa $a=-2$.",
+        "\\mathcal L^{-1}\\!\\left(\\frac1{s-1}\\right)=e^t,\\qquad\\mathcal L^{-1}\\!\\left(\\frac1{s+2}\\right)=e^{-2t}"
+      ],
+      [
+        "Če imata zvezna, eksponentno omejena signala isto transformiranko za vse dovolj velike $s$, ima njuna razlika transformiranko nič. Po izreku o enoličnosti je tedaj tudi razlika signalov nič.",
+        "\\mathcal L(f-g)=F-G=0\\quad\\Longrightarrow\\quad f(t)-g(t)=0"
+      ]
+    ],
+    "given": "f(t)=e^t,\\qquad F(s)=\\int_0^\\infty e^{-st}f(t)\\,dt",
+    "resultRow": 4
   },
   "deriv": {
+    "intro": {
+      "meaning": "Pri Laplaceovi transformaciji se časovni odvod spremeni v izraz z $s$ in začetno vrednostjo.",
+      "use": "Časovni odvod pogosto pomeni pretok ali hitrost spremembe. Pravilo za njegov zapis v domeni $s$ ohrani tudi količino, ki je bila prisotna na začetku. Tako dobiš dejansko stanje sistema ob izbranem času.",
+      "recognize": "Poglej, kaj je pod znakom $\\mathcal L$. Pri $f'$ uporabiš začetno vrednost, pri $t f(t)$ pa odvajaš transformiranko po $s$.",
+      "example": [
+        "V posodi so 3 litri. Pritekata še 2 litra na minuto. Začetno količino $v(0)=3$ vstaviš v pravilo za odvod.",
+        "v'=2\\quad\\Rightarrow\\quad sV-3=\\frac2s\\quad\\Rightarrow\\quad V=\\frac3s+\\frac2{s^2}",
+        "V času to pomeni $v(t)=3+2t$. Po štirih minutah je v posodi 11 litrov."
+      ]
+    },
     "title": "Odvodi pri Laplaceovi transformaciji",
     "definition": "Odvajanje signala po času postane množenje transformiranke s parametrom in vključuje začetne vrednosti. Odvajanje transformiranke po parametru ustreza množenju signala s časom.",
     "conditions": "Za časovni odvod reda $n$ naj bodo funkcija in odvodi do reda $n-1$ zvezni in eksponentno omejeni, odvod reda $n$ pa odsekoma zvezen na vsakem končnem intervalu. Vzemi $s$ nad mejo eksponentne rasti.",
@@ -776,7 +1398,7 @@
         "Prvi časovni odvod",
         "Integracija po delih prenese odvod s signala na eksponentno jedro. Rob v neskončnosti izgine, na spodnji meji ostane začetna vrednost z negativnim predznakom.",
         "\\mathcal L(f')=\\left[e^{-st}f(t)\\right]_0^\\infty+s\\int_0^\\infty e^{-st}f(t)\\,dt=sF(s)-f(0)",
-        "Višina predstavlja uteženi časovni odvod.",
+        "Izberi $s=1$. Tu vidiš uteženi časovni odvod $e^{-t}f'(t)=e^{-t}$. Njegova višina pri ničli je 1 in celotna ploščina je 1.",
         [
           [
             "Integriraj po delih na končnem intervalu in odštej spodnjo robno vrednost.",
@@ -796,7 +1418,7 @@
         "Višji časovni odvodi",
         "Prvo pravilo velja tudi za signal $f'$. Ponovna uporaba ustvari novo potenco $s$ in doda začetno vrednost naslednjega odvoda.",
         "\\mathcal L(f^{(n)})=s^nF(s)-\\sum_{j=0}^{n-1}s^{n-1-j}f^{(j)}(0)",
-        "Osenčena ploščina ponazarja člen s pomnoženo transformiranko.",
+        "Pri istem $s=1$ gledaš $se^{-st}(1+t)$. Celotna ploščina je zdaj $sF(s)=2$. Razlika do ploščine prvega grafa je začetna vrednost $f(0)=1$.",
         [
           [
             "Uporabi pravilo za prvi odvod na funkciji $f^\\prime$.",
@@ -816,7 +1438,7 @@
         "Odvod po parametru",
         "Pri odvajanju jedra po $s$ nastane faktor $-t$. Eksponentno dušenje pri dovolj velikem $s$ zagotovi integrabilno majoranto in dovoljuje odvajanje pod integralom.",
         "F'(s)=\\int_0^\\infty(-t)e^{-st}f(t)\\,dt=-\\mathcal L(tf)(s)",
-        "Ploščina pod časovno uteženim signalom predstavlja negativni odvod transformiranke.",
+        "Pri $s=1$ je prikazana višina $t(1+t)e^{-t}$. Začne se v ničli zaradi faktorja $t$. Celotna ploščina na poltraku je $-F'(1)=3$.",
         [
           [
             "Za parameter $s$ izberi bližnjo spodnjo mejo $s_0$ nad stopnjo rasti. Tedaj na repu za vsak $s\\ge s_0$ velja skupna ocena s $c=s_0-\\alpha>0$.",
@@ -872,20 +1494,67 @@
         "Če signal množiš s $t$, odvajaš po $s$ in spremeniš predznak.",
         "\\mathcal L(tf)=-F'(s)"
       ]
-    ]
+    ],
+    "goal": "Od kod prideta začetna vrednost v $\\mathcal L(f')$ in minus v $\\mathcal L(tf)$?",
+    "story": [
+      [
+        "V integral za $\\mathcal L(f')$ vstaviva odvod namesto $f$. Da se vrne $f$, izbereva integracijo po delih. Za del, ki ga integrirava, vzameva $f'(t)\\,dt$.",
+        "u=e^{-st},\\quad du=-se^{-st}dt,\\quad v=f(t)"
+      ],
+      [
+        "Vstaviva v pravilo po delih. Člen pri spodnji meji je $e^0f(0)$. Pri dovolj velikem $s$ eksponentno dušenje izniči zgornji rob.",
+        "\\int_0^T e^{-st}f'(t)\\,dt=e^{-sT}f(T)-f(0)+s\\int_0^Te^{-st}f(t)\\,dt\\ \\longrightarrow\\ sF(s)-f(0)"
+      ],
+      [
+        "Za drugi odvod uporabiva isto pravilo na funkciji $f'$. Njena začetna vrednost je $f'(0)$, njeno transformiranko pa že poznava.",
+        "\\mathcal L(f'')=s\\mathcal L(f')-f'(0)=s[sF(s)-f(0)]-f'(0)=s^2F(s)-sf(0)-f'(0)"
+      ],
+      [
+        "Vsakič pomnoživa prejšnji izraz s $s$ in odštejeva še novo začetno vrednost. Vsota spodaj le krajše našteje vse te odštete vrednosti.",
+        "\\mathcal L(f^{(n)})=s^nF(s)-\\sum_{j=0}^{n-1}s^{n-1-j}f^{(j)}(0)"
+      ],
+      [
+        "Za faktor $t$ potrebujeva drugo zamisel. Odvajajva jedro $e^{-st}$ po $s$. Verižni zakon ustvari prav $-t$, signal $f(t)$ pa pri tem ostane pri miru.",
+        "\\frac{\\partial}{\\partial s}\\left(e^{-st}f(t)\\right)=-te^{-st}f(t)"
+      ],
+      [
+        "Pri dovolj velikem $s$ eksponent obvlada tudi dodatni faktor $t$. To omogoča odvajanje pod integralom. Ker se je pojavil minus, ga preneseva na drugo stran.",
+        "F'(s)=-\\int_0^\\infty te^{-st}f(t)\\,dt,\\qquad \\mathcal L(tf)=-F'(s)"
+      ],
+      [
+        "Preveriva prvi predpis s signalom $f(t)=1+t$. Njegov odvod je konstanta 1, začetna vrednost pa 1. Zato mora rezultat ustrezati vrstici tabele za konstanto.",
+        "F(s)=\\frac1s+\\frac1{s^2},\\qquad\\mathcal L(f')=sF(s)-1=\\frac1s"
+      ],
+      [
+        "Za signal $t(1+t)$ odvajava oba člena transformiranke po $s$ in na koncu obrneva predznak.",
+        "\\mathcal L(t(1+t))=-\\frac{d}{ds}(s^{-1}+s^{-2})=s^{-2}+2s^{-3}"
+      ]
+    ],
+    "given": "F(s)=\\int_0^\\infty e^{-st}f(t)\\,dt",
+    "resultRow": 5
   },
   "system": {
+    "intro": {
+      "meaning": "Dve povezani enačbi rešiš skupaj. Pri gibanju tako hkrati poiščeš lego in hitrost.",
+      "use": "Če se gibanje odziva na trenutno lego, potrebuješ obe količini hkrati. Z dvema povezanima enačbama lahko iz ene začetne lege in začetne hitrosti napoveš oboje za poljuben čas.",
+      "recognize": "V prvi enačbi nastopa tudi druga funkcija. Podani sta začetni vrednosti, na primer $y(0)=1$ in $z(0)=0$.",
+      "example": [
+        "Telo začne na legi 1 in miruje. V tem modelu velja $y'=z$ in $z'=y$. Kje bo ob času 1 in kako hitro se bo gibalo?",
+        "y(1)=\\frac{e+e^{-1}}2\\approx1{,}54,\\qquad z(1)=\\frac{e-e^{-1}}2\\approx1{,}18",
+        "Telo se je premaknilo za približno $0{,}54$ v pozitivno smer. Njegova hitrost je zdaj približno $1{,}18$."
+      ]
+    },
     "title": "Laplaceova transformacija linearnega sistema",
     "definition": "Laplaceova transformacija spremeni vsako diferencialno enačbo linearnega sistema s konstantnimi koeficienti v algebrajsko enačbo za transformiranke.",
     "conditions": "Začetne vrednosti funkcij in potrebnih odvodov morajo biti znane. Uporabimo pravila za odvode pri dovolj velikem $s$, kjer transformiranke obstajajo.",
-    "symbols": "$y(t),z(t)$ sta neznani funkciji; $Y(s),Z(s)$ sta njuni transformiranki. Po zbiranju členov so $A,B,C,D$ koeficienti pri neznankah, $U,V$ pa znani desni strani; vsi so lahko odvisni od $s$.",
+    "symbols": "$t$ je čas, $y(t)$ lega in $z(t)$ hitrost. $Y(s)$ in $Z(s)$ sta njuni Laplaceovi transformiranki.",
     "use": "Ista zveza poveže začetno stanje, vzbujanje in odziv pri sistemih z več povezanimi količinami.",
     "steps": [
       [
         "Začetni podatki pri vsakem odvodu",
         "Za vsak prvi odvod odštej začetno vrednost pripadajoče funkcije. Pri drugem odvodu uporabi pravilo še enkrat.",
         "\\mathcal L(y^\\prime)=sY-y(0),\\quad\\mathcal L(z^{\\prime\\prime})=s^2Z-sz(0)-z^\\prime(0)",
-        "Točki na začetku časovne osi ponazarjata dve komponenti začetnega stanja.",
+        "Poglej točki na navpični osi pri $t=0$. Višja je začetna lega 1, nižja začetna hitrost 0. Ti dve številki vstavi v pravili za odvoda.",
         [
           [
             "Prvi odvod pretvori s pravilom za odvod. Vrednost pri času nič je podana v začetnem pogoju.",
@@ -901,7 +1570,7 @@
         "Od dveh enačb do ene neznanke",
         "Po transformaciji zberi člene z $Y$ in $Z$. Prvo vrstico pomnoži z $D$, drugo z $B$ in ju odštej. Člena z $Z$ se pokrajšata.",
         "AY+BZ=U,\\quad CY+DZ=V\\quad\\Longrightarrow\\quad(AD-BC)Y=DU-BV",
-        "Rastoči in padajoči časovni člen ponazarjata dve možni obliki prispevkov sistema.",
+        "Nastavi $t=0$. Obe gradbeni funkciji imata višino $1/2$. S premikom v desno ena raste, druga pada. Za lego višini seštej, za hitrost ju odštej.",
         [
           [
             "Želiš odpraviti $Z$. Obe vrstici pomnoži tako, da dobita enak koeficient pri $Z$.",
@@ -917,7 +1586,7 @@
         "Vrni obe funkciji v čas",
         "Pri $AD-BC\\ne0$ izračunaj $Y$ in $Z$. Po potrebi razcepi ulomke in za vsak člen preberi inverz v tabeli.",
         "Y=\\frac{DU-BV}{AD-BC},\\quad Z=\\frac{AV-CU}{AD-BC},\\quad y=\\mathcal L^{-1}(Y),\\quad z=\\mathcal L^{-1}(Z)",
-        "Časovni krivulji ponazarjata komponenti istega vektorskega odziva.",
+        "Nastavi $t=0$ in nato $t=1$. Lega se začne pri 1 z vodoravno tangento, saj je začetna hitrost 0. Pri $t=1$ je lega približno $1{,}54$, hitrost pa $1{,}18$.",
         [
           [
             "Za $Z$ odpravi drugo neznanko: drugo vrstico pomnoži z $A$ in od nje odštej prvo, pomnoženo s $C$.",
@@ -954,10 +1623,10 @@
       "Pogoj $AD-BC\\ne0$ zagotovi enolično rešitev algebrajskega sistema in dovoljuje deljenje."
     ],
     "intuition": [
-      "Kako spremljaš dve povezani masi?",
-      "Vsaka krivulja pripada eni masi. Gibanje ene vpliva na drugo, zato imaš dve enačbi. Transformiraj obe, odpravi eno neznanko in nato izračunaj še drugo."
+      "Kako iz začetne lege in hitrosti izračunava gibanje?",
+      "Lega $y$ in hitrost $z$ opisujeta isto gibanje. Ko odvajava lego, dobiva hitrost. V tem sistemu njen odvod, pospešek, določa trenutna lega."
     ],
-    "calculation": "Pri $y'=z$, $z'=y$, $y(0)=1$, $z(0)=0$ dobiš $sY-1=Z$ in $sZ=Y$. Vstavi $Y=sZ$ v prvo enačbo: $(s^2-1)Z=1$. Tako začneš izračun obeh krivulj.",
+    "calculation": "Pri $t=0$ dobiva $y(0)=(1+1)/2=1$ in $z(0)=(1-1)/2=0$. Tako lahko po inverzni transformaciji preveriva obe dobljeni funkciji.",
     "pattern": "Y=\\mathcal L(y),\\qquad Z=\\mathcal L(z)",
     "recognition": "V dveh enačbah nastopata isti neznani funkciji. Označi njuni transformiranki, prepiši vsak odvod z njegovim začetnim podatkom in nato reši sistem za $Y,Z$.",
     "computeRules": [
@@ -969,9 +1638,60 @@
         "Ko izločiš neznanko in razcepiš ulomke, vsako funkcijo posebej vrni v čas.",
         " y=\\mathcal L^{-1}(Y),\\qquad z=\\mathcal L^{-1}(Z)"
       ]
-    ]
+    ],
+    "goal": "Kako iz danih začetnih vrednosti izračunava lego $y(t)$ in hitrost $z(t)$?",
+    "story": [
+      [
+        "Prva enačba pove, da je odvod lege hitrost. Druga pove, kako se spreminja hitrost. Ker iščeva dve funkciji, potrebujeva tudi dve imeni za njuni transformiranki.",
+        "Y(s)=\\mathcal L(y)(s),\\qquad Z(s)=\\mathcal L(z)(s)"
+      ],
+      [
+        "Pretvoriva prvo enačbo. Pri prvem odvodu odštejeva začetno vrednost iste funkcije. Na levi je odvod lege, zato tja sodi $y(0)=1$.",
+        "\\mathcal L(y')=\\mathcal L(z)\\quad\\Longrightarrow\\quad sY-y(0)=Z\\quad\\Longrightarrow\\quad sY-1=Z"
+      ],
+      [
+        "Enako pretvoriva drugo enačbo. Zdaj odvajava hitrost, zato uporabiva $z(0)=0$. Ta vrstica že sama izraža $Y$ z $Z$.",
+        "\\mathcal L(z')=\\mathcal L(y)\\quad\\Longrightarrow\\quad sZ-z(0)=Y\\quad\\Longrightarrow\\quad Y=sZ"
+      ],
+      [
+        "V prvi enačbi namesto $Y$ vstaviva $sZ$. Dodava 1 in odštejeva $Z$ na obeh straneh. Ker sta preostala člena večkratnika $Z$, ga izpostaviva.",
+        "s(sZ)-1=Z\\quad\\Longrightarrow\\quad s^2Z-Z=1\\quad\\Longrightarrow\\quad (s^2-1)Z=1"
+      ],
+      [
+        "Deliva s $s^2-1$ pri $s>1$ in nato uporabiva $Y=sZ$. Dobila sva dve transformiranki. Za vrnitev v čas razstaviva imenovalec.",
+        "Z=\\frac1{(s-1)(s+1)},\\qquad Y=\\frac{s}{(s-1)(s+1)}"
+      ],
+      [
+        "Najprej poiščiva razliko ulomkov za $Z$. Na skupnem imenovalcu po odštevanju ostane števec $(s+1)-(s-1)=2$. Ker za $Z$ potrebujeva števec 1, vzameva polovico razlike.",
+        "Z=\\frac12\\left(\\frac1{s-1}-\\frac1{s+1}\\right)"
+      ],
+      [
+        "Za $Y$ potrebujeva v števcu $s$. Pri seštevanju istih ulomkov dobiva $(s+1)+(s-1)=2s$, zato vzameva polovico vsote.",
+        "Y=\\frac12\\left(\\frac1{s-1}+\\frac1{s+1}\\right)"
+      ],
+      [
+        "V tabeli $1/(s-1)$ ustreza $e^t$ in $1/(s+1)$ ustreza $e^{-t}$. Prepiševa polovici in predznaka. Tako dobiva lego in hitrost ob kateremkoli času.",
+        "y(t)=\\frac{e^t+e^{-t}}2=\\cosh t,\\qquad z(t)=\\frac{e^t-e^{-t}}2=\\sinh t"
+      ],
+      [
+        "Preveriva začetni vrednosti. Pri $t=0$ sta oba eksponenta 1. Tudi enačbi lahko preveriva neposredno, saj se pri odvajanju predznak pri $e^{-t}$ obrne.",
+        "y(0)=\\frac{1+1}{2}=1,\\quad z(0)=\\frac{1-1}{2}=0,\\quad y'(t)=z(t),\\quad z'(t)=y(t)"
+      ]
+    ],
+    "given": "y'=z,\\qquad z'=y,\\qquad y(0)=1,\\qquad z(0)=0",
+    "resultRow": 7
   },
   "gaussTheory": {
+    "intro": {
+      "meaning": "Gaussov integral meri ploščino pod zvonasto krivuljo $e^{-x^2}$. Kosinus ji doda nihanje.",
+      "use": "Če na različnih položajih meriš nihanje, lahko bližnjim meritvam pripišeš večjo težo z zvonasto utežjo. Integral pove, koliko signala ostane, ko se pozitivni in negativni deli pri seštevanju izničujejo.",
+      "recognize": "Pod integralom vidiš $e^{-x^2}\\cos(ax)$. Črka $a$ v kosinusu določa hitrost nihanja.",
+      "example": [
+        "Kako močno Gaussova utež zazna nihanje $\\cos(2x)$ v primerjavi s stalnim signalom? Primerjaš odziva pri $a=2$ in $a=0$.",
+        "\\frac{I(2)}{I(0)}=\\frac{(\\sqrt{\\pi}/2)e^{-1}}{\\sqrt{\\pi}/2}=\\frac1e\\approx0{,}37",
+        "Odziv na nihanje je približno 37 % odziva na stalni signal enake amplitude."
+      ]
+    },
     "title": "Gaussov integral in kosinusna utež",
     "definition": "Funkcija $e^{-x^2}$ ima obliko zvona. Integral $I(a)=\\int_0^\\infty e^{-x^2}\\cos(ax)\\,dx$ meri njegovo predznačeno ploščino po množenju s kosinusom.",
     "conditions": "Velja za vsak realen $a$. Integrand po absolutni vrednosti omejuje $e^{-x^2}$, njegov odvod po parametru pa $xe^{-x^2}$. Obe ovojnici sta integrabilni na poltraku.",
@@ -982,7 +1702,7 @@
         "Začetna vrednost iz predavanja",
         "Pri $a=0$ je kosinus enak 1. Predavanje in računska pola dovolita, da uporabiš znano Gaussovo ploščino.",
         "I(0)=\\int_0^\\infty e^{-x^2}\\,dx=\\frac{\\sqrt\\pi}{2}",
-        "Z večanjem polmera $R$ osenčena ploščina narašča proti $\\pi/4$. To je kvadrat začetnega integrala.",
+        "Tu je na osi polmer $r$. Z drsnikom večaj $R$. Obarvana ploščina meri prispevek vseh četrtinskih kolobarjev do $R$ h kvadratu $I(0)^2$. Njena meja je $\\pi/4$.",
         [
           [
             "Pri frekvenci nič je kosinus ena. Najprej izmeri ploščino zvona samo do končne meje $R$.",
@@ -1014,7 +1734,7 @@
         "Zakaj se po odvajanju vrne isti integral?",
         "Odvod kosinusa po parametru ustvari faktor $x$. Ta faktor vrne odvod Gaussove uteži po $x$ in omogoči integracijo po delih.",
         "I'(a)=\\frac12\\int_0^\\infty(e^{-x^2})'\\sin(ax)\\,dx=-\\frac a2\\int_0^\\infty e^{-x^2}\\cos(ax)\\,dx=-\\frac a2I(a)",
-        "Zelena krivulja kaže odvod integranda po $a$. Med premikanjem drsnika ga omejujeta isti vijolični ovojnici.",
+        "Premikaj $a$ in poglej zeleno krivuljo med ovojnicama. Njeni nihaji se spreminjajo, ovojnici ostaneta na mestu. To je geometrijski pomen skupne ocene za odvod.",
         [
           [
             "Integriraj ovojnico najprej do končnega $R$. Faktor $1/2$ dobiš iz odvoda $-x^2$.",
@@ -1042,7 +1762,7 @@
         "Kako začetna ploščina določi konstanto?",
         "Diferencialna enačba je prvega reda z ločljivima spremenljivkama. Integriranje da družino rešitev. Začetna ploščina izbere njeno konstanto.",
         "\\frac{dI}{I}=-\\frac a2\\,da,\\qquad I(a)=Ce^{-a^2/4},\\qquad C=I(0)=\\frac{\\sqrt\\pi}{2}",
-        "Začetna točka določa višino krivulje. Z drsnikom odčitaj $I(a)$ ob drugi frekvenci.",
+        "Premakni $a$ z 0 na 2. Višina označene točke pade z $\\sqrt\\pi/2$ na približno $0{,}326$. Vsaka višina je vrednost celotnega kosinusnega integrala.",
         [
           [
             "Zdaj iščeš funkcijo $I$ iz njenega odvoda po $a$. Ker je $I(0)>0$, v okolici ničle lahko deliš z $I$. Levo zberi $I$ in $dI$, desno $a$ in $da$.",
@@ -1097,6 +1817,47 @@
         "Za druge frekvence vstavi $a$ v izpeljano rešitev. Rezultat je predznačena ploščina.",
         "I(a)=I(0)e^{-a^2/4}"
       ]
-    ]
+    ],
+    "goal": "Kako iz integrala s kosinusom izračunava funkcijo frekvence $a$?",
+    "story": [
+      [
+        "Najprej potrebujeva začetno vrednost. Pri $a=0$ je kosinus 1. Kvadrirava pozitivni integral zvona in vsak faktor piševa s svojo spremenljivko. Tako dobiva integral po prvi četrtini ravnine.",
+        "I(0)^2=\\left(\\int_0^\\infty e^{-x^2}\\,dx\\right)\\left(\\int_0^\\infty e^{-y^2}\\,dy\\right)=\\iint_{x,y\\ge0} e^{-(x^2+y^2)}\\,dx\\,dy"
+      ],
+      [
+        "Eksponent vsebuje $x^2+y^2$, kvadrat razdalje od izhodišča. Zato namesto položaja $(x,y)$ uporabiva razdaljo $r$ in kot $\\theta$. V prvi četrtini se kot spreminja od 0 do $\\pi/2$. Polmer najprej omejiva z $R$.",
+        "x^2+y^2=r^2,\\quad dx\\,dy=r\\,dr\\,d\\theta,\\quad Q_R=\\int_0^{\\pi/2}\\!\\int_0^R e^{-r^2}r\\,dr\\,d\\theta"
+      ],
+      [
+        "Integrand je isti pri vsakem kotu, zato integral po kotu prispeva le faktor $\\pi/2$. Za integral po $r$ opaziva, da je odvod eksponenta $-2r$.",
+        "Q_R=\\frac{\\pi}{2}\\left[-\\frac12e^{-r^2}\\right]_0^R=\\frac\\pi4(1-e^{-R^2})"
+      ],
+      [
+        "Z večanjem polmera zajameva vso prvo četrtino. Ker je integrand pozitiven, te ploščine rastejo do $I(0)^2$. Vzemiva pozitivni koren, saj je tudi prvotni integral pozitiven.",
+        "I(0)^2=\\lim_{R\\to\\infty}Q_R=\\frac\\pi4,\\qquad I(0)=\\frac{\\sqrt\\pi}{2}"
+      ],
+      [
+        "Vrniva se k poljubni frekvenci $a$. Ker v integralu samo kosinus vsebuje $a$, odvajava kosinus. Velikost odvoda omejuje ista funkcija za vse $a$. Njen integral je končen, zato lahko odvajava pod integralom.",
+        "|{-xe^{-x^2}\\sin(ax)}|\\le xe^{-x^2},\\qquad\\int_0^\\infty xe^{-x^2}\\,dx=\\frac12,\\qquad I'(a)=-\\int_0^\\infty xe^{-x^2}\\sin(ax)\\,dx"
+      ],
+      [
+        "Faktor $-xe^{-x^2}$ je polovica odvoda $e^{-x^2}$. Če ta odvod pri integraciji po delih preneseva na sinus, dobiva nazaj kosinus, ki nastopa v prvotnem integralu.",
+        "\\frac12\\int_0^R(e^{-x^2})'\\sin(ax)\\,dx=\\frac12[e^{-x^2}\\sin(ax)]_0^R-\\frac a2\\int_0^R e^{-x^2}\\cos(ax)\\,dx"
+      ],
+      [
+        "Spodnji rob je nič zaradi $\\sin(0)=0$. Zgornji rob je po velikosti največ $e^{-R^2}$ in izgine. Preostali integral je ravno $I(a)$, zato poznava njegov odvod brez novega integriranja.",
+        "I'(a)=-\\frac a2 I(a)"
+      ],
+      [
+        "Množiva z $e^{a^2/4}$. Zakaj ravno s tem faktorjem? Njegov odvod je $a/2$ krat isti faktor, zato se pri odvajanju produkta oba člena izničita. Produkt je konstanta, ki jo že poznava iz začetne ploščine.",
+        "\\frac{d}{da}\\!\\left(e^{a^2/4}I(a)\\right)=e^{a^2/4}\\left(I'(a)+\\frac a2 I(a)\\right)=0,\\quad e^{a^2/4}I(a)=I(0)"
+      ],
+      [
+        "Deliva s pozitivnim faktorjem $e^{a^2/4}$. Če v dobljeni izraz vstaviva $a=2$, lahko iz njega takoj prebereva vrednost prvotnega integrala.",
+        "I(a)=\\frac{\\sqrt\\pi}{2}e^{-a^2/4},\\qquad I(2)=\\frac{\\sqrt\\pi}{2e}\\approx0{,}326"
+      ]
+    ],
+    "given": "I(a)=\\int_0^\\infty e^{-x^2}\\cos(ax)\\,dx",
+    "resultRow": 8
   }
 }

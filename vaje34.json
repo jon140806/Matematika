@@ -17,24 +17,33 @@
       "$\\frac3s+\\frac{12}{s^4}+\\frac{120}{s^6}$"
     ],
     "worked": [
-      [
-        "Preberi stopnje",
-        "Konstanta je potenca stopnje 0. Pri vseh treh členih integral konvergira pri $s>0$.",
-        "n=0,3,5,\\qquad \\mathcal L(t^n)=n!/s^{n+1}",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Vstavi stopnje",
-        "Fakulteta v števcu je produkt celih števil od 1 do stopnje.",
-        "3!=6,\\quad 5!=120,\\quad t^3\\longleftrightarrow6/s^4,\\quad t^5\\longleftrightarrow120/s^6"
-      ],
-      [
-        "Vrni koeficiente",
-        "Člen stopnje 3 pomnoži z −2, konstanto pa s 3.",
-        "F=3/s-2\\cdot6/s^4+120/s^6"
-      ]
+      {
+        "title": "Vsak člen je potenca $t$",
+        "lines": [
+          [
+            "Konstanta ima stopnjo $0$. Za vse tri potence uporabiva isto pravilo, veljavno pri $s>0$.",
+            "n=0,3,5,\\qquad \\mathcal L(t^n)=n!/s^{n+1}"
+          ],
+          [
+            "Vstaviva stopnji $3$ in $5$ ter izračunava fakulteti.",
+            "3!=6,\\quad 5!=120,\\quad t^3\\longleftrightarrow6/s^4,\\quad t^5\\longleftrightarrow120/s^6"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kaj prispevajo vsi trije členi?",
+        "lines": [
+          [
+            "Srednji člen ima koeficient $-2$, zato njegovo transformiranko pomnoživa z $-2$.",
+            "\\mathcal L\\{-2t^3\\}=-2\\frac{3!}{s^4}=-\\frac{12}{s^4}"
+          ],
+          [
+            "Prištejeva še transformiranki konstante $3$ in potence $t^5$.",
+            "F(s)=\\frac3s-\\frac{12}{s^4}+\\frac{120}{s^6},\\qquad s>0"
+          ]
+        ]
+      }
     ],
     "rules": [
       [
@@ -62,24 +71,33 @@
       "$\\frac7{s+1}$"
     ],
     "worked": [
-      [
-        "Preveri skupno območje",
-        "Pri prvem eksponentu potrebuješ $s>2$, pri drugem $s>-3$. Izberi njun presek.",
-        "s>2",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Vstavi oba eksponenta",
-        "V prvem imenovalcu odšteješ 2. V drugem odšteješ negativno število.",
-        "s-2,\\qquad s-(-3)=s+3"
-      ],
-      [
-        "Seštej prispevka",
-        "Linearnost ohrani koeficient vsakega člena.",
-        "G(s)=3\\frac1{s-2}+4\\frac1{s+3}"
-      ]
+      {
+        "title": "Kdaj obstajata obe transformiranki?",
+        "lines": [
+          [
+            "Prvi eksponent zahteva $s>2$, drugi $s>-3$. Za oba zadošča $s>2$.",
+            "s>2"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kaj se zgodi s predznakom v imenovalcu?",
+        "lines": [
+          [
+            "V paru za $e^{at}$ vstaviva najprej $a=2$, nato $a=-3$.",
+            "\\mathcal L\\{e^{2t}\\}=\\frac1{s-2},\\qquad \\mathcal L\\{e^{-3t}\\}=\\frac1{s-(-3)}"
+          ],
+          [
+            "Pri drugem imenovalcu odštejeva negativno število. Tako dobiva $s+3$.",
+            "s-2,\\qquad s-(-3)=s+3"
+          ],
+          [
+            "Obdrživa koeficienta $3$ in $4$ ter oba prispevka seštejeva.",
+            "G(s)=\\frac3{s-2}+\\frac4{s+3},\\qquad s>2"
+          ]
+        ]
+      }
     ],
     "rules": [
       [
@@ -109,19 +127,29 @@
       "$\\frac{12}{s^2+3}-\\frac{2s}{s^2+5}$"
     ],
     "worked": [
-      [
-        "Preberi oba para",
-        "Sinus in kosinus sta omejena. Eksponentna utež pri $s>0$ zagotovi obstoj obeh transformacij.",
-        "\\sin(3t)\\longleftrightarrow\\frac3{s^2+9},\\quad\\cos(5t)\\longleftrightarrow\\frac{s}{s^2+25}",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Upoštevaj koeficienta",
-        "Prvi števec pomnoži s 4, drugega z −2.",
-        "J=4\\frac3{s^2+9}-2\\frac{s}{s^2+25}=\\frac{12}{s^2+9}-\\frac{2s}{s^2+25}"
-      ]
+      {
+        "title": "Kateri števec pripada sinusu, kateri kosinusu?",
+        "lines": [
+          [
+            "Pri sinusu je števec frekvenca $a$, pri kosinusu pa $s$.",
+            "\\mathcal L\\{\\sin(at)\\}=\\frac{a}{s^2+a^2},\\qquad\\mathcal L\\{\\cos(at)\\}=\\frac{s}{s^2+a^2}"
+          ],
+          [
+            "Vstaviva frekvenci $3$ in $5$. Oba para veljata pri $s>0$.",
+            "\\sin(3t)\\longleftrightarrow\\frac3{s^2+9},\\quad\\cos(5t)\\longleftrightarrow\\frac{s}{s^2+25}"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kako vključiva koeficienta iz naloge?",
+        "lines": [
+          [
+            "Prvi ulomek pomnoživa s $4$, drugega z $-2$.",
+            "J=4\\frac3{s^2+9}-2\\frac{s}{s^2+25}=\\frac{12}{s^2+9}-\\frac{2s}{s^2+25}"
+          ]
+        ]
+      }
     ],
     "rules": [
       [
@@ -150,19 +178,29 @@
       "$3+e^{3t}-2e^{-4t}$"
     ],
     "worked": [
-      [
-        "Preberi tri vrednosti a",
-        "Pri časovnih funkcijah za $t\\ge0$ je skupno območje $s>3$, ker najhitreje raste $e^{3t}$.",
-        "s=s-0,\\quad s-3,\\quad s+4=s-(-4)",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Obrni člen za členom",
-        "Koeficienti in znaki pred ulomki ostanejo isti.",
-        "f(t)=3e^{0t}-e^{3t}+2e^{-4t}=3-e^{3t}+2e^{-4t}"
-      ]
+      {
+        "title": "Kateri eksponent pripada vsakemu ulomku?",
+        "lines": [
+          [
+            "Imenovalce zapiševa v obliki $s-a$. Skupno območje je $s>3$.",
+            "s=s-0,\\quad s-3,\\quad s+4=s-(-4)"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kako sestaviva funkcijo v času?",
+        "lines": [
+          [
+            "Vsak $1/(s-a)$ da $e^{at}$. Ko je $a=0$, dobiva konstanto $1$.",
+            "1/s\\longleftrightarrow 1,\\quad 1/(s-3)\\longleftrightarrow e^{3t},\\quad 1/(s+4)\\longleftrightarrow e^{-4t}"
+          ],
+          [
+            "Pred vsakim členom obdrživa njegov prvotni koeficient.",
+            "f(t)=3e^{0t}-e^{3t}+2e^{-4t}=3-e^{3t}+2e^{-4t}"
+          ]
+        ]
+      }
     ],
     "rules": [
       [
@@ -190,24 +228,33 @@
       "$3\\sin(2t)+2\\cos(2t)$"
     ],
     "worked": [
-      [
-        "Preberi frekvenco",
-        "V tabeli uporabi para za omejeni sinus in kosinus, ki veljata pri $s>0$.",
-        "s^2+4=s^2+2^2",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Pripravi števca",
-        "Razdeli vsoto. Za sinus zapiši 4 kot dvakrat 2.",
-        "G(s)=3\\frac{s}{s^2+2^2}+2\\frac2{s^2+2^2}"
-      ],
-      [
-        "Obrni oba člena",
-        "Prvi števec ustreza kosinusu, drugi sinusu.",
-        "g(t)=3\\cos(2t)+2\\sin(2t)"
-      ]
+      {
+        "title": "Kako iz imenovalca prebereva frekvenco?",
+        "lines": [
+          [
+            "Ker je $4=2^2$, v tabeli iščeva frekvenco $2$. Za ta para velja $s>0$.",
+            "s^2+4=s^2+2^2"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kateri člen predstavlja kosinus in kateri sinus?",
+        "lines": [
+          [
+            "Ulomek razdeliva pri plusu v števcu.",
+            "\\frac{3s+4}{s^2+4}=\\frac{3s}{s^2+4}+\\frac4{s^2+4}"
+          ],
+          [
+            "Za kosinus potrebujeva števec $s$, za sinus pa $2$. Zato zapiševa $4=2\\cdot2$.",
+            "G(s)=3\\frac{s}{s^2+2^2}+2\\frac2{s^2+2^2}"
+          ],
+          [
+            "Oba pripravljena ulomka zamenjava s časovnima funkcijama.",
+            "g(t)=3\\cos(2t)+2\\sin(2t)"
+          ]
+        ]
+      }
     ],
     "rules": [
       [
@@ -236,24 +283,33 @@
       "$\\frac4{(s+1)^2+16}$"
     ],
     "worked": [
-      [
-        "Poišči kosinus v tabeli",
-        "Pri frekvenci 4 je kvadrat v imenovalcu 16.",
-        "C(s)=\\frac{s}{s^2+16}"
-      ],
-      [
-        "Upoštevaj dušenje",
-        "V argument vstavi $s-(-1)=s+1$. Za kosinus mora biti ta argument pozitiven.",
-        "s+1>0\\ \\Longrightarrow\\ s>-1",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Zamenjaj vsak s",
-        "Premik velja tako v števcu kot v imenovalcu.",
-        "M(s)=C(s+1)=\\frac{s+1}{(s+1)^2+16}"
-      ]
+      {
+        "title": "Najprej sam kosinus",
+        "lines": [
+          [
+            "Za sam $\\cos(4t)$ uporabiva kosinusni par. V imenovalcu je $4^2=16$.",
+            "C(s)=\\frac{s}{s^2+16}"
+          ]
+        ]
+      },
+      {
+        "title": "Kaj spremeni faktor $e^{-t}$?",
+        "lines": [
+          [
+            "Dodatni faktor $e^{-t}$ združiva z utežjo $e^{-st}$. Zato nastane parameter $s+1$.",
+            "e^{-st}\\,e^{-t}\\cos(4t)=e^{-(s+1)t}\\cos(4t)"
+          ],
+          [
+            "Za konvergenco mora biti novi parameter pozitiven.",
+            "s+1>0\\ \\Longrightarrow\\ s>-1"
+          ],
+          [
+            "V formuli za kosinus vsak $s$ zamenjava s $s+1$.",
+            "M(s)=C(s+1)=\\frac{s+1}{(s+1)^2+16}"
+          ]
+        ],
+        "condition": true
+      }
     ],
     "rules": [
       [
@@ -283,19 +339,29 @@
       "$\\frac{s-2}{(s-2)^2+9}$"
     ],
     "worked": [
-      [
-        "Zapiši osnovni signal",
-        "Začni s sinusom brez eksponentnega faktorja.",
-        "\\sin(3t)\\longleftrightarrow S(s)=\\frac3{s^2+9}"
-      ],
-      [
-        "Premakni argument",
-        "Ker signal pomnožiš z $e^{2t}$, se v integralu pojavi utež $e^{-(s-2)t}$. Za konvergenco potrebuješ $s>2$.",
-        "e^{-st}e^{2t}=e^{-(s-2)t},\\quad N(s)=S(s-2)=\\frac3{(s-2)^2+9}",
-        {
-          "condition": true
-        }
-      ]
+      {
+        "title": "Najprej sam sinus",
+        "lines": [
+          [
+            "Najprej uporabiva tabelo za sinus s frekvenco $3$.",
+            "\\mathcal L\\{\\sin(at)\\}=\\frac{a}{s^2+a^2},\\qquad a=3"
+          ],
+          [
+            "V števcu je $3$, v imenovalcu pa $3^2=9$.",
+            "\\sin(3t)\\longleftrightarrow S(s)=\\frac3{s^2+9}"
+          ]
+        ]
+      },
+      {
+        "title": "Kaj spremeni faktor $e^{2t}$?",
+        "lines": [
+          [
+            "Faktor $e^{2t}$ spremeni utež v $e^{-(s-2)t}$. Vstaviva $s-2$, ki mora biti pozitiven.",
+            "e^{-st}e^{2t}=e^{-(s-2)t},\\quad N(s)=S(s-2)=\\frac3{(s-2)^2+9}"
+          ]
+        ],
+        "condition": true
+      }
     ],
     "rules": [
       [
@@ -324,19 +390,29 @@
       "$\\frac3{(s-3)^2}$"
     ],
     "worked": [
-      [
-        "Uporabi par za potenco",
-        "Stopnja je 2, zato v števec vstavi 2!, v imenovalec tretjo potenco.",
-        "t^2\\longleftrightarrow T(s)=\\frac{2!}{s^{2+1}}=\\frac2{s^3}"
-      ],
-      [
-        "Upoštevaj faktor rasti",
-        "Utež po množenju z eksponentom je $e^{-(s-3)t}$. Da integral konvergira, mora veljati $s>3$.",
-        "P(s)=T(s-3)=\\frac2{(s-3)^3}",
-        {
-          "condition": true
-        }
-      ]
+      {
+        "title": "Najprej sama potenca $t^2$",
+        "lines": [
+          [
+            "Pri potenci $t^2$ je v števcu $2!$, v imenovalcu pa $s^3$.",
+            "t^2\\longleftrightarrow T(s)=\\frac{2!}{s^{2+1}}=\\frac2{s^3}"
+          ]
+        ]
+      },
+      {
+        "title": "Kaj spremeni faktor $e^{3t}$?",
+        "lines": [
+          [
+            "Združiva eksponenta. Mesto $s$ v integralu prevzame $s-3$.",
+            "\\int_0^\\infty e^{-st}t^2e^{3t}\\,dt=\\int_0^\\infty e^{-(s-3)t}t^2\\,dt"
+          ],
+          [
+            "V formulo za potenco vstaviva $s-3$. Potrebujeva $s>3$.",
+            "P(s)=T(s-3)=\\frac2{(s-3)^3}"
+          ]
+        ],
+        "condition": true
+      }
     ],
     "rules": [
       [
@@ -364,24 +440,38 @@
       "$\\frac{2as}{(s^2+a^2)^2}$"
     ],
     "worked": [
-      [
-        "Zapiši osnovni par",
-        "Za realni $a$ in $s>0$ eksponentna utež zagotovi konvergenco tudi po množenju s časom.",
-        "C(s)=\\frac{s}{s^2+a^2}",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Odvajaj količnik",
-        "Odvod števca je 1, odvod imenovalca je $2s$.",
-        "C'(s)=\\frac{1\\cdot(s^2+a^2)-s\\cdot2s}{(s^2+a^2)^2}=\\frac{a^2-s^2}{(s^2+a^2)^2}"
-      ],
-      [
-        "Uporabi minus",
-        "Pravilo za množenje s časom zahteva nasprotni predznak.",
-        "\\mathcal L(t\\cos(at))=-C'(s)=\\frac{s^2-a^2}{(s^2+a^2)^2}"
-      ]
+      {
+        "title": "Zakaj odvajava transformiranko kosinusa?",
+        "lines": [
+          [
+            "Faktor $t$ pomeni odvajanje po $s$ z minusom. To vidiva že v odvodu uteži.",
+            "\\frac{d}{ds}e^{-st}=-t e^{-st},\\qquad \\mathcal L\\{t\\cos(at)\\}=-C'(s)"
+          ],
+          [
+            "Pri $s>0$ obstaja transformiranka kosinusa in tudi transformiranka $t\\cos(at)$.",
+            "C(s)=\\frac{s}{s^2+a^2}"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Koliko znaša odvod količnika?",
+        "lines": [
+          [
+            "Odvajava količnik. Števec ima odvod $1$, imenovalec pa $2s$.",
+            "C'(s)=\\frac{1\\cdot(s^2+a^2)-s\\cdot2s}{(s^2+a^2)^2}=\\frac{a^2-s^2}{(s^2+a^2)^2}"
+          ]
+        ]
+      },
+      {
+        "title": "Predznak končnega rezultata",
+        "lines": [
+          [
+            "Pravilo za faktor $t$ zahteva še minus pred dobljenim odvodom.",
+            "\\mathcal L(t\\cos(at))=-C'(s)=\\frac{s^2-a^2}{(s^2+a^2)^2}"
+          ]
+        ]
+      }
     ],
     "rules": [
       [
@@ -411,24 +501,33 @@
       "$\\frac{2+8e^{-4s}+5e^{-6s}+4e^{-8s}}s$"
     ],
     "worked": [
-      [
-        "Izračunaj tri skoke",
-        "Od vsake nove višine odštej prejšnjo.",
-        "10-2=8,\\quad5-10=-5,\\quad1-5=-4"
-      ],
-      [
-        "Zapiši signal",
-        "Začni z 2. Vsako spremembo vklopi ob njenem času.",
-        "f(t)=2+8H(t-4)-5H(t-6)-4H(t-8)"
-      ],
-      [
-        "Transformiraj stopnice",
-        "Signal je omejen in kosovno zvezen. Pri $s>0$ konstanta da $1/s$, zakasnitev za $a$ pa doda faktor $e^{-as}$.",
-        "F=\\frac2s+\\frac{8e^{-4s}}s-\\frac{5e^{-6s}}s-\\frac{4e^{-8s}}s",
-        {
-          "condition": true
-        }
-      ]
+      {
+        "title": "Kdaj in za koliko se spremeni signal?",
+        "lines": [
+          [
+            "Vsak skok je nova višina minus prejšnja.",
+            "10-2=8,\\quad5-10=-5,\\quad1-5=-4"
+          ],
+          [
+            "Začneva pri $2$. Ob vsakem preklopu s stopnico dodava pripadajoči skok.",
+            "f(t)=2+8H(t-4)-5H(t-6)-4H(t-8)"
+          ]
+        ]
+      },
+      {
+        "title": "Od časov preklopa do transformiranke",
+        "lines": [
+          [
+            "Preveriva interval od $6$ do $8$. Vključena sta že prva dva skoka.",
+            "6\\le t<8:\\qquad f(t)=2+8-5=5"
+          ],
+          [
+            "Pri $s>0$ transformiranka enote znaša $1/s$. Začetek stopnice ob $a$ doda faktor $e^{-as}$.",
+            "F=\\frac2s+\\frac{8e^{-4s}}s-\\frac{5e^{-6s}}s-\\frac{4e^{-8s}}s"
+          ]
+        ],
+        "condition": true
+      }
     ],
     "rules": [
       [
@@ -457,24 +556,33 @@
       "$\\frac6{s^4}+\\frac{4se^{-5s}}{s^2+100}$"
     ],
     "worked": [
-      [
-        "Vklopi sinus",
-        "Pred celotnim dodanim členom postavi stopnico.",
-        "h(t)=t^3+H(t-5)\\,4\\sin((t-5)/10)"
-      ],
-      [
-        "Uporabi tabelo",
-        "Za polinom in sinus zadošča $s>0$. Sinus najprej transformiraj v lokalnem času $u=t-5$.",
-        "t^3\\longleftrightarrow\\frac{3!}{s^4},\\qquad4\\sin(u/10)\\longleftrightarrow\\frac{4/10}{s^2+1/100}",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Upoštevaj zakasnitev",
-        "Števec in imenovalec drugega ulomka pomnoži s 100. Zakasnitev doda faktor pred ta ulomek.",
-        "\\mathcal L(h)=\\frac6{s^4}+e^{-5s}\\frac{40}{100s^2+1}"
-      ]
+      {
+        "title": "Kateri del pri času 5 dodava k polinomu?",
+        "lines": [
+          [
+            "Polinom velja ves čas, sinus pa se vklopi šele pri $t=5$. Stopnico postaviva pred sinus.",
+            "h(t)=t^3+H(t-5)\\,4\\sin((t-5)/10)"
+          ]
+        ]
+      },
+      {
+        "title": "Transformirava polinom in dodani sinus",
+        "lines": [
+          [
+            "Postaviva $u=t-5$. Sinus se začne pri $u=0$ in ima frekvenco $1/10$.",
+            "4\\sin((t-5)/10)=4\\sin(u/10),\\qquad a=\\tfrac1{10}"
+          ],
+          [
+            "Pri $s>0$ iz tabele prebereva par za polinom in par za sinus.",
+            "t^3\\longleftrightarrow\\frac{3!}{s^4},\\qquad4\\sin(u/10)\\longleftrightarrow\\frac{4/10}{s^2+1/100}"
+          ],
+          [
+            "Zakasnitev doda $e^{-5s}$ pred sinusni ulomek. Ta ulomek razširiva s $100$.",
+            "\\mathcal L(h)=\\frac6{s^4}+e^{-5s}\\frac{40}{100s^2+1}"
+          ]
+        ],
+        "condition": true
+      }
     ],
     "rules": [
       [
@@ -503,24 +611,38 @@
       "$\\frac3s+e^{-6s}/s^2-e^{-12s}/s^2$"
     ],
     "worked": [
-      [
-        "Izračunaj spremembi",
-        "Pri času 6 od novega predpisa odštej 3. Pri času 12 od 1 odštej predpis $t$.",
-        "g(t)=3+(t-3)H(t-6)+(1-t)H(t-12)"
-      ],
-      [
-        "Izrazi lokalna časa",
-        "Pri prvem preklopu napiši $t=(t-6)+6$, pri drugem $t=(t-12)+12$.",
-        "t-3=(t-6)+3,\\quad1-t=-(t-12)-11"
-      ],
-      [
-        "Transformiraj",
-        "Na vsakem delu uporabi tabelna para za 1 in čas. Zamik velja za celoten popravek. Pri $s>0$ vsi trije členi konvergirajo.",
-        "G=\\frac3s+e^{-6s}\\left(\\frac1{s^2}+\\frac3s\\right)-e^{-12s}\\left(\\frac1{s^2}+\\frac{11}s\\right)",
-        {
-          "condition": true
-        }
-      ]
+      {
+        "title": "Kaj dodava ob vsakem preklopu?",
+        "lines": [
+          [
+            "Pri $6$ dodava razliko $t-3$, pri $12$ pa razliko $1-t$.",
+            "g(t)=3+(t-3)H(t-6)+(1-t)H(t-12)"
+          ]
+        ]
+      },
+      {
+        "title": "Zakaj potrebuje vsak popravek svoj lokalni čas?",
+        "lines": [
+          [
+            "Vsak popravek izraziva s časom od njegovega preklopa, najprej $t-6$, potem $t-12$.",
+            "t-3=(t-6)+3,\\quad1-t=-(t-12)-11"
+          ]
+        ]
+      },
+      {
+        "title": "Transformiranka vseh treh delov",
+        "lines": [
+          [
+            "V tabeli zato za prvi popravek poiščeva $u+3$, za drugega pa $-u-11$.",
+            "\\mathcal L\\{u+3\\}=\\frac1{s^2}+\\frac3s,\\qquad\\mathcal L\\{-u-11\\}=-\\frac1{s^2}-\\frac{11}s"
+          ],
+          [
+            "Pri $s>0$ obstajajo vsi trije členi. Popravka dobita svoja faktorja $e^{-6s}$ in $e^{-12s}$.",
+            "G=\\frac3s+e^{-6s}\\left(\\frac1{s^2}+\\frac3s\\right)-e^{-12s}\\left(\\frac1{s^2}+\\frac{11}s\\right)"
+          ]
+        ],
+        "condition": true
+      }
     ],
     "rules": [
       [
@@ -549,24 +671,33 @@
       "$\\frac{(m+n+1)!}{m!n!}t^{m+n+1}$"
     ],
     "worked": [
-      [
-        "Prepoznaj konvolucijo",
-        "Obe funkciji sta potenci z nenegativnim celim eksponentom in sta za $t\\ge0$ zvezni. Za realni $s>0$ obstajata obe transformiranki.",
-        "f(u)=u^m,\\quad g(v)=v^n,\\quad I(t)=(f*g)(t)",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Zmnoži para",
-        "Pri produktu se potencama prišteje po ena za vsak faktor transformacije.",
-        "\\mathcal L(I)=\\frac{m!}{s^{m+1}}\\frac{n!}{s^{n+1}}=\\frac{m!n!}{s^{m+n+2}}"
-      ],
-      [
-        "Vrni se k potenci časa",
-        "V paru za potenco je v imenovalcu $s^{k+1}$, zato je tu $k=m+n+1$. Pri obračanju transformacije deli s $k!$.",
-        "I(t)=\\frac{m!n!}{(m+n+1)!}t^{m+n+1}"
-      ]
+      {
+        "title": "Zakaj lahko integral transformirava kot konvolucijo?",
+        "lines": [
+          [
+            "Prva potenca je pri $u$, druga pri $t-u$. To je integral za konvolucijo.",
+            "(f*g)(t)=\\int_0^t f(u)g(t-u)\\,du=\\int_0^t u^m(t-u)^n\\,du"
+          ],
+          [
+            "Funkciji sta navadni potenci. Njuni transformiranki obstajata pri $s>0$.",
+            "f(u)=u^m,\\quad g(v)=v^n,\\quad I(t)=(f*g)(t)"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Produkt in vrnitev k potenci časa",
+        "lines": [
+          [
+            "Konvolucijo zamenjava s produktom. Pri množenju potenc $s$ seštejeva eksponenta.",
+            "\\mathcal L(I)=\\frac{m!}{s^{m+1}}\\frac{n!}{s^{n+1}}=\\frac{m!n!}{s^{m+n+2}}"
+          ],
+          [
+            "Primerjava z imenovalcem $s^{k+1}$. Pri obratu morava deliti še s $k!$.",
+            "I(t)=\\frac{m!n!}{(m+n+1)!}t^{m+n+1}"
+          ]
+        ]
+      }
     ],
     "rules": [
       [
@@ -595,29 +726,42 @@
       "$\\sin(2t)\\sin(3t)$"
     ],
     "worked": [
-      [
-        "Pretvori v produkt",
-        "Oba signala vzameš od časa nič, obe transformiranki obstajata pri $s>0$.",
-        "FG=\\frac2{s^2+4}\\frac3{s^2+9}",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Nastavi razcep",
-        "Išči števca pri dveh različnih imenovalcih. Nato pomnoži s skupnim imenovalcem.",
-        "FG=\\frac A{s^2+4}+\\frac B{s^2+9}\\quad\\Rightarrow\\quad6=A(s^2+9)+B(s^2+4)"
-      ],
-      [
-        "Primerjaj koeficiente",
-        "Leva stran nima kvadratnega člena. Iz prve enačbe vstavi $B=-A$ v drugo.",
-        "A+B=0,\\quad9A+4B=6\\quad\\Rightarrow\\quad5A=6,\\ A=\\tfrac65,\\ B=-\\tfrac65"
-      ],
-      [
-        "Obrni po tabeli",
-        "Pripravi števca 2 in 3, da lahko prebereš sinusa obeh frekvenc.",
-        "FG=\\tfrac35\\frac2{s^2+4}-\\tfrac25\\frac3{s^2+9}\\longleftrightarrow\\tfrac35\\sin(2t)-\\tfrac25\\sin(3t)"
-      ]
+      {
+        "title": "Iz obeh sinusov dobiva produkt",
+        "lines": [
+          [
+            "Pri $s>0$ oba sinusna para veljata. Za konvolucijo njuni transformiranki pomnoživa.",
+            "FG=\\frac2{s^2+4}\\frac3{s^2+9}"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kako ga razcepiva na dva ulomka?",
+        "lines": [
+          [
+            "Vsak imenovalec dobi svoj števec. Nato odpraviva skupni imenovalec.",
+            "FG=\\frac A{s^2+4}+\\frac B{s^2+9}\\quad\\Rightarrow\\quad6=A(s^2+9)+B(s^2+4)"
+          ],
+          [
+            "Člene z $s^2$ zbereva skupaj, prav tako konstante.",
+            "0\\cdot s^2+6=(A+B)s^2+(9A+4B)"
+          ],
+          [
+            "Koeficient ob $s^2$ je levo nič. Tako dobiva $B=-A$ in to vstaviva v drugo enačbo.",
+            "A+B=0,\\quad9A+4B=6\\quad\\Rightarrow\\quad5A=6,\\ A=\\tfrac65,\\ B=-\\tfrac65"
+          ]
+        ]
+      },
+      {
+        "title": "Kateri funkciji dobiva v času?",
+        "lines": [
+          [
+            "Za sinusna para pripraviva števca $2$ in $3$. Preostala faktorja ostaneta pred sinusoma.",
+            "FG=\\tfrac35\\frac2{s^2+4}-\\tfrac25\\frac3{s^2+9}\\longleftrightarrow\\tfrac35\\sin(2t)-\\tfrac25\\sin(3t)"
+          ]
+        ]
+      }
     ],
     "rules": [
       [
@@ -646,24 +790,33 @@
       "$-x+\\tfrac12e^x+\\tfrac12e^{-x}$"
     ],
     "worked": [
-      [
-        "Zmnoži transformiranke",
-        "Rastoči eksponent zahteva $s>1$. Na tem območju obstajata tudi preostali transformiranki.",
-        "K=\\frac1{s^2}\\frac1{s-1}\\frac1{s+1}=\\frac1{s^2(s^2-1)}",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Razcepi produkt",
-        "Za ulomka z imenovalcema $s^2$ in $s^2-1$ uvedi števca. Pomnoži s skupnim imenovalcem in primerjaj koeficiente.",
-        "K=\\frac A{s^2}+\\frac B{s^2-1}\\quad\\Rightarrow\\quad1=(A+B)s^2-A\\quad\\Rightarrow\\quad A=-1,\\ B=1"
-      ],
-      [
-        "Obrni po tabeli",
-        "Prvi ulomek da čas z minusom, drugi hiperbolični sinus. Zapiši ga z eksponentoma.",
-        "K=-\\frac1{s^2}+\\frac1{s^2-1}\\longleftrightarrow -x+\\sinh x=-x+\\tfrac12 e^x-\\tfrac12e^{-x}"
-      ]
+      {
+        "title": "Kaj dobiva iz treh konvolucijskih faktorjev?",
+        "lines": [
+          [
+            "Za trojno konvolucijo pomnoživa tri transformiranke. Zaradi $e^t$ potrebujeva $s>1$.",
+            "K=\\frac1{s^2}\\frac1{s-1}\\frac1{s+1}=\\frac1{s^2(s^2-1)}"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Razcep in vrnitev v čas",
+        "lines": [
+          [
+            "Razcepiva na ulomka z imenovalcema $s^2$ in $s^2-1$. Ko odpraviva imenovalca, na desni ostaneta spodnja člena.",
+            "A(s^2-1)+Bs^2=(A+B)s^2-A"
+          ],
+          [
+            "Leva stran je $1$. Zato je $A+B=0$ in $-A=1$.",
+            "K=\\frac A{s^2}+\\frac B{s^2-1}\\quad\\Rightarrow\\quad1=(A+B)s^2-A\\quad\\Rightarrow\\quad A=-1,\\ B=1"
+          ],
+          [
+            "Prvi ulomek da $-x$, drugi $\\sinh x$. Hiperbolični sinus lahko zapiševa z eksponentoma.",
+            "K=-\\frac1{s^2}+\\frac1{s^2-1}\\longleftrightarrow -x+\\sinh x=-x+\\tfrac12 e^x-\\tfrac12e^{-x}"
+          ]
+        ]
+      }
     ],
     "rules": [
       [

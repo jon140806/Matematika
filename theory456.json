@@ -1,5 +1,15 @@
 {
   "shift": {
+    "intro": {
+      "meaning": "Heavisideova stopnica je stikalo. Pred izbranim časom je 0, po njem je 1.",
+      "use": "Če napravo vključiš z zamikom, se njen odziv začne šele ob vklopu. Stopnica omogoča, da v eni enačbi računaš tudi čas mirovanja pred njim.",
+      "recognize": "Naloga ima dva predpisa, enega pred časom $a$ in drugega po njem.",
+      "example": [
+        "Črpalka se vklopi po dveh minutah. Nato prečrpa po 3 litre na minuto. Stopnica zapiše čas vklopa.",
+        "q(t)=3H(t-2),\\qquad Q(s)=\\frac{3e^{-2s}}s",
+        "Do pete minute črpalka deluje tri minute. Osenčeni pravokotnik zato pomeni $3\\cdot3=9$ litrov."
+      ]
+    },
     "title": "Heavisideova funkcija in časovni zamik",
     "definition": "Heavisideova stopnica $H(t-a)$ predstavlja vklop ob času $a$. Zamaknjeni signal $H(t-a)g(t-a)$ po vklopu ponovi časovni potek funkcije $g$.",
     "conditions": "Zamik je $a\\geq0$. Za odsekoma zvezno $g$ eksponentne rasti obstaja transformiranka pri dovolj velikem realnem $s$. Posamična vrednost ob vklopu na integral ne vpliva.",
@@ -10,7 +20,7 @@
         "Zapis preklopa",
         "Do trenutka $a$ je stopnica nič. Po vklopu novi predpis dobimo tako, da prvotnemu dodamo razliko obeh predpisov.",
         "f(t)=f_1(t)+H(t-a)\\bigl(f_2(t)-f_1(t)\\bigr)",
-        "Navpična oznaka $a$ loči potek pred preklopom od poteka po njem.",
+        "Postavi $a=2$. Pred označeno črto je višina 1, takoj po njej sledi premici $t$ z začetno višino 2. S premikom $a$ izbiraš, kje se predpisa zamenjata.",
         [
           [
             "Pred preklopom mora ostati prvi predpis. Preverimo ga tako, da vstavimo ničelno vrednost stopnice.",
@@ -26,7 +36,7 @@
         "Lokalni čas",
         "Popravek izrazimo glede na začetek drugega odseka. Zamenjava $t=u+a$ ohrani njegovo obliko.",
         "g(u)=f_2(u+a)-f_1(u+a),\\qquad f(t)=f_1(t)+H(t-a)g(t-a)",
-        "Črta popravka kaže, koliko k prvotnemu signalu doda preklop.",
+        "Pri $a=2$ poglej zlato krivuljo po vklopu. Ob $t=3$ ima višino 2. Ko ji prišteješ osnovno višino 1, dobiš končno višino 3.",
         [
           [
             "Novo uro zaženemo ob vklopu. Tako ima signal za stopnico isti začetek kot signali v tabeli.",
@@ -42,7 +52,7 @@
         "Izrek o zamiku",
         "Stopnica prestavi spodnjo mejo Laplaceovega integrala na $a$. Po zamenjavi $u=t-a$ se iz eksponenta izloči konstantni faktor.",
         "\\int_a^\\infty e^{-st}g(t-a)dt=e^{-as}\\int_0^\\infty e^{-su}g(u)du=e^{-as}G(s)",
-        "Krivulja v spremenljivki $s$ prikazuje faktor zamika.",
+        "Izberi na vodoravni osi $s=1$ in spremeni čas preklopa z 1 na 2. Višina faktorja zamika pade z $e^{-1}$ na $e^{-2}$. Poznejši signal dobi manjšo utež.",
         [
           [
             "S časom $T>a$ odreži integral. Po zamenjavi $u=t-a$ sta novi meji $0$ in $T-a$.",
@@ -82,7 +92,7 @@
       "Kako zapišeš silo, ki se vključi šele pozneje?",
       "Trenutek $a$ je pritisk na stikalo. Pred njim dodani učinek miruje, po njem pa nova ura kaže $t-a$. Tako isti predpis deluje ne glede na čas vklopa."
     ],
-    "calculation": "Če se sila velikosti 3 N vklopi pri $t=2$, jo zapišeš $3H(t-2)$. Pred vklopom je sila 0, po njem 3 N; transformiranka je $3e^{-2s}/s$ pri $s>0$.",
+    "calculation": "Pri $a=2$ je pred preklopom signal enak 1. Pri $t=3$ je čas od preklopa $u=1$ in popravek znaša $u+2-1=2$. Skupaj dobiva $1+2=3$.",
     "pattern": "\\mathcal L\\!\\left(H(t-a)g(t-a)\\right)=e^{-as}G(s)",
     "recognition": "Išči čas vklopa $a$. Poglej, kaj se po tem času doda prvotnemu signalu, nato dodani del izrazi s časom od vklopa $t-a$.",
     "computeRules": [
@@ -94,9 +104,44 @@
         "Pri $a>0$ zamik v času doda faktor v domeni $s$. Funkcija za stopnico mora biti zapisana v času od vklopa.",
         "H(t-a)g(t-a)\\ \\longleftrightarrow\\ e^{-as}G(s)"
       ]
-    ]
+    ],
+    "goal": "Kako najin preklop zapiševa z eno formulo in ga nato transformirava?",
+    "story": [
+      [
+        "Za osnovo vzameva prvi predpis 1. Po času $a$ hočeva doseči vrednost $t$, zato osnovi prištejeva razliko $t-1$. To razliko pomnoživa s stopnico, ki je pred $a$ enaka nič in po $a$ enaka ena.",
+        "f(t)=1+H(t-a)(t-1),\\quad t<a:\\ f(t)=1,\\quad t>a:\\ f(t)=1+(t-1)=t"
+      ],
+      [
+        "Za uporabo tabele meriva čas od vklopa. Nova ura $u$ kaže nič ob $t=a$. Stari čas v popravku nadomestiva z $u+a$, zato prepoznava signal, ki ga prestavljava.",
+        "u=t-a,\\qquad t-1=u+a-1=g(u),\\qquad f(t)=1+H(t-a)g(t-a)"
+      ],
+      [
+        "Poiščiva transformiranko samega zamaknjenega dela. Pred $a$ stopnica izbriše signal, zato začneva integrirati pri $a$. Če vstaviva čas od vklopa, ta spodnja meja postane 0.",
+        "\\mathcal L(H(t-a)g(t-a))=\\int_a^\\infty e^{-st}g(t-a)\\,dt=\\int_0^\\infty e^{-s(u+a)}g(u)\\,du"
+      ],
+      [
+        "Ker $e^{-as}$ ni odvisen od $u$, ga potegneva pred integral. V njem ostane definicija običajne transformiranke $G$.",
+        "\\mathcal L(H(t-a)g(t-a))=e^{-as}\\int_0^\\infty e^{-su}g(u)\\,du=e^{-as}G(s)"
+      ],
+      [
+        "Za naš signal je $g(u)=u+a-1$. Transformirajva premico $u$ in konstanto $a-1$ posebej. Z zamikom pomnoživa le njun skupni popravek. Za prvotni stalni signal prištejeva še $1/s$.",
+        "F(s)=\\frac1s+e^{-as}\\left(\\frac1{s^2}+\\frac{a-1}{s}\\right),\\qquad s>0"
+      ]
+    ],
+    "given": "f(t)=\\begin{cases}1,&0\\le t<a\\\\t,&t\\ge a\\end{cases},\\qquad a>0",
+    "resultRow": 4
   },
   "conv": {
+    "intro": {
+      "meaning": "Konvolucija pri času $t$ sešteje prispevke vseh prejšnjih vhodov k trenutnemu odzivu.",
+      "use": "Nekateri sistemi si zapomnijo pretekle vhode. Konvolucija vsak vhod pomnoži z deležem njegovega učinka, ki še ostane do časa opazovanja, nato vse prispevke sešteje.",
+      "recognize": "Pod integralom od 0 do $t$ se množita $f(u)$ in $g(t-u)$. Njuna časa skupaj dasta $t$.",
+      "example": [
+        "V prazen zbiralnik priteka $f(u)=u$ litrov na minuto. Ker nič ne odteka, ves pretekli dotok prispeva k sedanji količini.",
+        "(f*1)(2)=\\int_0^2 u\\cdot1\\,du=\\frac{2^2}{2}=2",
+        "Po dveh minutah sta v posodi 2 litra. To je ploščina trikotnika pod premico dotoka."
+      ]
+    },
     "title": "Konvolucija in konvolucijski izrek",
     "definition": "Konvolucija $(f*g)(t)$ je predznačeni integral produkta ene funkcije s časovno obrnjeno in premaknjeno drugo funkcijo.",
     "conditions": "Pri vzročnih signalih, ki pred časom nič izginejo, se integral omeji na $[0,t]$. Za izrek o transformaciji zadošča absolutna konvergenca pripadajočega dvojnega integrala.",
@@ -107,7 +152,7 @@
         "Prekrivanje dveh signalov",
         "Prvi signal je lahko neničeln pri $u\\geq0$, drugi pri $t-u\\geq0$. Oba lahko hkrati prispevata le na preseku teh območij.",
         "u\\geq0,\\quad t-u\\geq0\\quad\\Longleftrightarrow\\quad 0\\leq u\\leq t",
-        "Desni rob prekrivanja se premika s časom opazovanja.",
+        "Premakni $t$ na 2. Stopnica $g(t-u)$ ima vrednost 1 levo od oznake in 0 desno. Preberi, kateri del premice $f(u)=u$ preživi po množenju.",
         [
           [
             "Signal $f$ je vzročen. Pri negativnem argumentu je nič, zato integriramo od nič naprej.",
@@ -123,7 +168,7 @@
         "Predznačena ploščina",
         "Vsakemu preteklemu času pripada produkt dveh vrednosti. Njegov integral sešteje lokalne prispevke. Zamenjava $v=t-u$ pokaže tudi komutativnost.",
         "(f*g)(t)=\\int_0^t f(u)g(t-u)\\,du=\\int_0^t g(v)f(t-v)\\,dv=(g*f)(t)",
-        "Osenčena ploščina pod produktom je ena vrednost konvolucije.",
+        "Pri $t=2$ odčitaj osnovnico in višino osenčenega trikotnika. Obe merita 2. Pri $t=4$ se obe podvojita, zato se ploščina poveča z 2 na 8.",
         [
           [
             "Za zamenjavo vlog obeh signalov označimo drugi argument z $v$. Ker pred $u$ stoji minus, se smer integriranja obrne.",
@@ -139,7 +184,7 @@
         "Produkt transformirank",
         "V transformaciji konvolucije preuredimo dvojni integral. Pri zamenjavi $t=u+v$ trikotno območje preide v prvi kvadrant, eksponent pa se razcepi na produkt.",
         "\\mathcal L(f*g)(s)=\\int_0^\\infty\\int_0^\\infty e^{-su}f(u)e^{-sv}g(v)\\,dv\\,du=F(s)G(s)",
-        "Krivuljo konvolucije sestavljajo ploščine za vse čase.",
+        "Sedaj vodoravna os meri $t$. Višina točke pri $t=2$ je 2, pri $t=4$ je 8. Tako se nekdanja ploščina trikotnika spremeni v vrednost izhodne funkcije.",
         [
           [
             "Pri končnem opazovanju $0\\le t\\le T$ zamenjaj $t=u+v$. Območje je trikotnik $u,v\\ge0$, $u+v\\le T$.",
@@ -186,9 +231,48 @@
         "Pri treh signalih lahko najprej združiš poljuben sosednji par.",
         " (f*g)*h=f*(g*h)"
       ]
-    ]
+    ],
+    "goal": "Kako iz dveh signalov sestaviva konvolucijo in zakaj je njena transformiranka produkt?",
+    "story": [
+      [
+        "Izbereva čas opazovanja $t\\ge0$. Prvemu signalu pripiševa čas $u$, drugemu pa preostali čas $t-u$. Oba signala sta pred časom nič enaka nič. Taka signala imenujemo vzročna. Zato za prekrivanje poiščeva meje, kjer sta oba časa nenegativna.",
+        "u\\ge0,\\quad t-u\\ge0\\quad\\Longrightarrow\\quad 0\\le u\\le t"
+      ],
+      [
+        "Pri vsaki dopustni delitvi časa pomnoživa obe vrednosti in produkte seštejeva po $u$. Z menjavo $v=t-u$ se vrstni red signalov obrne, meji $t$ in 0 pa obrneva zaradi $du=-dv$.",
+        "(f*g)(t)=\\int_0^t f(u)g(t-u)\\,du=\\int_0^t g(v)f(t-v)\\,dv"
+      ],
+      [
+        "V najinem zgledu je $f(u)=u$ in je drugi signal po vklopu enak 1. Tako na vsem intervalu od 0 do $t$ integrirava samo $u$. Pri $t=2$ dobiva isto vrednost kot za ploščino trikotnika z osnovnico in višino 2.",
+        "(f*g)(t)=\\int_0^t u\\,du=\\frac{t^2}{2},\\qquad(f*g)(2)=2"
+      ],
+      [
+        "Za splošni izrek vstaviva integral konvolucije v definicijo transformiranke. Območje $0\\le u\\le t$ na ravnini $(u,t)$ zajema vse mogoče čase in vse njihove razdelitve.",
+        "\\mathcal L(f*g)=\\int_0^\\infty\\!\\int_0^t e^{-st}f(u)g(t-u)\\,du\\,dt"
+      ],
+      [
+        "Vzemiva $v=t-u$. V novih spremenljivkah je $t=u+v$. Vsaki izbiri $u,v\\ge0$ ustreza natanko ena delitev časa. Pri fiksnem $u$ je $dt=dv$, zato pri menjavi ne dobiva dodatnega faktorja.",
+        "\\mathcal L(f*g)=\\int_0^\\infty\\!\\int_0^\\infty e^{-s(u+v)} f(u)g(v)\\,dv\\,du"
+      ],
+      [
+        "Eksponent razcepiva na produkt. En faktor je odvisen samo od $u$, drugi samo od $v$. Kadar integral absolutnih vrednosti obstaja, lahko integrirava vsakega posebej. Dva dobljena integrala prepoznava po definiciji.",
+        "\\mathcal L(f*g)=\\left(\\int_0^\\infty e^{-su}f(u)\\,du\\right)\\left(\\int_0^\\infty e^{-sv}g(v)\\,dv\\right)=F(s)G(s)"
+      ]
+    ],
+    "given": "f(t)=t,\\quad g(t)=1\\ (t\\ge0),\\qquad f(t)=g(t)=0\\ (t<0)",
+    "resultRow": 5
   },
   "impulse": {
+    "intro": {
+      "meaning": "Diracov impulz predstavlja trenutni sunek s skupnim učinkom 1.",
+      "use": "Pri zelo kratkem udarcu je lažje izmeriti skupni impulz sile kot spremljati silo vsak trenutek. Z idealnim impulzom iz skupnega učinka izračunaš skok hitrosti.",
+      "recognize": "Vidiš $\\delta(t-a)$ ali vedno ožji in višji pravokotnik, katerega ploščina ostaja 1.",
+      "example": [
+        "Mirujoč voziček ima maso 2 kg. Ob drugi sekundi prejme impulz sile $1\\,\\mathrm{N\\,s}$. Kako hitro se bo gibal takoj po udarcu?",
+        "m\\Delta v=1\\ \\mathrm{N\\,s}\\quad\\Rightarrow\\quad\\Delta v=\\frac12\\ \\mathrm{m/s}",
+        "Hitrost ob udarcu poskoči z 0 na $0{,}5$ m/s."
+      ]
+    },
     "title": "Diracov impulz in njegova transformacija",
     "definition": "Diracov impulz pri $a$ je porazdelitev z enotsko maso, zbrano v eni točki. Pod integralom izbere vrednost utežne funkcije v tej točki.",
     "conditions": "V enostranski Laplaceovi transformaciji obravnavamo $a>0$. Za izbirno lastnost predpostavimo, da je utež neprekinjena pri $a$.",
@@ -199,7 +283,7 @@
         "Enotska masa",
         "Pravokotni približki imajo širino $h$ in višino $1/h$. Ko se njihov nosilec krči, skupna masa ostane nespremenjena.",
         "p_h(t)=\\frac{1}{h}\\mathbf 1_{[a,a+h]}(t),\\qquad \\int_0^\\infty p_h(t)\\,dt=1",
-        "Ožji pravokotnik je toliko višji, da ohrani isto ploščino.",
+        "Zmanjšaj širino z 1 na $0{,}5$. Preberi številke na oseh, saj se navpično merilo prilagaja. Širina se razpolovi, višina zraste z 1 na 2, ploščina ostane 1.",
         [
           [
             "Približek naj deluje le blizu $a$. Izberemo širino $h>0$ in za zdaj neznano konstantno višino $K_h$.",
@@ -215,7 +299,7 @@
         "Izbirna lastnost",
         "Integral uteženega približka je povprečje uteži na kratkem intervalu. Zaradi zveznosti povprečje v limiti teži k vrednosti uteži pri $a$.",
         "\\int_0^\\infty p_h(t)\\varphi(t)\\,dt=\\frac1h\\int_a^{a+h}\\varphi(t)\\,dt\\xrightarrow{h\\to0^+}\\varphi(a)",
-        "Uteženi pravokotnik ponazarja povprečenje Laplaceovega jedra.",
+        "Poglej uteženi sunek na intervalu od 2 do $2+h$. Ob zmanjševanju $h$ se utež $e^{-t}$ čez pravokotnik vedno manj spreminja. Utežena ploščina se zato približuje $e^{-2}$.",
         [
           [
             "Za zvezno realno utež izrek o povprečni vrednosti da točko $\\xi_h$ znotraj pravokotnika.",
@@ -231,7 +315,7 @@
         "Laplaceova transformacija impulza",
         "V izbirni lastnosti je Laplaceova utež $\\varphi(t)=e^{-st}$. Zato transformiranka impulza vsebuje le trenutek, ob katerem je zbrana masa.",
         "\\mathcal L(\\delta(t-a))(s)=\\int_0^\\infty e^{-st}\\delta(t-a)\\,dt=e^{-as}",
-        "Pri manjšanju širine se utežena ploščina približuje označeni limiti.",
+        "Vodoravna os zdaj prikazuje širino $h$. Pomikaj točko proti levemu robu in primerjaj njeno višino z vodoravno črto pri $e^{-2}$. Razmik se zmanjšuje.",
         [
           [
             "Za $s\\ne0$ vstavi obe meji pravokotnika v primitivno funkcijo eksponenta.",
@@ -276,9 +360,44 @@
         "Čas sunka vstavi v Laplaceovo eksponentno utež.",
         "\\mathcal L(\\delta(t-a))=e^{-as},\\qquad a>0"
       ]
-    ]
+    ],
+    "goal": "Kako iz kratkega sunka s ploščino 1 dobiva formulo za Diracov impulz?",
+    "story": [
+      [
+        "Začniva s pravokotnikom med $a$ in $a+h$. Njegova ploščina je širina krat višina. Ker hočeva ploščino 1, mora biti pri širini $h$ višina $1/h$. Znak $\\mathbf1$ je v označenem intervalu enak 1, zunaj njega pa 0.",
+        "p_h(t)=\\frac1h\\mathbf1_{[a,a+h]}(t),\\qquad\\int_0^\\infty p_h(t)\\,dt=h\\cdot\\frac1h=1"
+      ],
+      [
+        "Poglejva njegov učinek na zvezno utež $\\varphi$. Zunaj pravokotnika je prispevek nič. Na pravokotniku ostane integral uteži, deljen z dolžino intervala, torej povprečje.",
+        "\\int_0^\\infty p_h(t)\\varphi(t)\\,dt=\\frac1h\\int_a^{a+h}\\varphi(t)\\,dt"
+      ],
+      [
+        "Na kratkem intervalu se vrednosti zvezne uteži $\\varphi$ približajo $\\varphi(a)$. Enako se ji približa njihovo povprečje. Spodnja ocena to pokaže tako, da vzame največji odklon na intervalu.",
+        "\\left|\\frac1h\\int_a^{a+h}(\\varphi(t)-\\varphi(a))\\,dt\\right|\\le\\max_{a\\le t\\le a+h}|\\varphi(t)-\\varphi(a)|\\to0"
+      ],
+      [
+        "Ta lastnost določa idealni sunek, imenovan Diracov impulz. V integralu obdrži vrednost uteži ob trenutku $a$. Za Laplaceovo transformacijo torej v utež $e^{-st}$ vstaviva $t=a$.",
+        "\\int_0^\\infty\\delta(t-a)\\varphi(t)\\,dt=\\varphi(a),\\qquad\\mathcal L(\\delta(t-a))=e^{-sa}"
+      ],
+      [
+        "Preveriva še primer $a=2$ in $s=1$. Pri končni širini lahko integral izračunava neposredno. Ko gre $h$ proti nič, se količnik $(1-e^{-h})/h$ približuje 1, ker je to diferenčni količnik funkcije $1-e^{-h}$ pri ničli.",
+        "\\frac1h\\int_2^{2+h}e^{-t}\\,dt=e^{-2}\\frac{1-e^{-h}}h\\xrightarrow{h\\to0^+}e^{-2}"
+      ]
+    ],
+    "given": "a>0,\\quad h>0,\\qquad \\int_a^{a+h}p_h(t)\\,dt=1",
+    "resultRow": 3
   },
   "radius": {
+    "intro": {
+      "meaning": "Konvergenčni polmer je razdalja od središča potenčne vrste do roba območja, kjer jo lahko seštevaš.",
+      "use": "Preden neskončno vrsto uporabiš za približek, moraš vedeti, ali dodatni členi sploh vodijo do končne vrednosti. Polmer najprej reši to vprašanje v notranjosti intervala, ob robovih pa odloča oblika konkretnih členov.",
+      "recognize": "Členi vsebujejo vedno višje potence $x$ ali $x-c$, naloga pa sprašuje, za katere $x$ vrsta konvergira.",
+      "example": [
+        "Vrsto $\\sum_{n=1}^\\infty x^n/n$ želiš uporabiti pri $x=1/2$ in pri $x=1$. Polmer je 1, zato moraš drugo vrednost preveriti posebej.",
+        "x=\\tfrac12:\\quad\\sum_{n=1}^\\infty\\frac{(1/2)^n}{n}=\\ln2,\\qquad x=1:\\quad\\sum_{n=1}^\\infty\\frac1n=\\infty",
+        "Pri polovici dobiš končno vsoto. Pri ena dobiš harmonično vrsto, katere delne vsote rastejo brez meje."
+      ]
+    },
     "title": "Konvergenčni polmer in krajišči",
     "definition": "Potenčni vrsti s središčem $c$ pripada polmer $R$. V notranjosti polmera konvergira absolutno, zunaj njega divergira.",
     "conditions": "Pri kvocientnem kriteriju mora limita absolutnega količnika obstajati in imenovalec od nekega mesta dalje biti neničeln. Korenska formula velja tudi pri ničelnih koeficientih. Možna sta $R=0$ in $R=\\infty$.",
@@ -289,7 +408,7 @@
         "Velikost zaporednih členov",
         "V količniku sosednjih členov ostane razdalja do središča kot faktor. Če je limita količnika manjša od ena, primerjava z geometrijsko vrsto da absolutno konvergenco.",
         "\\left|\\frac{a_{n+1}(x-c)^{n+1}}{a_n(x-c)^n}\\right|=\\left|\\frac{a_{n+1}}{a_n}\\right||x-c| \\qquad (x\\ne c)",
-        "Graf ponazarja vrsto $\\sum_{n=1}^{\\infty}x^n/n$. Pri $x\\ne0$ kvocienti zaporednih členov po absolutni vrednosti težijo k vodoravni črti $|x|$. Pri $x=0$ so vsi členi nič.",
+        "Nastavi $x=0{,}5$ in sledi kvocientu v desno po osi $n$. Približuje se $0{,}5$. Nato izberi $x=1{,}1$ in primerjaj obe limiti s pragom 1.",
         [
           [
             "Če je limita količnikov koeficientov $L$ končna, faktor razdalje pri prehodu v limito ostane nespremenjen.",
@@ -305,7 +424,7 @@
         "Obnašanje na robu",
         "Pri končnem pozitivnem polmeru se na robovih pojavita dve različni vrsti. Predznaki lahko vplivajo na njuno konvergenco, zato o vsakem robu odloča tamkajšnja številska vrsta.",
         "x=c+R:\\ \\sum a_nR^n,\\qquad x=c-R:\\ \\sum (-1)^na_nR^n",
-        "Dve zaporedji delnih vsot kažeta, zakaj robova zahtevata ločeno presojo.",
+        "Povečuj zadnji indeks $N$. Pri $x=1$ delne vsote rastejo, pri $x=-1$ nihajo z vedno manjšimi skoki. Za dokaz na robovih uporabi konkretni vrsti iz izpeljave.",
         [
           [
             "Desno krajišče je za $R$ večje od središča. V prvotni člen vstavi to razdaljo.",
@@ -321,7 +440,7 @@
         "Območje konvergence",
         "N-ti koren absolutne vrednosti člena je $|x-c|\\sqrt[n]{|a_n|}$. Korenski kriterij zato določi polmer iz koeficientov. Pri limsup nič je polmer neskončen, pri neskončnem limsup pa nič.",
         "\\frac1R=\\limsup_{n\\to\\infty}\\sqrt[n]{|a_n|}",
-        "Polna ali prazna krajna točka pove, ali pripada območju konvergence.",
+        "Postavi $x=-1$, nato $x=1$. Levi konec pripada označenemu intervalu, desni je izpuščen. Preveri še $x=0$, kjer ima vsak člen vrednost nič.",
         [
           [
             "Uporabi koren, ker iz $n$-te potence odstrani eksponent. Ta kriterij deluje tudi pri ničelnih koeficientih.",
@@ -373,9 +492,48 @@
         "Pri končnem pozitivnem polmeru za desni in levi rob naredi ločena preizkusa.",
         "x=c+R,\\qquad x=c-R"
       ]
-    ]
+    ],
+    "goal": "Za katere $x$ ima vrsta s členi $x^n/n$ končno vsoto?",
+    "story": [
+      [
+        "Izberiva $x\\ne0$ in primerjajva dva zaporedna člena po velikosti. Pri deljenju ostane ena potenca $|x|$ in faktor $n/(n+1)$. Limita tega faktorja je 1.",
+        "b_n=\\frac{x^n}{n},\\qquad\\left|\\frac{b_{n+1}}{b_n}\\right|=|x|\\frac{n}{n+1}\\xrightarrow{n\\to\\infty}|x|"
+      ],
+      [
+        "Če je dobljena limita manjša od 1, konvergira tudi vrsta absolutnih vrednosti. Temu pravimo absolutna konvergenca. Pri limiti nad 1 členi niti ne gredo k nič. Pri $x=0$ kvocienta ne potrebujeva, saj so vsi členi nič.",
+        "|x|<1:\\ \\sum |b_n|<\\infty,\\qquad |x|>1:\\ b_n\\not\\to0,\\qquad R=1"
+      ],
+      [
+        "Na obeh robovih je limita količnika 1. Vstaviva $x=1$ v prvotno vrsto. Členi so pozitivni in njihove vsote rastejo brez meje, ker gre za harmonično vrsto.",
+        "\\sum_{n=1}^\\infty\\frac{1^n}{n}=\\sum_{n=1}^\\infty\\frac1n=\\infty"
+      ],
+      [
+        "Pri $x=-1$ se predznaki izmenjujejo, velikosti $1/n$ pa padajo proti nič. Po Leibnizovem kriteriju vrsta konvergira. Absolutna vrsta bi bila spet harmonična, zato je konvergenca tu pogojna.",
+        "\\sum_{n=1}^\\infty\\frac{(-1)^n}{n}\\ \\text{konvergira},\\qquad x\\in[-1,1)"
+      ],
+      [
+        "Pri splošni vrsti s središčem $c$ lahko vzameva tudi $n$-ti koren velikosti člena. Ta koren iz potence izlušči $|x-c|$. Z $L$ označiva limito zgornjih mej koeficientovih korenov, ki jo pišemo $\\limsup$.",
+        "L=\\lim_{N\\to\\infty}\\sup_{n\\ge N}\\sqrt[n]{|a_n|},\\qquad \\sqrt[n]{|a_n(x-c)^n|}=|x-c|\\sqrt[n]{|a_n|}"
+      ],
+      [
+        "Za absolutno konvergenco je dovolj, da je produkt $|x-c|L$ manjši od 1. Od tod prebereva polmer. Pri $L=0$ polmer nima končne meje, pri $L=\\infty$ pa je nič.",
+        "|x-c|L<1\\quad\\Longrightarrow\\quad |x-c|<\\frac1L,\\qquad R=\\frac1L\\quad(0<L<\\infty)"
+      ]
+    ],
+    "given": "\\sum_{n=1}^\\infty\\frac{x^n}{n}",
+    "resultRow": 3
   },
   "series": {
+    "intro": {
+      "meaning": "Pri geometrijski vrsti dobiš vsak naslednji člen tako, da prejšnjega pomnožiš z istim faktorjem.",
+      "use": "Vrsta omogoča, da vrednost funkcije približaš s seštevanjem preprostih členov. Iz geometrijske vrste lahko z integriranjem dobiš tak postopek tudi za logaritem.",
+      "recognize": "Pri $1+x+x^2+\\cdots$ se vsak člen pomnoži z $x$. Imenovalci $1,2,3,\\ldots$ so namig za integriranje potenc.",
+      "example": [
+        "Koliko je približno $\\ln 2$? V vrsto za $-\\ln(1-x)$ vstavi $x=1/2$ in seštej prve tri člene.",
+        "S_3=\\frac12+\\frac18+\\frac1{24}=\\frac23\\approx0{,}667",
+        "Preostali členi so pozitivni. Prava vrednost je zato večja od dveh tretjin."
+      ]
+    },
     "title": "Geometrijska vrsta in členoma integrirana vrsta",
     "definition": "Geometrijsko vrsto sestavljajo zaporedne potence istega količnika. Njena končna vsota razkrije ostanek ter omogoča izpeljavo logaritemske vrste.",
     "conditions": "Pri neskončni geometrijski vrsti velja $|x|<1$. Na vsakem zaprtem podintervalu znotraj tega območja je konvergenca enakomerna, zato lahko vrsto integriramo členoma.",
@@ -386,7 +544,7 @@
         "Končna identiteta",
         "Pri množenju delne vsote z $x$ se vsaka potenca zviša za ena. V razliki prvotne in premaknjene vsote ostaneta samo začetni in končni člen.",
         "S_N(x)=\\sum_{n=0}^Nx^n,\\qquad (1-x)S_N(x)=1-x^{N+1}",
-        "Navpična razlika med krivuljama je razlika prvotne in premaknjene delne vsote.",
+        "Izberi $N=2$ in poglej obe krivulji pri $x=1/2$. Višini sta $1{,}75$ in $0{,}875$. Njuna razlika je $1-(1/2)^3$, ravno preostanek po odštevanju premaknjene vsote.",
         [
           [
             "Zapiši končno vsoto. Pomnoži jo z $x$, ker se bodo tako skoraj vse potence poravnale.",
@@ -402,7 +560,7 @@
         "Prehod v neskončno vsoto",
         "Na $|x|\\leq r<1$ število $r^{N+1}$ obvladuje zadnjo potenco za vse $x$ hkrati. Tako nastane enakomerna konvergenca k geometrijski vsoti.",
         "\\left|\\frac1{1-x}-S_N(x)\\right|=\\left|\\frac{x^{N+1}}{1-x}\\right|\\leq\\frac{r^{N+1}}{1-r}\\longrightarrow0",
-        "Krivulji prikazujeta delno vsoto in njeno limitno funkcijo.",
+        "Povečuj $N$ in primerjaj delno vsoto s $1/(1-x)$ pri $x=0$ in blizu $0{,}9$. Pri ničli se ujemata že od začetka, blizu roba so potrebni dodatni členi.",
         [
           [
             "Pri $0<r<1$ je logaritem negativen. Ko $N$ raste, gre zato eksponent proti negativni neskončnosti. Pri $r=0$ je potenca že nič.",
@@ -418,7 +576,7 @@
         "Členoma integrirana identiteta",
         "Pri integriranju člena $u^n$ nastane imenovalec $n+1$. Enakomerna konvergenca upraviči zamenjavo vsote in integrala med nič in katerimkoli notranjim $x$.",
         "-\\ln(1-x)=\\int_0^x\\frac{du}{1-u}=\\sum_{n=0}^\\infty\\int_0^x u^n\\,du=\\sum_{n=1}^\\infty\\frac{x^n}{n}",
-        "Po integriranju se delne vsote približujejo logaritemski krivulji.",
+        "Nastavi $N=3$ in poglej višino pri $x=1/2$. Delna vsota je $2/3$, mejna krivulja je pri $\\ln 2$. Dodajaj člene in opazuj vrzel med njima.",
         [
           [
             "Najprej integriramo samo končno vsoto, zato potrebujemo le linearnost integrala.",
@@ -470,9 +628,44 @@
         "Če želiš imenovalec $n$, integriraj od 0 do $x$ in popravi začetni indeks.",
         " \\sum_{n=1}^\\infty\\frac{x^n}{n}=-\\ln(1-x),\\qquad |x|<1"
       ]
-    ]
+    ],
+    "goal": "Kako iz geometrijske vsote dobiva razvoj logaritma in približek za $\\ln 2$?",
+    "story": [
+      [
+        "Začniva s končno vsoto, da bo odštevanje vedno veljavno. Pomnoživa jo z $x$. Vsak člen se premakne za eno potenco.",
+        "S_N=1+x+\\cdots+x^N,\\qquad xS_N=x+x^2+\\cdots+x^{N+1}"
+      ],
+      [
+        "Ko odštejeva drugo vrstico od prve, vsi vmesni členi odpadejo. Ostaneta prvi člen 1 in nasprotni zadnji člen. Pri $x\\ne1$ lahko deliva z $1-x$.",
+        "(1-x)S_N=1-x^{N+1},\\qquad S_N=\\frac{1-x^{N+1}}{1-x}"
+      ],
+      [
+        "Pri $|x|<1$ zadnja potenca izgine, ko povečava $N$. Razlika do neskončne vsote je ravno izpuščeni člen, deljen z $1-x$. Da bova lahko integrirala, poiščeva isto zgornjo mejo napake za vse $|u|\\le r<1$.",
+        "\\left|\\frac1{1-u}-S_N(u)\\right|=\\left|\\frac{u^{N+1}}{1-u}\\right|\\le\\frac{r^{N+1}}{1-r}\\to0"
+      ],
+      [
+        "Integrirajva od 0 do $x$ in vzemiva $|x|\\le r<1$. Napaka v integralu je največ dolžina $|x|$ krat zgornja meja napake iz prejšnje vrstice. Zato smemo na desni integrirati vsak člen posebej. Primitivna funkcija integranda na levi je $-\\ln(1-u)$.",
+        "-\\ln(1-x)=\\int_0^x\\frac{du}{1-u}=\\sum_{n=0}^\\infty\\frac{x^{n+1}}{n+1}=\\sum_{k=1}^\\infty\\frac{x^k}{k}"
+      ],
+      [
+        "Za $\\ln 2$ potrebujeva $1-x=1/2$. Pri $x=1/2$ seštejeva prve tri člene in s tem dobiva prvi približek. Nadaljnji pozitivni členi ga povečujejo proti pravi vrednosti.",
+        "-\\ln(1-1/2)=\\ln2,\\qquad\\frac12+\\frac{(1/2)^2}{2}+\\frac{(1/2)^3}{3}=\\frac23\\approx0{,}667"
+      ]
+    ],
+    "given": "S_N(x)=1+x+x^2+\\cdots+x^N",
+    "resultRow": 3
   },
   "uniform": {
+    "intro": {
+      "meaning": "Enakomerna konvergenca pomeni, da isto število členov zagotovi želeno natančnost pri vseh $x$ na intervalu.",
+      "use": "Če mora en približek delovati v celotnem območju meritev, želiš število členov izbrati vnaprej. Enakomerna ocena zagotovi zahtevano natančnost tudi pri najslabšem dovoljenem vhodu.",
+      "recognize": "Pri Weierstrassovem kriteriju iščeš števila $M_n$, ki omejijo $|f_n(x)|$ za vsak $x$ in imajo končno vsoto.",
+      "example": [
+        "Program približuje $1/(1-x)$ z vsoto $1+x+\\cdots+x^{20}$. Je napaka manjša od $0{,}05$ povsod na intervalu $|x|\\le0{,}8$?",
+        "|S(x)-S_{20}(x)|\\le\\frac{0{,}8^{21}}{1-0{,}8}\\approx0{,}0461<0{,}05",
+        "Istih 21 členov zadošča za vsak dovoljeni vhod, tudi na robovih intervala."
+      ]
+    },
     "title": "Enakomerna konvergenca in Weierstrassov kriterij",
     "definition": "Funkcijska vrsta konvergira enakomerno na množici $I$, če za vsako dovoljeno napako en sam začetni indeks zadošča za vse točke množice.",
     "conditions": "Za Weierstrassov kriterij mora za vsak $x\\in I$ veljati $|f_n(x)|\\leq M_n$, števila $M_n$ pa morajo sestavljati konvergentno vrsto. To je zadosten pogoj.",
@@ -483,7 +676,7 @@
         "Majoranta posameznega člena",
         "Za vsako funkcijo izberemo številčno mejo, ki je neodvisna od položaja $x$. To omogoča primerjavo funkcijske vrste z eno samo številsko vrsto.",
         "\\sup_{x\\in I}|f_n(x)|\\leq M_n,\\qquad \\sum_{n=0}^\\infty M_n<\\infty",
-        "Vodoravna ovojnica nad členom velja po celotni vodoravni osi prikazanega intervala.",
+        "Primerjaj krivuljo $|x^N|$ z vodoravno črto. Pri obeh krajiščih se je dotakne, vmes leži pod njo. Povečaj $N$ in opazuj višino te skupne meje.",
         [
           [
             "Za določen $n$ potrebujemo eno oceno za vse $x$. Zato si ogledamo največjo možno velikost člena oziroma njen supremum.",
@@ -499,7 +692,7 @@
         "Ocena preostanka",
         "Trikotniška neenakost omeji absolutno vrednost vsote izpuščenih členov z vsoto njihovih velikosti. Rep konvergentne majorantne vrste gre proti nič.",
         "\\sup_{x\\in I}|S(x)-S_N(x)|\\leq\\sum_{n=N+1}^\\infty M_n\\longrightarrow0",
-        "Meja repa hkrati pokrije napako v vsaki točki.",
+        "Premakni $N$ na 20. Poglej pravi rep pri $x=0{,}8$, kjer doseže vodoravno mejo. Isto število omeji napako tudi na nasprotni strani intervala.",
         [
           [
             "Naj bosta $A_N$ delna vsota majorant in $A$ njena končna limita. Pri fiksnem $N$ najprej pošljemo zgornji indeks $m$ v neskončnost.",
@@ -515,7 +708,7 @@
         "Zakaj vsota obstaja enakomerno",
         "Ista ocena velja že za vsako razliko dveh končnih delnih vsot. Zato je zaporedje delnih vsot enakomerno Cauchyjevo. Po kontrapoziciji pri odsotnosti enakomerne konvergence nobena veljavna majorantna vrsta ne more konvergirati.",
         "m>N\\ \\Longrightarrow\\ \\sup_{x\\in I}|S_m(x)-S_N(x)|\\leq\\sum_{n=N+1}^{m}M_n\\leq\\sum_{n>N}M_n",
-        "Graf končnega repa kaže primerjavo še pred prehodom v limito.",
+        "Tu je prikazanih le naslednjih pet členov po $N$. Sledita jim še drugi, vendar isti način ocenjevanja velja za poljubno število dodatnih členov. Pri $x=0{,}8$ primerjaj obe višini.",
         [
           [
             "Primerjaj dve končni delni vsoti. V razliki se prvih $N+1$ členov pokrajša.",
@@ -566,9 +759,52 @@
         "Po $N$-tem členu napako omeji z vsoto izpuščenih majorant.",
         "\\sup_{x\\in I}|S(x)-S_N(x)|\\le\\sum_{n>N}M_n"
       ]
-    ]
+    ],
+    "goal": "Kako izbereva število členov, da bo približek dovolj natančen na celem intervalu?",
+    "story": [
+      [
+        "Poiščiva preprosto število, ki omeji $|x^n|$ pri vseh dovoljenih $x$. Največji dovoljeni $|x|$ je $0{,}8$, zato vzameva njegovo $n$-to potenco. Taki zgornji meji za posamezen člen rečemo majoranta.",
+        "f_n(x)=x^n,\\qquad |x^n|\\le(0{,}8)^n=M_n"
+      ],
+      [
+        "Za omejitev celotnega repa seštejeva te zgornje meje. Dobiva geometrijsko vrsto s količnikom $0{,}8$. Po zadnjem obdržanem indeksu $N$ začneva s potenco $N+1$.",
+        "\\sum_{n=N+1}^\\infty M_n=\\frac{(0{,}8)^{N+1}}{1-0{,}8}\\xrightarrow{N\\to\\infty}0"
+      ],
+      [
+        "Preveriva, zakaj postopek deluje tudi za druge funkcije $f_n$. Primerjajva dve končni vsoti, z indeksoma $N$ in $m>N$. Členi do $N$ se odštejejo. Velikost razlike omejiva tako, da seštejeva velikosti preostalih členov.",
+        "|S_m(x)-S_N(x)|=\\left|\\sum_{n=N+1}^m f_n(x)\\right|\\le\\sum_{n=N+1}^m |f_n(x)|\\le\\sum_{n>N}M_n,\\quad m>N"
+      ],
+      [
+        "Pri konvergentni vrsti majorant gre vsota njihovih izpuščenih členov proti nič. Za izbrano napako $\\varepsilon$ lahko zato poiščeva en sam $N$. Ocena nato velja za vse $x$ in vse poznejše indekse $m$.",
+        "\\sum_{n>N}M_n<\\varepsilon\\quad\\Longrightarrow\\quad |S_m(x)-S_N(x)|<\\varepsilon"
+      ],
+      [
+        "To pomeni, da se delne vsote pri vsakem $x$ približajo druga drugi poljubno natančno. Po Cauchyjevem kriteriju imajo limito $S(x)$. Pošljiva $m$ v neskončnost. Ista ocena za vse $x$ pokaže, da je približevanje enakomerno.",
+        "\\sup_{x\\in I}|S(x)-S_N(x)|\\le\\sum_{n>N}M_n\\to0"
+      ],
+      [
+        "Preizkusiva oceno z $N=20$. V geometrijski vrsti se izpuščeni del začne s potenco 21. Dobljena številka omejuje napako na vsem začetnem intervalu.",
+        "\\sup_{|x|\\le0{,}8}|S(x)-S_{20}(x)|\\le\\frac{0{,}8^{21}}{0{,}2}\\approx0{,}04612"
+      ],
+      [
+        "Na teoretični poli sklep obrnemo s protislovjem. Predpostavi, da prvotna vrsta ne konvergira enakomerno. Če bi našel veljavne majorante s končno vsoto, bi pravkar dokazani izrek zagotovil enakomerno konvergenco. Zato takih majorant ni.",
+        "|f_n(x)|\\le M_n,\\quad \\sum f_n\\ \\text{ne konvergira enakomerno}\\quad\\Longrightarrow\\quad\\sum M_n=\\infty"
+      ]
+    ],
+    "given": "S_N(x)=\\sum_{n=0}^N x^n,\\qquad |x|\\le0{,}8",
+    "resultRow": 4
   },
   "leg": {
+    "intro": {
+      "meaning": "Pri potenčni metodi neznano funkcijo zapišeš kot vsoto potenc in iz enačbe izračunaš njihove koeficiente.",
+      "use": "Ko diferencialna enačba opisuje obliko profila, lahko iz njenih koeficientov izračunaš vrednosti kjerkoli na profilu. Pri Legendrovi enačbi se za primerno izbiro začetnih koeficientov vrsta celo zaključi in ostane polinom.",
+      "recognize": "V Legendrovi enačbi išči $(1-x^2)y''$, člen $-2xy'$ in faktor $n(n+1)$ ob $y$.",
+      "example": [
+        "Rob opišeš s polinomom $P_2(x)=(3x^2-1)/2$. Kje zamenja predznak? Poišči njegovi presečišči z osjo.",
+        "P_2(x)=0\\quad\\Rightarrow\\quad 3x^2=1\\quad\\Rightarrow\\quad x=\\pm\\frac1{\\sqrt3}\\approx\\pm0{,}577",
+        "Med označenima točkama je rob pod osjo, zunaj njiju pa nad njo."
+      ]
+    },
     "title": "Potenčna metoda in Legendrovi polinomi",
     "definition": "Legendrova enačba je linearna diferencialna enačba drugega reda. Pri nenegativnem celem $n$ ima polinomsko rešitev stopnje $n$.",
     "conditions": "V okolici nič je vodilni koeficient $1-x^2$ neničeln in normalizirani koeficienti so analitični. Potenčni razvoj okoli nič je zato upravičen.",
@@ -579,7 +815,7 @@
         "Razvoj v regularni točki",
         "Analitično rešitev predstavimo s potenčno vrsto. Tudi njena odvoda dobimo členoma znotraj konvergenčnega polmera.",
         "(1-x^2)y''-2xy'+n(n+1)y=0,\\qquad y(x)=\\sum_{k=0}^\\infty a_kx^k",
-        "Vodoravna črta označuje konstantni člen prikazane sode veje.",
+        "Poglej višino črte pri $x=0$, nato premikaj drsnik. Začetni člen je konstanta $-1/2$, zato se višina ne spreminja.",
         [
           [
             "Najprej preveri vodilni koeficient pri ničli. Po deljenju dobimo analitične koeficiente, zato izrek o regularni točki dovoljuje potenčni nastavek.",
@@ -595,7 +831,7 @@
         "Rekurzija koeficientov",
         "Ko zberemo člene ob $x^k$, drugi odvod prispeva $(k+2)(k+1)a_{k+2}$, preostanek pa $[n(n+1)-k(k+1)]a_k$. Njun seštevek je nič.",
         "a_{k+2}=\\frac{k(k+1)-n(n+1)}{(k+2)(k+1)}a_k=\\frac{(k-n)(k+n+1)}{(k+1)(k+2)}a_k",
-        "Posamezni potenčni prispevek spremeni obliko delne vsote.",
+        "Premakni se od $x=0$ proti 1. Krivulja celotnega polinoma leži za $1/2$ pod kvadratnim členom, kjer je ta viden. To je prispevek začetnega koeficienta.",
         [
           [
             "Razpri oklepaj pred drugim odvodom. Prispevke k potenci $x^k$ nato preberi iz vsakega od štirih členov.",
@@ -615,7 +851,7 @@
         "Zaključek polinomske veje",
         "Sodi in lihi koeficienti nastajajo ločeno. V veji enake parnosti kot $n$ faktor $k-n$ pri $k=n$ izgine, zato vsi nadaljnji členi te veje izginejo. Merilo polinoma določa normalizacija.",
         "a_{n+2}=a_{n+4}=\\cdots=0,\\qquad P_n(1)=1",
-        "Krivulja je primer zaključene sode veje, umerjene pri desnem robu.",
+        "Primerjaj $x=-1$, $0$ in $1$. Obe krajišči imata višino 1, na sredini je $-1/2$. Enaki višini na obeh koncih ustrezata sodi potenci.",
         [
           [
             "Korak rekurzije je dve. Iz $a_0$ dobimo sode, iz $a_1$ pa lihe koeficiente. Za polinom izberemo vejo z enako parnostjo kot $n$.",
@@ -656,9 +892,48 @@
         "Za standardni Legendrov polinom izberi polinomsko vejo in nastavi njeno vrednost pri 1 na ena.",
         "P_n(1)=1"
       ]
-    ]
+    ],
+    "goal": "Kako iz diferencialne enačbe izračunava $P_2(x)$?",
+    "story": [
+      [
+        "Najprej pustiva $n$ poljuben, da vidiva, kje se račun konča. V okolici ničle lahko enačbo deliva z $1-x^2$. Dobljeni koeficienti imajo tam potenčne razvoje, zato tudi rešitev iščeva kot vrsto potenc $x$.",
+        "(1-x^2)y''-2xy'+n(n+1)y=0,\\qquad y=\\sum_{k=0}^\\infty a_kx^k"
+      ],
+      [
+        "Primerjajva člene ob eni izbrani potenci $x^k$. Njihov koeficient krajše označiva z $[x^k]$. Dva odvoda znižata eksponent za 2. Zato prispevek $y''$ pri $x^k$ poiščeva pri prvotnem členu z indeksom $k+2$.",
+        "[x^k]y''=(k+2)(k+1)a_{k+2},\\quad [x^k]xy'=ka_k,\\quad [x^k]x^2y''=k(k-1)a_k"
+      ],
+      [
+        "V enačbi vsak člen pri $x^k$ zamenjajva z njegovim koeficientom. Ob $a_k$ lahko seštejeva $-k(k-1)-2k=-k(k+1)$. Ker seštevek vrst daje nič, mora biti nič tudi koeficient pri tej potenci.",
+        "(k+2)(k+1)a_{k+2}+[n(n+1)-k(k+1)]a_k=0"
+      ],
+      [
+        "Izolirava $a_{k+2}$ in razstaviva razliko v števcu. Ker se indeks poveča za dve, lahko sode koeficiente računava ločeno od lihih. Pri $k=n$ števec postane nič in veja iste parnosti se konča.",
+        "a_{k+2}=\\frac{(k-n)(k+n+1)}{(k+1)(k+2)}a_k,\\qquad a_{n+2}=0"
+      ],
+      [
+        "Za prikazani $n=2$ izbereva sodo vejo, zato nastaviva $a_1=0$. Pri $k=0$ dobiva kvadratni člen, pri $k=2$ že nič. Rekurzija nato ohrani vse višje koeficiente ničelne.",
+        "a_2=\\frac{(-2)3}{1\\cdot2}a_0=-3a_0,\\quad a_4=0,\\quad y(x)=a_0(1-3x^2)"
+      ],
+      [
+        "Velikost določiva s pogojem $P_2(1)=1$. To je pomen normalizacije tega polinoma. V prejšnji izraz vstaviva $x=1$ in rešiva enačbo za $a_0$.",
+        "a_0(1-3)=1,\\quad a_0=-\\frac12,\\quad P_2(x)=-\\frac12+\\frac32x^2"
+      ]
+    ],
+    "given": "(1-x^2)y''-2xy'+n(n+1)y=0,\\qquad n=2,\\quad P_2(1)=1",
+    "resultRow": 5
   },
   "bessel": {
+    "intro": {
+      "meaning": "Frobeniusova metoda zapiše rešitev kot vrsto, pri kateri je tudi prva potenca $x^r$ sprva neznana.",
+      "use": "Pri računanju nihanja krožne opne je razdalja od sredine lahko tudi nič. Na sredini mora biti odmik končen. Obnašanje Besselovih rešitev blizu ničle ti pove, katera je primerna za tak model.",
+      "recognize": "V Besselovi enačbi so značilni členi $x^2y''$, $xy'$ in $(x^2-\\nu^2)y$. Pri $x=0$ koeficient ob $y''$ izgine.",
+      "example": [
+        "Pri načinu nihanja krožne opne reda 5 mora biti odmik v središču končen. Ker je $Y_5$ pri ničli neomejena, njen koeficient postaviš na nič.",
+        "C_2=0\\quad\\Rightarrow\\quad y(x)=C_1J_5(x),\\qquad J_5(0)=0",
+        "Preostala rešitev se začne s potenco $x^5$. Središče opne zato pri tem načinu nihanja miruje."
+      ]
+    },
     "title": "Frobeniusova metoda in Besselova enačba",
     "definition": "Frobeniusov nastavek opisuje rešitev v bližini regularno singularne oziroma šibko singularne točke kot potenco $x^r$, pomnoženo z analitično funkcijo.",
     "conditions": "Pri enačbi $y''+Py'+Qy=0$ sta v regularno singularni točki nič funkciji $xP(x)$ in $x^2Q(x)$ analitično razširljivi v nič. Obravnavamo $x>0$ in realen red $\\nu\\geq0$.",
@@ -669,7 +944,7 @@
         "Frobeniusov nastavek",
         "Prosta začetna potenca dopusti tudi rešitev, ki nima običajnega Taylorjevega razvoja. Vodilno obnašanje določa prvi neničelni člen.",
         "y(x)=x^r\\sum_{k=0}^\\infty a_kx^k,\\quad a_0\\ne0,\\qquad y(x)\\sim a_0x^r\\quad(x\\to0^+)",
-        "Vodilna potenca prikazane regularne veje opiše njen začetek.",
+        "Pri $N=1$ sta prikazani krivulji enaki. Dodaj člen in primerjaj bližino ničle z desnim delom grafa. Blizu ničle ostane vpliv višjih potenc majhen.",
         [
           [
             "Po deljenju z začetno potenco ostane potenčna vrsta. Njena vsota je pri ničli zvezna, zato lahko vstavimo nič.",
@@ -685,7 +960,7 @@
         "Indicialna enačba",
         "V Besselovi enačbi $x^2y''+xy'+(x^2-\\nu^2)y=0$ člen $x^2y$ zviša potenco za dve. Pri najnižji potenci tako ostanejo prispevki obeh odvodov in člena $-\\nu^2y$.",
         "\\bigl[r(r-1)+r-\\nu^2\\bigr]a_0=0\\quad\\Longrightarrow\\quad r^2-\\nu^2=0",
-        "Primerjava zaporednih približkov pokaže vpliv nadaljnjih potenc za vodilnim členom.",
+        "Nastavi $N=1$. Primerjaš vodilno potenco $x^5$ s približkom, ki vsebuje še $x^7$. Najprej poišči razliko na desni, nato sledi obema krivuljama nazaj proti ničli.",
         [
           [
             "Najnižja potenca v nastavku je $a_0x^r$. Po odvajanju jo faktorja $x$ in $x^2$ vrneta na prvotno potenco.",
@@ -701,7 +976,7 @@
         "Neodvisni veji",
         "Indicialna korena sta $\\nu$ in $-\\nu$. Pri celem redu funkcija $J_{-\\nu}$ ne da nove neodvisne veje. Standardna druga rešitev $Y_\\nu$ je tedaj pri ničli singularna in vsebuje logaritemski člen.",
         "y(x)=C_1J_\\nu(x)+C_2Y_\\nu(x),\\qquad x>0",
-        "Graf prikazuje končno vejo $J_\\nu$; na območju s središčem jo izbere zahteva omejenosti.",
+        "Povečuj $N$. Primerjaj približek z referenčno krivuljo $J_5$ predvsem proti desnemu robu. Obe črti prikazujeta isto regularno vejo z različnim številom členov.",
         [
           [
             "Na poli je pri $y$ člen $x^2-25$. Primerjaj ga s standardno Besselovo obliko. Za red vzamemo nenegativen koren.",
@@ -744,9 +1019,52 @@
         "Za standardno Besselovo enačbo reda $\\nu$ na $x>0$ uporabi par neodvisnih rešitev. Konstanti določijo dodatni pogoji.",
         "y=C_1J_\\nu(x)+C_2Y_\\nu(x)"
       ]
-    ]
+    ],
+    "goal": "Kako pri Besselovi enačbi reda 5 ugotoviva, s katero potenco se začne omejena rešitev?",
+    "story": [
+      [
+        "Deliva z $x^2$. Koeficienta pri $y'$ in $y$ sta zdaj $P=1/x$ in $Q=1-25/x^2$. Pri ničli preveriva $xP$ in $x^2Q$. Ker se oba izraza zapišeta kot polinoma, je ničla regularna singularna točka.",
+        "P=\\frac1x,\\qquad Q=1-\\frac{25}{x^2},\\qquad xP=1,\\quad x^2Q=x^2-25"
+      ],
+      [
+        "Pri taki točki uporabiva Frobeniusov nastavek. To je potenčna vrsta, pred katero dodava $x^r$. Prvi koeficient naj bo neničeln, da bo $r$ res začetna potenca.",
+        "y=x^r(a_0+a_1x+a_2x^2+\\cdots)=\\sum_{k=0}^\\infty a_k x^{k+r},\\qquad a_0\\ne0"
+      ],
+      [
+        "Poiščiva najnižjo potenco $x^r$. Pri odvajanju se eksponent zniža, faktorja $x$ in $x^2$ ga povrneta. Člen $x^2y$ se začne šele z $x^{r+2}$, zato v najnižji potenci ne prispeva.",
+        "x^2(a_0x^r)''+x(a_0x^r)'-25a_0x^r=[r(r-1)+r-25]a_0x^r"
+      ],
+      [
+        "Koeficient pri $x^r$ mora izginiti. Ker je $a_0\\ne0$, lahko deliva z njim. Ta pogoj se imenuje indicialna enačba in določi možni začetni potenci.",
+        "r^2-25=0,\\qquad (r-5)(r+5)=0,\\qquad r=5\\ \\text{ali}\\ r=-5"
+      ],
+      [
+        "Za regularno vejo vzemiva $r=5$. Pri višji potenci $x^{k+5}$ zdaj prispeva tudi $x^2y$, in sicer koeficient z indeksom $k-2$. Pri $k=1$ ta člen še manjka, zato je $a_1=0$.",
+        "[(k+5)^2-25]a_k+a_{k-2}=0\\quad(k\\ge2),\\qquad a_k=-\\frac{a_{k-2}}{k(k+10)}"
+      ],
+      [
+        "Izračunajva prvi popravek pri $k=2$. Za standardno funkcijo $J_5$ je prvi koeficient dogovorjen vnaprej. Če $x^5$ izpostaviva, vidiva, da je popravek glede na prvi člen reda $x^2$ in blizu ničle izgine.",
+        "a_0=\\frac1{2^5\\,5!},\\quad a_2=-\\frac{a_0}{24},\\qquad J_5(x)=a_0x^5\\left(1-\\frac{x^2}{24}+\\cdots\\right)"
+      ],
+      [
+        "Enačba je drugega reda. Pri celoštevilskem redu velja $J_{-5}=-J_5$, zato kot drugo neodvisno rešitev vzameva $Y_5$. Ta zraste po velikosti kot $x^{-5}$ pri ničli. Če je zahtevana omejenost, mora biti njen koeficient nič.",
+        "y(x)=C_1J_5(x)+C_2Y_5(x)\\quad(x>0),\\qquad y\\ \\text{omejena pri }0\\ \\Longrightarrow\\ C_2=0"
+      ]
+    ],
+    "given": "x^2y''+xy'+(x^2-25)y=0,\\qquad x>0",
+    "resultRow": 6
   },
   "ortho": {
+    "intro": {
+      "meaning": "Skalarni produkt funkcij dobiš tako, da ju pomnožiš in produkt z utežjo integriraš. Če dobiš 0, sta ortogonalni.",
+      "use": "Če meritev sestavlja več znanih oblik, lahko z ortogonalnostjo določiš prispevek ene, čeprav ne poznaš velikosti druge. Pri integriranju z ustrezno funkcijo se neželeni prispevek izniči.",
+      "recognize": "Vidiš zapis $\\langle f,g\\rangle$ ali integral produkta $f(x)g(x)$ z utežjo, na primer na intervalu $[-1,1]$.",
+      "example": [
+        "Izmerjeni profil je $f(x)=3+2P_2(x)$ na intervalu od $-1$ do 1. Za povprečno višino deliš integral z dolžino intervala, ki je 2.",
+        "\\frac12\\int_{-1}^1(3+2P_2(x))\\,dx=\\frac12(6+0)=3",
+        "Kar krivulja nad višino 3 pridobi, pod njo izgubi. Zato je povprečna višina točno 3."
+      ]
+    },
     "title": "Uteženi skalarni produkt in ortogonalnost",
     "definition": "Skalarni produkt dveh realnih funkcij je integral njunega produkta z utežjo. Funkciji sta ortogonalni, kadar je ta skalarni produkt nič.",
     "conditions": "Za zvezni realni funkciji na zaprtem intervalu in zvezno strogo pozitivno utež dobimo skalarni produkt. Standardna ortogonalnost Legendrovih polinomov velja na $[-1,1]$ z utežjo $w=1$.",
@@ -757,7 +1075,7 @@
         "Lokalno ujemanje",
         "Produkt vrednosti v isti točki je pozitiven pri enakih predznakih in negativen pri različnih. Pozitivna utež določa velikost prispevka.",
         "\\langle f,g\\rangle_w=\\int_a^b f(x)g(x)w(x)\\,dx",
-        "Prikazani krivulji sta faktorja, katerih lokalno ujemanje meri produkt.",
+        "Nastavi $b=0$. Premica $P_0$ ima višino 1, parabola $P_2$ višino $-1/2$. Produkt v tej točki je negativen. Pri $b=1$ preveri, da je pozitiven.",
         [
           [
             "Primerjamo funkciji na istem mestu. Pomnožimo njuni vrednosti in rezultat utežimo glede na pomen te točke.",
@@ -773,7 +1091,7 @@
         "Predznačeni prispevki",
         "Do spremenljive desne meje $z$ skalarni produkt nastaja kot predznačena ploščina. Osnovni izrek integralnega računa poveže njeno spreminjanje z vrednostjo produkta.",
         "I(z)=\\int_a^z f(x)g(x)w(x)\\,dx,\\qquad I'(z)=f(z)g(z)w(z)",
-        "Osenčeni deli nad osjo povečujejo integral, deli pod njo ga zmanjšujejo.",
+        "Vleci zgornjo mejo z leve na desno. Prispevki blizu obeh krajišč so nad osjo, osrednji del je pod njo. Pri $b=1$ zajameš vse tri dele z njihovimi predznaki.",
         [
           [
             "Razširi zgornjo mejo za $h$. Razlika integralov meri prispevek kratkega dodanega intervala.",
@@ -789,7 +1107,7 @@
         "Ortogonalnost Legendrovih polinomov",
         "Legendrovi enačbi za $P_n$ in $P_m$ zapišemo v obliki z odvodom produkta, ju navzkrižno pomnožimo ter odštejemo. Po integriranju robni člen na obeh krajiščih izgine, ker vsebuje faktor $1-x^2$.",
         "[m(m+1)-n(n+1)]\\int_{-1}^1 P_mP_n\\,dx=\\left[(1-x^2)(P_n'P_m-P_m'P_n)\\right]_{-1}^1=0",
-        "Pri različnih stopnjah je faktor pred integralom neničeln, zato se tekoči integral na desnem robu vrne na nič.",
+        "Sledi točki do $b=1$. Višina pomeni že sešteto ploščino in na koncu doseže 0. To je skalarni produkt na celotnem intervalu.",
         [
           [
             "Legendrovo enačbo zapiši z odvodom produkta. Tako bo po integriranju ostala samo robna vrednost.",
@@ -832,7 +1150,7 @@
       "Kako preveriš, ali se dve obliki med seboj izničita?",
       "Na vsakem mestu pomnoži višini obeh profilov. Kjer imata isti predznak, prištevaš, pri nasprotnem odštevaš. Če se prispevki z izbrano utežjo izravnajo, je skalarni produkt nič."
     ],
-    "calculation": "Pri $f(x)=1$, $g(x)=x$ in uteži 1 na $[-1,1]$ dobiš $\\int_{-1}^1x\\,dx=-1/2+1/2=0$. Levi in desni del se natančno izničita.",
+    "calculation": "Pri $P_0(x)=1$, $P_2(x)=(3x^2-1)/2$ in uteži 1 dobiva $\\int_{-1}^1 P_0P_2\\,dx=[(x^3-x)/2]_{-1}^1=0$. Obe krajišči dasta nič.",
     "pattern": "\\langle f,g\\rangle_w=\\int_a^b f(x)g(x)w(x)\\,dx",
     "recognition": "Poišči obe funkciji, utež in meji. Pomnoži tri vrednosti pri istem $x$ in integriraj. Rezultat nič pomeni ortogonalnost.",
     "computeRules": [
@@ -844,9 +1162,52 @@
         "Za dolžino funkcijo pomnoži samo s seboj, upoštevaj utež in na koncu vzemi koren.",
         "\\|f\\|_w=\\sqrt{\\int_a^b f(x)^2w(x)\\,dx}"
       ]
-    ]
+    ],
+    "goal": "Kako pokaževa, da je skalarni produkt dveh Legendrovih polinomov različnih stopenj nič?",
+    "story": [
+      [
+        "Začniva s konkretnim parom. Vrednosti obeh funkcij pomnoživa pri istem $x$ in nato integrirava. Faktor $w(x)$ je utež, ki določa, koliko prispeva produkt na tem mestu. Tukaj povsod vzameva utež 1.",
+        "\\langle f,g\\rangle_w=\\int_a^b f(x)g(x)w(x)\\,dx,\\qquad P_0(x)=1,\\quad P_2(x)=\\frac{3x^2-1}{2}"
+      ],
+      [
+        "Integrirajva najprej do poljubne meje $b$. Ker je prvi faktor enak 1, ostane pod integralom samo $P_2$. Njegova primitivna funkcija ima pri spodnji meji $-1$ vrednost nič.",
+        "I(b)=\\int_{-1}^b P_0(x)P_2(x)\\,dx=\\left[\\frac{x^3-x}{2}\\right]_{-1}^{b}=\\frac{b^3-b}{2}"
+      ],
+      [
+        "Postaviva $b=1$, da zajameva celoten interval. Pozitivni in negativni prispevki so se izničili. To je pri tem paru pomen besede ortogonalnost.",
+        "I'(b)=P_0(b)P_2(b),\\qquad \\langle P_0,P_2\\rangle=I(1)=\\frac{1-1}{2}=0"
+      ],
+      [
+        "Za splošni dokaz prepiševa Legendrovo enačbo v obliko odvoda produkta. Odvod faktorja $1-x^2$ je $-2x$, zato se prva dva člena enačbe točno sestavita.",
+        "[(1-x^2)P_n']'=(1-x^2)P_n''-2xP_n'=-n(n+1)P_n"
+      ],
+      [
+        "Enačbo za $n$ pomnoživa s $P_m$, drugo s $P_n$. Tako se v obeh pojavi isti produkt $P_mP_n$. Odštejeva enačbi. Ko na levi razvijeva odvod produkta, se mešana člena s $P_n'P_m'$ izničita.",
+        "[(1-x^2)(P_n'P_m-P_m'P_n)]'=[m(m+1)-n(n+1)]P_mP_n"
+      ],
+      [
+        "Integrirava od $-1$ do 1. Vrednosti polinomov in njihovih odvodov na obeh robovih so končne, faktor $1-x^2$ pa je na obeh robovih nič. Tako ostane enakost z ničelno desno stranjo.",
+        "[m(m+1)-n(n+1)]\\int_{-1}^1P_mP_n\\,dx=[(1-x^2)(P_n'P_m-P_m'P_n)]_{-1}^1=0"
+      ],
+      [
+        "Pri različnih nenegativnih indeksih je razlika v oglatem oklepaju neničelna. Z njo lahko deliva in dobiva ortogonalnost na celotnem intervalu.",
+        "m\\ne n\\quad\\Longrightarrow\\quad \\int_{-1}^1P_m(x)P_n(x)\\,dx=0"
+      ]
+    ],
+    "given": "P_0(x)=1,\\qquad P_2(x)=\\frac{3x^2-1}{2},\\qquad -1\\le x\\le 1,\\quad w(x)=1",
+    "resultRow": 6
   },
   "pde": {
+    "intro": {
+      "meaning": "Pri parcialnem odvodu spreminjaš eno spremenljivko, drugo pa držiš pri miru.",
+      "use": "Če enačba za površino vsebuje samo odvode po $x$, lahko višino pri izbranem $y$ določiš iz enega prereza. Začetna višina in naklon povesta, kateri prerez pripada tej vrednosti $y$.",
+      "recognize": "Funkcija je zapisana kot $u(x,y)$. Oznaka $u_{xx}$ pove, da dvakrat odvajaš po $x$.",
+      "example": [
+        "Na površini $u_{xx}=u$ poznaš višino $u(0,y)=y$ in naklon $u_x(0,y)=0$. Za višino v točki $(1,2)$ poglej prerez pri $y=2$.",
+        "u(x,2)=2\\cosh x\\quad\\Rightarrow\\quad u(1,2)=2\\cosh(1)\\approx3{,}09",
+        "Na tem prerezu se višina od $x=0$ do $x=1$ poveča z 2 na približno $3{,}09$."
+      ]
+    },
     "title": "Parcialni odvodi in družina prerezov",
     "definition": "Parcialna diferencialna enačba povezuje funkcijo več spremenljivk z njenimi parcialnimi odvodi. Če nastopajo samo odvodi po eni spremenljivki, vsaka fiksna vrednost druge določi svojo navadno diferencialno enačbo.",
     "conditions": "Pri zgledu iz predavanja velja $u_{xx}=u$. Za vsak fiksen $y$ naj bo prerez dvakrat odvedljiv po $x$.",
@@ -857,7 +1218,7 @@
         "Enačba pri fiksnem parametru",
         "V prerezu pri $y=\\eta$ so eksponentne rešitve določene s karakteristično enačbo. Različna korena dajeta dva neodvisna načina spreminjanja v smeri $x$.",
         "U_\\eta(x)=u(x,\\eta),\\quad U_\\eta^{\\prime\\prime}=U_\\eta,\\quad r^2-1=0",
-        "Vsaka narisana krivulja je en prerez istega polja.",
+        "Nastavi $y=2$. Na vodoravni osi beri $x$, na navpični višino prereza $u(x,2)$. Pri $x=0$ se začne na višini 2 z vodoravno tangento.",
         [
           [
             "Izberi en prerez $y=\\eta$. Ker odvajamo le po $x$, se parcialna enačba vzdolž prereza spremeni v navadno enačbo.",
@@ -873,7 +1234,7 @@
         "Funkciji začetnih podatkov",
         "Koeficienta dveh rešitev sta konstantna vzdolž posameznega prereza, med prerezi pa se lahko spreminjata. Višina in naklon na črti $x=0$ določita njuno vsoto in razliko.",
         "u=A(y)e^x+B(y)e^{-x},\\quad u(0,y)=A+B,\\quad u_x(0,y)=A-B",
-        "Različni prerezi ponazarjajo, da se začetna višina lahko spreminja z $y$.",
+        "Primerjaj prereza pri $y=1$ in $y=-1$. Pri istem $x$ imata nasprotni višini. Premakni izbrani $y$ na 0 in opazuj, kako ves izbrani prerez leže na os.",
         [
           [
             "Za vsak prerez dobimo dve konstanti. Ker sme drug prerez imeti drugo rešitev, sta konstanti lahko funkciji $y$.",
@@ -889,7 +1250,7 @@
         "Od začetnih podatkov do polja",
         "Če poznaš višino $g(y)$ in naklon $h(y)$ pri $x=0$, ju vstavi v obe enačbi. Seštevanje da $2A=g+h$, odštevanje pa $2B=g-h$.",
         "u(x,y)=\\tfrac12(g+h)e^x+\\tfrac12(g-h)e^{-x}",
-        "Graf drugega odvoda pokaže povezanost višine in ukrivljenosti istega prereza.",
+        "Nastavi $y=1$ in poglej $x=0$. Prvi odvod je tam 0, drugi 1. Zatem primerjaj obliko $u_{xx}$ s prerezom iz prvega pogleda. Enaki sta v vsaki točki.",
         [
           [
             "Zapiši znano višino in naklon. Enačbi seštej, da odpade $B$, in odštej, da odpade $A$.",
@@ -930,6 +1291,43 @@
         "Pri integriranju po $x$ se lahko konstanta spreminja med prerezi.",
         "\\int u_x(x,y)\\,dx=u(x,y)+C(y)"
       ]
-    ]
+    ],
+    "goal": "Kako iz začetne višine in naklona dobiva rešitev enačbe $u_{xx}=u$?",
+    "story": [
+      [
+        "Oznaka $u_{xx}$ pomeni, da dvakrat odvajava po $x$. Izberiva eno vrednost $y=\\eta$ in jo med računom pustiva pri miru. Nato rešujeva enačbo za funkcijo ene same spremenljivke, torej za en prerez.",
+        "U_\\eta(x)=u(x,\\eta),\\qquad U_\\eta''(x)=U_\\eta(x)"
+      ],
+      [
+        "Eksponent je primeren poskus, ker ohrani obliko po obeh odvodih. Po vstavitvi deliva z neničelnim $e^{rx}$ in dobiva dve neodvisni rešitvi.",
+        "U_\\eta=e^{rx},\\qquad r^2e^{rx}=e^{rx},\\qquad r^2=1,\\qquad r=1\\ \\text{ali}\\ r=-1"
+      ],
+      [
+        "Vsak prerez je kombinacija teh dveh rešitev. Njuna koeficienta sta stalna po $x$, vendar ju lahko za vsak $y$ izbereva drugače. Zato ju zapiševa kot funkciji $A(y)$ in $B(y)$.",
+        "u(x,y)=A(y)e^x+B(y)e^{-x},\\qquad u_x(x,y)=A(y)e^x-B(y)e^{-x}"
+      ],
+      [
+        "Na začetni premici $x=0$ poznava višino $g(y)$ in naklon $h(y)$. V obe prejšnji enačbi vstaviva $x=0$. Ker je $e^0=1$, ena poda vsoto koeficientov, druga njuno razliko.",
+        "A+B=g,\\qquad A-B=h"
+      ],
+      [
+        "Enačbi seštejeva, da izgine $B$. Nato drugo odštejeva od prve, da izgine $A$. Z deljenjem z 2 dobiva obe iskani funkciji.",
+        "2A= g+h,\\qquad 2B=g-h,\\qquad A(y)=\\frac{g(y)+h(y)}2,\\quad B(y)=\\frac{g(y)-h(y)}2"
+      ],
+      [
+        "Vstaviva oba koeficienta v rešitev. Tako dobiva višino pri poljubni izbiri $x$ in $y$.",
+        "u(x,y)=\\frac{g(y)+h(y)}2e^x+\\frac{g(y)-h(y)}2e^{-x}"
+      ],
+      [
+        "Vzemiva še začetno višino $g(y)=y$ in začetni naklon $h(y)=0$. Tedaj sta oba koeficienta enaka $y/2$.",
+        "u(x,y)=\\frac y2e^x+\\frac y2e^{-x}=y\\cosh x"
+      ],
+      [
+        "Preveriva prav ta primer. Ob odvajanju po $x$ je $y$ konstanten, zato po dveh odvodih dobiva nazaj začetni prerez. Tudi višina in naklon na premici $x=0$ se ujemata s podatkoma.",
+        "u_x=y\\sinh x,\\quad u_{xx}=y\\cosh x=u,\\quad u(0,y)=y,\\quad u_x(0,y)=0"
+      ]
+    ],
+    "given": "u_{xx}=u,\\qquad u(0,y)=g(y),\\qquad u_x(0,y)=h(y)",
+    "resultRow": 5
   }
 }

@@ -19,63 +19,55 @@
         ]
       ],
       "worked": [
-        [
-          "Prepoznaj odvod potence",
-          "Faktor $n$ nastane pri odvajanju $x^n$. Izhodišče naj bo geometrijska vrsta, katere vsoto že znamo izračunati.",
-          "G(x)=\\sum_{n=0}^\\infty x^n=\\frac1{1-x},\\qquad (x^n)'=nx^{n-1},\\quad |x|<1"
-        ],
-        [
-          "Odštej premaknjeno delno vsoto",
-          "Če želiš izpeljati izhodiščno formulo, vzemi $S_N=1+x+\\cdots+x^N$. Po množenju z $x$ se vmesne potence odštejejo.",
-          "S_N-xS_N=(1+x+\\cdots+x^N)-(x+x^2+\\cdots+x^{N+1})=1-x^{N+1}",
-          {
-            "detail": "Od kod formula za geometrijsko vsoto?"
-          }
-        ],
-        [
-          "Seštej končno geometrijsko vrsto",
-          "Začni s končno geometrijsko vsoto. Ko odšteješ njen premik za eno potenco, ostaneta prvi in zadnji člen.",
-          "(1-x)S_N=1-x^{N+1},\\qquad S_N=\\frac{1-x^{N+1}}{1-x}",
-          {
-            "detail": "Od kod formula za geometrijsko vsoto?"
-          }
-        ],
-        [
-          "Pošlji zadnjo potenco v nič",
-          "Za $|x|<1$ množenje z $|x|$ pri vsakem koraku zmanjša velikost potence. Vstavi njeno limito v delno vsoto.",
-          "\\lim_{N\\to\\infty}|x|^{N+1}=0,\\qquad G(x)=\\lim_{N\\to\\infty}S_N=\\frac{1-0}{1-x}",
-          {
-            "detail": "Od kod formula za geometrijsko vsoto?"
-          }
-        ],
-        [
-          "Odvajaj vsoto",
-          "Znotraj polmera smemo odvajati členoma. Tako v koeficientu dobimo iskani faktor $n$.",
-          "G'(x)=\\sum_{n=1}^{\\infty}nx^{n-1}=-(1-x)^{-2}(-1)=(1-x)^{-2}",
-          {
-            "condition": true
-          }
-        ],
-        [
-          "Poravnaj eksponent",
-          "Odvod je prinesel iskani faktor $n$, vendar je eksponent zmanjšal za ena. Dopolni vsak člen z enim faktorjem $x$ in enako pomnoži desno stran.",
-          "\\sum_{n=1}^{\\infty}nx^n=xG'(x)=\\frac{x}{(1-x)^2}",
-          {
-            "flow": [
-              "$x^n$",
-              "Odvod da $nx^{n-1}$.",
-              "Množenje z $x$ da $nx^n$."
+        {
+          "title": "Od kod pride geometrijska vsota?",
+          "lines": [
+            [
+              "Faktor $n$ lahko dobiva z odvajanjem $x^n$. Zato začniva z geometrijsko vrsto.",
+              "G(x)=\\sum_{n=0}^\\infty x^n=\\frac1{1-x},\\qquad (x^n)'=nx^{n-1},\\quad |x|<1"
+            ],
+            [
+              "Končno vsoto pomnoživa z $x$ in rezultat odštejeva od prvotne vsote.",
+              "S_N-xS_N=(1+x+\\cdots+x^N)-(x+x^2+\\cdots+x^{N+1})=1-x^{N+1}"
+            ],
+            [
+              "Vmesne potence se pokrajšajo. Za $S_N$ deliva z $1-x$.",
+              "(1-x)S_N=1-x^{N+1},\\qquad S_N=\\frac{1-x^{N+1}}{1-x}"
+            ],
+            [
+              "Pri $|x|<1$ zadnja potenca gre proti nič. Tako dobiva neskončno geometrijsko vsoto.",
+              "\\lim_{N\\to\\infty}|x|^{N+1}=0,\\qquad G(x)=\\lim_{N\\to\\infty}S_N=\\frac{1-0}{1-x}"
             ]
-          }
-        ],
-        [
-          "Določi, kje velja vsota",
-          "Če je $|x|\\ge1$, je absolutna vrednost člena vsaj $n$. Členi se zato ne približujejo ničli.",
-          "|nx^n|\\ge n\\quad (|x|\\ge1)",
-          {
-            "condition": true
-          }
-        ]
+          ]
+        },
+        {
+          "title": "Kako iz potence dobiva faktor $n$?",
+          "lines": [
+            [
+              "Pri odvajanju $x^2$ dobiva $2x$, pri $x^3$ pa $3x^2$. Enako velja za splošni člen.",
+              "(1+x+x^2+x^3+\\cdots)'=1+2x+3x^2+\\cdots"
+            ],
+            [
+              "Znotraj polmera smeva odvajati členoma. Odvajava tudi ulomek na desni.",
+              "G'(x)=\\sum_{n=1}^{\\infty}nx^{n-1}=-(1-x)^{-2}(-1)=(1-x)^{-2}"
+            ],
+            [
+              "Potenca je zdaj $x^{n-1}$. Da dobiva $x^n$, obe strani pomnoživa z $x$.",
+              "\\sum_{n=1}^{\\infty}nx^n=xG'(x)=\\frac{x}{(1-x)^2}"
+            ]
+          ],
+          "condition": true
+        },
+        {
+          "title": "Kaj se zgodi na krajiščih?",
+          "lines": [
+            [
+              "Pri $|x|\\ge1$ členi po velikosti dosežejo vsaj $n$. Zato zunaj odprtega intervala vrsta divergira.",
+              "|nx^n|\\ge n\\quad (|x|\\ge1)"
+            ]
+          ],
+          "condition": true
+        }
       ],
       "quiz": [
         "Kolikšna je vsota za $|x|<1$?",
@@ -103,62 +95,70 @@
         ]
       ],
       "worked": [
-        [
-          "Izberi potenčno vrsto",
-          "Vodilni koeficient je 1, preostala koeficienta sta konstantna, zato je $x=0$ regularna točka. Brez začetnih pogojev ostaneta $a_0$ in $a_1$ prosta.",
-          "y=\\sum_{k=0}^\\infty a_kx^k,\\quad a_0=y(0),\\quad a_1=y^{\\prime}(0)",
-          {
-            "condition": true
-          }
-        ],
-        [
-          "Odvajaj prvič in drugič",
-          "Drugi odvod zniža vsako potenco za dve. Zato se zapis drugega odvoda začne pri $j=2$.",
-          "y'=\\sum_{j=1}^\\infty j a_jx^{j-1},\\qquad y''=\\sum_{j=2}^\\infty j(j-1)a_jx^{j-2}"
-        ],
-        [
-          "Izenači potence po odvajanju",
-          "V $y$ že nastopa $x^k$. Da bomo lahko sešteli koeficienta pri isti potenci v $y$ in $y^{\\prime\\prime}$, tudi v drugi vrsti poimenujemo eksponent $k$.",
-          "y''=\\sum_{j=2}^\\infty j(j-1)a_jx^{j-2}=\\sum_{k=0}^\\infty(k+2)(k+1)a_{k+2}x^k",
-          {
-            "flow": [
-              "$x^{j-2}=x^k$",
-              "$j=k+2$",
-              "Ob $x^k$ zato stoji $(k+2)(k+1)a_{k+2}$."
+        {
+          "title": "Kako zapiševa $y$ in njegova odvoda?",
+          "lines": [
+            [
+              "Pri ničli je enačba regularna. Zapiševa potenčno vrsto in pustiva $a_0,a_1$ prosta.",
+              "y=\\sum_{k=0}^\\infty a_kx^k,\\quad a_0=y(0),\\quad a_1=y^{\\prime}(0)"
+            ],
+            [
+              "Odvajava dvakrat. Konstantni in linearni člen pri drugem odvajanju izgineta.",
+              "y'=\\sum_{j=1}^\\infty j a_jx^{j-1},\\qquad y''=\\sum_{j=2}^\\infty j(j-1)a_jx^{j-2}"
             ]
-          }
-        ],
-        [
-          "Vstavi obe vrsti",
-          "Po zamenjavi $k=j-2$ imata $y''$ in $y$ povsod isto potenco $x^k$. Koeficienta pri isti potenci lahko sešteješ.",
-          "\\sum_{k=0}^\\infty[(k+2)(k+1)a_{k+2}+a_k]x^k=0"
-        ],
-        [
-          "Izpelji rekurzijo",
-          "Ker je enačba izpolnjena v okolici ničle, mora biti vsak koeficient enak nič. Pri $k\\ge0$ je $(k+2)(k+1)>0$, zato smemo deliti.",
-          "(k+2)(k+1)a_{k+2}=-a_k,\\qquad a_{k+2}=\\frac{-a_k}{(k+2)(k+1)}",
-          {
-            "condition": true
-          }
-        ],
-        [
-          "Izračunaj sode koeficiente",
-          "Vstavi $k=0$, nato $k=2$. Z vsakim korakom dobiš dva nova faktorja v imenovalcu.",
-          "a_2=-a_0/2!,\\quad a_4=-a_2/(4\\cdot3)=a_0/4!,\\quad a_{2m}=(-1)^m a_0/(2m)!"
-        ],
-        [
-          "Izračunaj lihe koeficiente",
-          "Enako začni pri $a_1$. Tokrat vstavi $k=1$, nato $k=3$.",
-          "a_3=-a_1/3!,\\quad a_5=-a_3/(5\\cdot4)=a_1/5!,\\quad a_{2m+1}=(-1)^m a_1/(2m+1)!"
-        ],
-        [
-          "Prepoznaj obe vsoti",
-          "Soda vrsta je razvoj kosinusa, liha razvoj sinusa. Obe Taylorjevi vrsti konvergirata za vsak realni $x$. Prosta koeficienta preimenuj v $A$ in $B$.",
-          "y=a_0(1-x^2/2!+x^4/4!-\\cdots)+a_1(x-x^3/3!+x^5/5!-\\cdots)=A\\cos x+B\\sin x",
-          {
-            "condition": true
-          }
-        ]
+          ],
+          "condition": true
+        },
+        {
+          "title": "Zakaj premakneva indeks za dve mesti?",
+          "lines": [
+            [
+              "Izpiševa prve člene. Pri isti potenci sta indeksa v $y''$ in $y$ za dve mesti narazen.",
+              "y''+y=(2a_2+a_0)+(6a_3+a_1)x+(12a_4+a_2)x^2+\\cdots"
+            ],
+            [
+              "Da bo tudi v $y''$ potenca $x^k$, postaviva $j=k+2$.",
+              "y''=\\sum_{j=2}^\\infty j(j-1)a_jx^{j-2}=\\sum_{k=0}^\\infty(k+2)(k+1)a_{k+2}x^k"
+            ],
+            [
+              "V enačbi imata oba člena zdaj $x^k$. Zato lahko zbereva njuna koeficienta.",
+              "\\sum_{k=0}^\\infty[(k+2)(k+1)a_{k+2}+a_k]x^k=0"
+            ]
+          ]
+        },
+        {
+          "title": "Kaj mora veljati pri vsaki potenci?",
+          "lines": [
+            [
+              "Pri vsaki potenci mora biti koeficient nič. Iz tega izraziva $a_{k+2}$.",
+              "(k+2)(k+1)a_{k+2}=-a_k,\\qquad a_{k+2}=\\frac{-a_k}{(k+2)(k+1)}"
+            ]
+          ],
+          "condition": true
+        },
+        {
+          "title": "Soda in liha veja",
+          "lines": [
+            [
+              "Za sode člene začniva z $a_0$ in vstaviva $k=0,2,\\ldots$.",
+              "a_2=-a_0/2!,\\quad a_4=-a_2/(4\\cdot3)=a_0/4!,\\quad a_{2m}=(-1)^m a_0/(2m)!"
+            ],
+            [
+              "Za lihe začniva z $a_1$ in vstaviva $k=1,3,\\ldots$.",
+              "a_3=-a_1/3!,\\quad a_5=-a_3/(5\\cdot4)=a_1/5!,\\quad a_{2m+1}=(-1)^m a_1/(2m+1)!"
+            ]
+          ]
+        },
+        {
+          "title": "Prepoznava funkcij",
+          "lines": [
+            [
+              "Soda vrsta je kosinus, liha sinus. Obe konvergirata za vsak realni $x$.",
+              "y=a_0(1-x^2/2!+x^4/4!-\\cdots)+a_1(x-x^3/3!+x^5/5!-\\cdots)=A\\cos x+B\\sin x"
+            ]
+          ],
+          "condition": true
+        }
       ],
       "quiz": [
         "Katera je splošna rešitev?",

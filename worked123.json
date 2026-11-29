@@ -423,843 +423,857 @@
   },
   "exercises": {
     "area": [
-      [
-        "Označi integrand",
-        "Meji sta stalni. Poišči odvod višine po parametru, saj iščeš spremembo celotne ploščine ob spremembi a.",
-        "f(x,a)=1+ax^2,\\qquad F'(a)=\\frac{d}{da}\\int_0^2 f(x,a)\\,dx"
-      ],
-      [
-        "Odvajaj po a",
-        "Pri odvajanju po a je x stalnica. Odvod konstante je nič in odvod a je ena.",
-        "\\partial_a(1+ax^2)=\\partial_a1+x^2\\partial_a a=0+x^2\\cdot1=x^2"
-      ],
-      [
-        "Prenesi odvod pod integral",
-        "Vstavi v pravilo za stalni meji. Uporabiš ga lahko, ker sta polinom in dobljeni odvod zvezna na vsakem obravnavanem končnem pravokotniku.",
-        "F'(a)=\\int_0^2\\partial_a f(x,a)\\,dx=\\int_0^2x^2\\,dx"
-      ],
-      [
-        "Integriraj potenco",
-        "Poišči primitivno funkcijo po x. Vse njene različice se razlikujejo za konstanto K.",
-        "\\int x^2\\,dx=\\frac{x^{2+1}}{2+1}+K=\\frac{x^3}{3}+K"
-      ],
-      [
-        "Odštej vrednosti na mejah",
-        "V isto primitivno funkcijo vstavi obe meji. Konstanta K se odšteje sama od sebe.",
-        "F'(a)=\\left(\\frac{2^3}3+K\\right)-\\left(\\frac{0^3}3+K\\right)=\\frac83"
-      ],
-      [
-        "Integriraj po a",
-        "Zdaj iz odvoda obnovi F. Integriraš po a, zato dobiš novo konstanto C.",
-        "F(a)=\\int \\frac83\\,da=\\frac83a+C"
-      ],
-      [
-        "Izračunaj začetno ploščino",
-        "Za določitev C izberi a=0. V prvotnem integralu je takrat višina povsod 1.",
-        "F(0)=\\int_0^2(1+0\\cdot x^2)\\,dx=[x]_0^2=2"
-      ],
-      [
-        "Določi konstanto",
-        "V splošno rešitev vstavi a=0 in dobljeno ploščino. Enačba določi C.",
-        "2=F(0)=\\frac83\\cdot0+C\\quad\\Longrightarrow\\quad C=2",
-        {
-          "flow": [
-            "$a=0$",
-            "vstavi v $F(a)$",
-            "izenači s $F(0)$"
+      {
+        "title": "Kaj se spremeni, ko spremeniva $a$?",
+        "lines": [
+          [
+            "Spreminjava $a$. Meji ostaneta $0$ in $2$.",
+            "F(a)=\\int_0^2(1+ax^2)\\,dx"
+          ],
+          [
+            "Odvisnost od $a$ je samo v višini $1+ax^2$.",
+            "f(x,a)=1+ax^2,\\qquad F'(a)=\\frac{d}{da}\\int_0^2 f(x,a)\\,dx"
+          ],
+          [
+            "Pri odvajanju po $a$ je $x^2$ konstanta.",
+            "\\partial_a(1+ax^2)=\\partial_a1+x^2\\partial_a a=0+x^2\\cdot1=x^2"
+          ],
+          [
+            "Polinom in njegov odvod sta zvezna. Pri stalnih mejah lahko odvajava pod integralom.",
+            "F'(a)=\\int_0^2\\partial_a f(x,a)\\,dx=\\int_0^2x^2\\,dx"
           ]
-        }
-      ],
-      [
-        "Zapiši rezultat",
-        "Vstavi določeno konstanto in zapiši funkcijo skupaj z njenim odvodom.",
-        "F(a)=2+\\frac83a,\\qquad F'(a)=\\frac83"
-      ]
+        ]
+      },
+      {
+        "title": "Koliko znaša odvod ploščine?",
+        "lines": [
+          [
+            "Integrirava $x^2$ po $x$.",
+            "\\int x^2\\,dx=\\frac{x^{2+1}}{2+1}+K=\\frac{x^3}{3}+K"
+          ],
+          [
+            "Vstaviva najprej $2$, nato $0$, in vrednosti odštejeva.",
+            "F'(a)=\\left(\\frac{2^3}3+K\\right)-\\left(\\frac{0^3}3+K\\right)=\\frac83"
+          ]
+        ]
+      },
+      {
+        "title": "Kako iz odvoda dobiva $F(a)$?",
+        "lines": [
+          [
+            "Iz $F'$ dobiva $F$ z integriranjem po $a$. Dodava še konstanto $C$.",
+            "F(a)=\\int \\frac83\\,da=\\frac83a+C"
+          ],
+          [
+            "Pri $a=0$ ima celoten trak višino $1$.",
+            "F(0)=\\int_0^2(1+0\\cdot x^2)\\,dx=[x]_0^2=2"
+          ],
+          [
+            "V enačbo za $F$ vstaviva $a=0$ in $F(0)=2$.",
+            "2=F(0)=\\frac83\\cdot0+C\\quad\\Longrightarrow\\quad C=2"
+          ],
+          [
+            "S tem poznava tudi konstanto v rezultatu.",
+            "F(a)=2+\\frac83a,\\qquad F'(a)=\\frac83"
+          ]
+        ]
+      }
     ],
     "gauss": [
-      [
-        "a) Utemelji odvajanje pod integralom",
-        "Parameter $a$ uravnava frekvenco kosinusa. Pri njegovem odvajanju ostane položaj $x$ nespremenjen.",
-        "f(x,a)=e^{-x^2}\\cos(ax),\\qquad I(a)=\\int_0^\\infty f(x,a)\\,dx"
-      ],
-      [
-        "Odvajaj po parametru",
-        "Eksponentna utež je pri odvajanju po $a$ stalna. Odvod kosinusa da minus sinus, notranji odvod pa faktor $x$.",
-        "\\partial_a f=e^{-x^2}[-\\sin(ax)]\\,\\partial_a(ax)=-xe^{-x^2}\\sin(ax)"
-      ],
-      [
-        "Uporabi podano vrednost pri ničli",
-        "Kosinus ima absolutno vrednost največ 1. Zato prvotni integral omejuje Gaussov integral, katerega vrednost poda naloga.",
-        "|e^{-x^2}\\cos(ax)|\\le e^{-x^2},\\qquad\\int_0^\\infty e^{-x^2}\\,dx=I(0)=\\frac{\\sqrt\\pi}{2}",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Omeji parcialni odvod",
-        "Integrand in njegov parcialni odvod sta zvezna. Za premik odvoda pod nepravi integral potrebujemo integrabilno mejo za velikost parcialnega odvoda, neodvisno od $a$. Uporabi $|\\sin(ax)|\\le1$.",
-        "|\\sin(ax)|\\le1\\quad\\Rightarrow\\quad |\\partial_a f(x,a)|\\le xe^{-x^2}",
-        "gaussBound12",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Integriraj zgornjo oceno",
-        "Integriraj ovojnico najprej do končnega $R$. Faktor $1/2$ dobiš iz odvoda $-x^2$.",
-        "\\int_0^R xe^{-x^2}\\,dx=\\left[-\\tfrac12e^{-x^2}\\right]_0^R=\\tfrac12(1-e^{-R^2})"
-      ],
-      [
-        "Pošlji rez v neskončnost",
-        "Ker eksponent v imenovalcu raste brez meje, je limita nič. Integrabilna meja velja za vsak $a$, zato smeš prestaviti odvod pod integral.",
-        "\\lim_{R\\to\\infty}e^{-R^2}=\\lim_{R\\to\\infty}\\frac1{e^{R^2}}=0,\\qquad\\int_0^\\infty xe^{-x^2}\\,dx=\\tfrac12(1-0)=\\tfrac12",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "b) Pripravi integracijo po delih",
-        "Prepoznaj odvod Gaussove uteži po x, da pripraviš integracijo po delih.",
-        "(e^{-x^2})'=-2xe^{-x^2},\\quad I'(a)=\\tfrac12\\int_0^\\infty (e^{-x^2})'\\sin(ax)\\,dx"
-      ],
-      [
-        "Prenesi odvod na sinus",
-        "Izberi $u=\\sin(ax)$ in $dv=(e^{-x^2})^\\prime dx$. Tako dobiš $du=a\\cos(ax)\\,dx$ in $v=e^{-x^2}$. Vstavi ju v $[uv]_0^R-\\int_0^R v\\,du$. Pri spodnji meji je sinus nič.",
-        "\\tfrac12\\int_0^R(e^{-x^2})'\\sin(ax)\\,dx=\\tfrac12e^{-R^2}\\sin(aR)-\\tfrac a2\\int_0^R e^{-x^2}\\cos(ax)\\,dx"
-      ],
-      [
-        "Oceni robni člen",
-        "Posebej oceni zgornji rob. Sinus je po absolutni vrednosti največ 1, eksponent pa teži k nič.",
-        "\\left|e^{-R^2}\\sin(aR)\\right|\\le e^{-R^2}\\longrightarrow0\\quad(R\\to\\infty)"
-      ],
-      [
-        "Prepoznaj prvotni integral",
-        "Preostali integral gre po definiciji proti prvotnemu $I(a)$.",
-        "I'(a)=\\tfrac12\\cdot0-\\tfrac a2 I(a)=-\\tfrac a2 I(a)",
-        {
-          "flow": [
-            "odvajaj kosinus",
-            "integriraj po delih",
-            "znova dobiš $I(a)$"
+      {
+        "title": "a) Odvod kosinusa pod integralom",
+        "lines": [
+          [
+            "Odvajava po $a$. Ta se pojavi samo v kosinusu.",
+            "f(x,a)=e^{-x^2}\\cos(ax),\\qquad I(a)=\\int_0^\\infty f(x,a)\\,dx"
+          ],
+          [
+            "Kosinus da minus sinus. Odvod notranjega izraza $ax$ prispeva še $x$.",
+            "\\partial_a f=e^{-x^2}[-\\sin(ax)]\\,\\partial_a(ax)=-xe^{-x^2}\\sin(ax)"
+          ],
+          [
+            "Za velikost integranda zadostuje meja $e^{-x^2}$, ker je kosinus po velikosti največ ena.",
+            "|e^{-x^2}\\cos(ax)|\\le e^{-x^2},\\qquad\\int_0^\\infty e^{-x^2}\\,dx=I(0)=\\frac{\\sqrt\\pi}{2}"
           ]
-        }
-      ],
-      [
-        "c) Loči spremenljivki",
-        "Ker je $I$ odvedljiva, je zvezna. Iz $I(0)>0$ sledi $I(a)>0$ v okolici ničle. Tam lahko deliš z $I$ in zbereš $I,dI$ levo ter $a,da$ desno.",
-        "\\frac{dI}{da}=-\\frac a2 I\\quad\\Longrightarrow\\quad\\frac{dI}{I}=-\\frac a2\\,da",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Integriraj obe strani",
-        "Levo je primitivna funkcija od $1/I$ logaritem. Desno izpostavi $-1/2$ in integriraj $a$. Razliko obeh integracijskih konstant označi s $K$.",
-        "\\int\\frac{dI}{I}=-\\frac12\\int a\\,da\\quad\\Longrightarrow\\quad\\ln I=-\\frac12\\frac{a^2}{2}+K=-\\frac{a^2}{4}+K"
-      ],
-      [
-        "Odpravi logaritem",
-        "Obe strani vstavi v eksponentno funkcijo. Konstantni faktor $e^K$ označi s $C$.",
-        "I(a)=e^{K-a^2/4}=e^K e^{-a^2/4}=C e^{-a^2/4}"
-      ],
-      [
-        "Vstavi začetni pogoj",
-        "Pri $a=0$ je eksponent nič, zato je $C=I(0)$. Dobljeni izraz velja na vsej realni osi: reši enačbo pri vsakem $a$, rešitev z danim začetnim pogojem pa je enolična, saj je koeficient $-a/2$ zvezen povsod.",
-        "I(0)=C e^0=C=\\frac{\\sqrt\\pi}{2},\\qquad I(a)=\\frac{\\sqrt\\pi}{2}e^{-a^2/4}",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Postavi a = 0",
-        "Pri frekvenci nič je kosinus ena. Najprej izmeri ploščino zvona samo do končne meje $R$.",
-        "G_R=\\int_0^R e^{-x^2}\\,dx,\\qquad I(0)=\\lim_{R\\to\\infty}G_R",
-        {
-          "detail": "Od kod izvira podana začetna ploščina?"
-        }
-      ],
-      [
-        "Kvadriraj ploščino",
-        "Kvadriraj integral. Drugi faktor piši z $y$. Produkt meri integral po kvadratu s stranico $R$.",
-        "G_R^2=\\int_0^R\\!\\!\\int_0^R e^{-(x^2+y^2)}\\,dy\\,dx",
-        {
-          "detail": "Od kod izvira podana začetna ploščina?"
-        }
-      ],
-      [
-        "Izračunaj integral po četrtini kroga",
-        "V četrtini kroga s polmerom $R$ uporabi polarne koordinate. Kot preteče od 0 do $\\pi/2$, ploščinski element je $r\\,dr\\,d\\theta$. Njegov integral označi s $Q_R$.",
-        "Q_R=\\int_0^{\\pi/2}\\!\\!\\int_0^R e^{-r^2}r\\,dr\\,d\\theta=\\frac\\pi2\\int_0^R re^{-r^2}\\,dr",
-        {
-          "detail": "Od kod izvira podana začetna ploščina?"
-        }
-      ],
-      [
-        "Vstavi radialni meji",
-        "Ker je odvod $-r^2$ enak $-2r$, primitivno funkcijo pomnoži z $-1/2$. Vstavi obe končni meji.",
-        "Q_R=\\frac\\pi2\\left[-\\frac12 e^{-r^2}\\right]_0^R=\\frac\\pi4(1-e^{-R^2})",
-        {
-          "detail": "Od kod izvira podana začetna ploščina?"
-        }
-      ],
-      [
-        "Primerjaj disk in kvadrat",
-        "Kvadrat vsebuje četrtino kroga s polmerom $R$ in leži v četrtini kroga s polmerom $\\sqrt2 R$. Integrand je pozitiven. Obe oceni imata isto limito, ker $e^{-R^2}=1/e^{R^2}\\to0$.",
-        "Q_R\\le G_R^2\\le Q_{\\sqrt2 R},\\qquad \\lim_{R\\to\\infty}Q_R=\\lim_{R\\to\\infty}Q_{\\sqrt2 R}=\\frac\\pi4",
-        "gaussDisks12",
-        {
-          "detail": "Od kod izvira podana začetna ploščina?"
-        }
-      ],
-      [
-        "Vzemi pozitivni koren",
-        "Po izreku o sendviču pošlji $R$ v neskončnost. Ker je ploščina pozitivna, vzemi pozitivni koren.",
-        "I(0)=\\lim_{R\\to\\infty}G_R=\\sqrt{\\lim_{R\\to\\infty}G_R^2}=\\sqrt{\\frac\\pi4}=\\frac{\\sqrt\\pi}{2}",
-        {
-          "detail": "Od kod izvira podana začetna ploščina?"
-        }
-      ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Zakaj lahko odvajava tudi na neskončnem intervalu?",
+        "lines": [
+          [
+            "Tudi odvod morava omejiti za vse $a$ hkrati. Ker je sinus po velikosti največ ena, ga lahko v oceni izpustiva.",
+            "|\\sin(ax)|\\le1\\quad\\Rightarrow\\quad |\\partial_a f(x,a)|\\le xe^{-x^2}"
+          ],
+          [
+            "Preveriva integral dobljene meje. Odvod $-x^2$ pojasni faktor $-1/2$.",
+            "\\int_0^R xe^{-x^2}\\,dx=\\left[-\\tfrac12e^{-x^2}\\right]_0^R=\\tfrac12(1-e^{-R^2})"
+          ],
+          [
+            "Ko $R$ raste, gre $e^{-R^2}$ proti nič. Meja ima končen integral, zato lahko zvezni integrand odvajava pod integralom.",
+            "\\lim_{R\\to\\infty}e^{-R^2}=\\lim_{R\\to\\infty}\\frac1{e^{R^2}}=0,\\qquad\\int_0^\\infty xe^{-x^2}\\,dx=\\tfrac12(1-0)=\\tfrac12"
+          ]
+        ],
+        "visuals": [
+          "gaussBound12"
+        ],
+        "condition": true
+      },
+      {
+        "title": "b) Integracija po delih",
+        "lines": [
+          [
+            "V integral vstaviva izračunani odvod po $a$.",
+            "I'(a)=-\\int_0^\\infty xe^{-x^2}\\sin(ax)\\,dx"
+          ],
+          [
+            "Za integracijo po delih prepiševa $-xe^{-x^2}$ kot polovico odvoda $e^{-x^2}$.",
+            "(e^{-x^2})'=-2xe^{-x^2},\\quad I'(a)=\\tfrac12\\int_0^\\infty (e^{-x^2})'\\sin(ax)\\,dx"
+          ],
+          [
+            "Pri integraciji po delih odvajava sinus in integrirava odvod eksponenta. Pri $x=0$ robni člen izgine.",
+            "\\tfrac12\\int_0^R(e^{-x^2})'\\sin(ax)\\,dx=\\tfrac12e^{-R^2}\\sin(aR)-\\tfrac a2\\int_0^R e^{-x^2}\\cos(ax)\\,dx"
+          ],
+          [
+            "Tudi zgornji rob izgine. Sinus je omejen, $e^{-R^2}$ pa gre proti nič.",
+            "\\left|e^{-R^2}\\sin(aR)\\right|\\le e^{-R^2}\\longrightarrow0\\quad(R\\to\\infty)"
+          ],
+          [
+            "Preostali integral je ravno začetni $I(a)$.",
+            "I'(a)=\\tfrac12\\cdot0-\\tfrac a2 I(a)=-\\tfrac a2 I(a)"
+          ]
+        ]
+      },
+      {
+        "title": "c) Funkcija, ki ima ta odvod",
+        "lines": [
+          [
+            "Člen z $I$ preneseva levo. Cilj je levo stran zapisati kot en odvod.",
+            "I'(a)+\\frac a2 I(a)=0"
+          ],
+          [
+            "Potrebujeva faktor, ki pri odvajanju dobi množitelj $a/2$. Tak faktor je $e^{a^2/4}$.",
+            "\\frac{d}{da}e^{a^2/4}=\\frac a2 e^{a^2/4}"
+          ],
+          [
+            "Z njim pomnoživa enačbo. Leva stran je zdaj odvod produkta, zato je produkt konstanten.",
+            "\\frac{d}{da}\\!\\left(e^{a^2/4}I(a)\\right)=e^{a^2/4}\\left(I'(a)+\\frac a2 I(a)\\right)=0"
+          ],
+          [
+            "Konstanto prebereva pri $a=0$. Nato obe strani deliva z eksponentnim faktorjem.",
+            "e^{a^2/4}I(a)=I(0)=\\frac{\\sqrt\\pi}{2}\\quad\\Longrightarrow\\quad I(a)=\\frac{\\sqrt\\pi}{2}e^{-a^2/4}"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kako dobiva podano vrednost $I(0)$?",
+        "lines": [
+          [
+            "Pri $a=0$ je kosinus ena. Najprej integral odreževa pri $R$.",
+            "G_R=\\int_0^R e^{-x^2}\\,dx,\\qquad I(0)=\\lim_{R\\to\\infty}G_R"
+          ],
+          [
+            "Integral pomnoživa s samim seboj. Za drugo spremenljivko uporabiva $y$.",
+            "G_R^2=\\int_0^R\\!\\!\\int_0^R e^{-(x^2+y^2)}\\,dy\\,dx"
+          ],
+          [
+            "V četrtini kroga uporabiva polarne koordinate. Kot gre od $0$ do $\\pi/2$.",
+            "Q_R=\\int_0^{\\pi/2}\\!\\!\\int_0^R e^{-r^2}r\\,dr\\,d\\theta=\\frac\\pi2\\int_0^R re^{-r^2}\\,dr"
+          ],
+          [
+            "Integrirava $re^{-r^2}$ in vstaviva meji $0$ in $R$.",
+            "Q_R=\\frac\\pi2\\left[-\\frac12 e^{-r^2}\\right]_0^R=\\frac\\pi4(1-e^{-R^2})"
+          ],
+          [
+            "Kvadrat leži med četrtinama krogov s polmeroma $R$ in $\\sqrt2R$. Ker je integrand pozitiven, je tudi integral med obema ocenama.",
+            "Q_R\\le G_R^2\\le Q_{\\sqrt2 R},\\qquad \\lim_{R\\to\\infty}Q_R=\\lim_{R\\to\\infty}Q_{\\sqrt2 R}=\\frac\\pi4"
+          ],
+          [
+            "Obe oceni gresta proti $\\pi/4$. Za prvotni integral vzameva pozitivni kvadratni koren.",
+            "I(0)=\\lim_{R\\to\\infty}G_R=\\sqrt{\\lim_{R\\to\\infty}G_R^2}=\\sqrt{\\frac\\pi4}=\\frac{\\sqrt\\pi}{2}"
+          ]
+        ],
+        "visuals": [
+          "gaussDisks12"
+        ]
+      }
     ],
     "atan": [
-      [
-        "Označi funkcijo pod integralom",
-        "V splošnem pravilu je parameter označen z $y$. V nalogi isto vlogo opravlja $t$. Integriraš po $x$, odvajaš po $t$.",
-        "f(x,t)=\\frac{\\arctan(tx)-\\arctan x}{x}\\quad(x\\ne0),\\qquad I(t)=\\int_0^{t^2}f(x,t)\\,dx"
-      ],
-      [
-        "Odvajaj po t pri stalnem x",
-        "Pri tej izbiri sta $1/x$ in $\\arctan x$ stalna. Pri $\\arctan(tx)$ verižno pravilo prinese odvod notranjega izraza $tx$.",
-        "\\partial_t(tx)=x,\\qquad \\partial_t\\arctan(tx)=\\frac{x}{1+(tx)^2}"
-      ],
-      [
-        "Pokrajšaj faktor x",
-        "Člen $\\arctan x$ ima po $t$ odvod nič. Faktor $x$ iz verižnega pravila pokrajša $1/x$. To je parcialni odvod, ki ga v splošni formuli označuje $f_y$.",
-        "f_t(x,t)=\\frac1x\\left(\\frac{x}{1+t^2x^2}-0\\right)=\\frac1{1+t^2x^2}"
-      ],
-      [
-        "Preberi spodnjo in zgornjo mejo",
-        "Spodnja meja je stalna, zgornja je polinom v $t$. Obe sta zvezno odvedljivi, kot zahteva Leibnizovo pravilo.",
-        "u=0,\\quad u'=0,\\qquad v(t)=t^2,\\quad v'(t)=2t",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Dopolni integrand pri ničli",
-        "Pri $x=0$ je v prvotnem zapisu $0/0$. Zveza $\\arctan z/z\\to1$ sledi iz odvoda arkus tangensa pri ničli. Vsak člen prepiši v tej obliki. Pri $t=0$ je prvi člen kar nič.",
-        "\\frac{\\arctan(tx)}x-\\frac{\\arctan x}x=t\\frac{\\arctan(tx)}{tx}-\\frac{\\arctan x}x\\ \\longrightarrow\\ t-1=f(0,t)",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Preveri še odvod pri ničli",
-        "Količnik $\\arctan z/z$ je po dopolnitvi z 1 zvezen tudi pri ničli. Zato je prejšnji izraz zvezen v obeh spremenljivkah. Pri $x=0$ je odvod po $t$ enak 1, tako kot v formuli za $f_t$.",
-        "f_t(0,t)=1=\\left.\\frac1{1+t^2x^2}\\right|_{x=0}",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Vstavi v Leibnizovo pravilo",
-        "V notranji člen vstavi $f_t$. Na premičnem robu vstavi $x=t^2$ v prvotni $f$ in pomnoži z odvodom meje $2t$.",
-        "I'(t)=\\underbrace{\\int_0^{t^2}\\frac{dx}{1+t^2x^2}}_{H}+\\underbrace{2t\\,f(t^2,t)}_{D}",
-        "atanParts12"
-      ],
-      [
-        "V notranjem členu zamenjaj z = tx",
-        "Pri $t\\ne0$ ta menjava da standardno primitivno funkcijo $\\arctan z$. Zamenjati moramo tudi diferencial in obe meji.",
-        "dz=t\\,dx,\\quad x=0\\Rightarrow z=0,\\quad x=t^2\\Rightarrow z=t^3"
-      ],
-      [
-        "Vstavi meji v arkus tangens",
-        "Faktor $1/t$ izvira iz diferenciala, spodnja vrednost je nič.",
-        "H=\\frac1t\\int_0^{t^3}\\frac{dz}{1+z^2}=\\frac{\\arctan(t^3)-\\arctan0}{t}=\\frac{\\arctan(t^3)}t"
-      ],
-      [
-        "Izračunaj robni člen",
-        "V prvotni funkciji povsod nadomesti $x$ s $t^2$. Argument $tx$ tako postane $t^3$.",
-        "D=2t\\frac{\\arctan(t^3)-\\arctan(t^2)}{t^2}=\\frac{2\\arctan(t^3)-2\\arctan(t^2)}t",
-        {
-          "flow": [
-            "$x=t^2$",
-            "$tx=t^3$",
-            "$\\arctan(tx)-\\arctan x=\\arctan(t^3)-\\arctan(t^2)$"
+      {
+        "title": "Kateri del integranda je odvisen od $t$?",
+        "lines": [
+          [
+            "Odvajava po $t$, integrirava pa po $x$. Z $f$ označiva izraz pod integralom.",
+            "f(x,t)=\\frac{\\arctan(tx)-\\arctan x}{x}\\quad(x\\ne0),\\qquad I(t)=\\int_0^{t^2}f(x,t)\\,dx"
+          ],
+          [
+            "Samo $\\arctan(tx)$ je odvisen od $t$. Pri odvajanju $tx$ dobiva $x$.",
+            "\\partial_t(tx)=x,\\qquad \\partial_t\\arctan(tx)=\\frac{x}{1+(tx)^2}"
+          ],
+          [
+            "Novi $x$ pokrajša imenovalec. Odvod člena $\\arctan x$ po $t$ je nič.",
+            "f_t(x,t)=\\frac1x\\left(\\frac{x}{1+t^2x^2}-0\\right)=\\frac1{1+t^2x^2}"
           ]
-        }
-      ],
-      [
-        "Seštej oba prispevka",
-        "Oba izraza imata isti imenovalec. V števcu sta skupaj tri kopije prvega arkus tangensa.",
-        "I'(t)=H+D=\\frac{3\\arctan(t^3)-2\\arctan(t^2)}t\\quad(t\\ne0)"
-      ],
-      [
-        "Obravnavaj še t = 0",
-        "Vrni se k pravilu pred deljenjem s $t$. Interval ima dolžino nič in desna meja ima hitrost nič.",
-        "I'(0)=\\int_0^0 1\\,dx+0\\cdot f(0,0)=0"
-      ]
+        ]
+      },
+      {
+        "title": "Meji in vrednost pri $x=0$",
+        "lines": [
+          [
+            "Spodnja meja miruje, zgornja se premika. Odvajava obe meji.",
+            "u=0,\\quad u'=0,\\qquad v(t)=t^2,\\quad v'(t)=2t"
+          ],
+          [
+            "Pri $x=0$ je zapis nedoločen. Uporabiva $\\lim_{z\\to0}\\arctan(z)/z=1$. Pri $t=0$ prvi člen neposredno izgine.",
+            "\\frac{\\arctan(tx)}x-\\frac{\\arctan x}x=t\\frac{\\arctan(tx)}{tx}-\\frac{\\arctan x}x\\ \\longrightarrow\\ t-1=f(0,t)"
+          ],
+          [
+            "Če postaviva $f(0,t)=t-1$, sta $f$ in $f_t$ zvezna tudi na tem robu.",
+            "f_t(0,t)=1=\\left.\\frac1{1+t^2x^2}\\right|_{x=0}"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Zakaj nastaneta dva prispevka?",
+        "lines": [
+          [
+            "Ker se spreminjata višina in zgornja meja, v Leibnizovem pravilu ostaneta dva prispevka.",
+            "I'(t)=\\int_{u(t)}^{v(t)} f_t(x,t)\\,dx+f(v(t),t)v'(t)-f(u(t),t)u'(t)"
+          ],
+          [
+            "Za prvega integrirava $f_t$. Za drugega v prvotni $f$ vstaviva zgornjo mejo in pomnoživa z $2t$.",
+            "I'(t)=\\underbrace{\\int_0^{t^2}\\frac{dx}{1+t^2x^2}}_{H}+\\underbrace{2t\\,f(t^2,t)}_{D}"
+          ]
+        ],
+        "visuals": [
+          "atanParts12"
+        ]
+      },
+      {
+        "title": "Integral parcialnega odvoda",
+        "lines": [
+          [
+            "Pri $t\\ne0$ postaviva $z=tx$. Spremeniva obe meji in diferencial.",
+            "dz=t\\,dx,\\quad x=0\\Rightarrow z=0,\\quad x=t^2\\Rightarrow z=t^3"
+          ],
+          [
+            "Ker je $dx=dz/t$, ostane pred arkus tangensom faktor $1/t$.",
+            "H=\\frac1t\\int_0^{t^3}\\frac{dz}{1+z^2}=\\frac{\\arctan(t^3)-\\arctan0}{t}=\\frac{\\arctan(t^3)}t"
+          ]
+        ]
+      },
+      {
+        "title": "Prispevek na zgornji meji in končni odvod",
+        "lines": [
+          [
+            "V robnem členu nadomestiva $x$ s $t^2$. Zato je $tx=t^3$.",
+            "D=2t\\frac{\\arctan(t^3)-\\arctan(t^2)}{t^2}=\\frac{2\\arctan(t^3)-2\\arctan(t^2)}t"
+          ],
+          [
+            "Seštejeva števca. Člen $\\arctan(t^3)$ dobiva enkrat iz integrala in dvakrat z roba.",
+            "I'(t)=H+D=\\frac{3\\arctan(t^3)-2\\arctan(t^2)}t\\quad(t\\ne0)"
+          ]
+        ]
+      },
+      {
+        "title": "Posebni primer $t=0$",
+        "lines": [
+          [
+            "Pri $t=0$ uporabiva pravilo pred deljenjem s $t$. Oba prispevka sta nič.",
+            "I'(0)=\\int_0^0 1\\,dx+0\\cdot f(0,0)=0"
+          ]
+        ]
+      }
     ],
     "root": [
-      [
-        "Kaj moraš odvajati?",
-        "Iščemo spremembo integrala pri spremembi $t$. Meji sta stalni. Najprej odvajaj samo višino $f(y,t)$ po $t$ in pri tem drži $y$ pri miru.",
-        "f(y,t)=\\ln(t+\\sqrt{t^2-y^2}),\\qquad F(t)=\\int_0^2 f(y,t)\\,dy,\\quad t>2",
-        {
-          "flow": [
-            "izraz pod korenom",
-            "koren",
-            "vsota",
-            "logaritem"
+      {
+        "title": "Od znotraj navzven skozi logaritem",
+        "lines": [
+          [
+            "Meji sta stalni. Najprej izračunava odvod izraza pod integralom po $t$.",
+            "f(y,t)=\\ln(t+\\sqrt{t^2-y^2}),\\qquad F(t)=\\int_0^2 f(y,t)\\,dy,\\quad t>2"
+          ],
+          [
+            "Začneva pod korenom. Odvod $y^2$ po $t$ je nič.",
+            "\\partial_t(t^2-y^2)=2t-0=2t"
+          ],
+          [
+            "Pri korenu deliva notranji odvod z dvakratnikom korena.",
+            "\\partial_t\\sqrt{t^2-y^2}=\\frac{\\partial_t(t^2-y^2)}{2\\sqrt{t^2-y^2}}=\\frac{2t}{2\\sqrt{t^2-y^2}}=\\frac{t}{\\sqrt{t^2-y^2}}"
+          ],
+          [
+            "Pred korenom stoji še $t$. Njegov odvod je ena.",
+            "\\partial_t(t+\\sqrt{t^2-y^2})=1+\\frac{t}{\\sqrt{t^2-y^2}}"
           ]
-        }
-      ],
-      [
-        "Odvajaj izraz pod korenom",
-        "Začneš najgloblje v oklepaju. Ker je $y$ pri odvajanju po $t$ konstanta, njegov kvadrat prispeva nič.",
-        "\\partial_t(t^2-y^2)=2t-0=2t"
-      ],
-      [
-        "Uporabi pravilo za koren",
-        "Odvod izraza pod korenom vpiši v števec. V imenovalec napiši dvakrat prvotni koren.",
-        "\\partial_t\\sqrt{t^2-y^2}=\\frac{\\partial_t(t^2-y^2)}{2\\sqrt{t^2-y^2}}=\\frac{2t}{2\\sqrt{t^2-y^2}}=\\frac{t}{\\sqrt{t^2-y^2}}"
-      ],
-      [
-        "Dodaj odvod prvega člena",
-        "Logaritem objema vsoto. Odvod prvega člena je $1$, odvod drugega si pravkar izračunal.",
-        "\\partial_t(t+\\sqrt{t^2-y^2})=1+\\frac{t}{\\sqrt{t^2-y^2}}"
-      ],
-      [
-        "Odvajaj še zunanji logaritem",
-        "Pri logaritmu deliš odvod celotne vsebine oklepaja z njegovo prvotno vsebino.",
-        "\\partial_t f=\\frac{\\partial_t(t+\\sqrt{t^2-y^2})}{t+\\sqrt{t^2-y^2}}=\\frac{1+t/\\sqrt{t^2-y^2}}{t+\\sqrt{t^2-y^2}}"
-      ],
-      [
-        "Pokrajšaj skupni faktor",
-        "V števcu zapiši $1$ kot koren, deljen s samim seboj. Zgoraj in spodaj se zdaj pojavi ista vsota.",
-        "\\partial_t f=\\frac{\\sqrt{t^2-y^2}+t}{\\sqrt{t^2-y^2}\\,(t+\\sqrt{t^2-y^2})}=\\frac1{\\sqrt{t^2-y^2}}"
-      ],
-      [
-        "Vstavi odvod pod integral",
-        "Pri $t>2$ je $t^2-y^2\\ge t^2-4>0$ na celotnem intervalu. Višina in njen parcialni odvod sta zvezna, zato smeš pri stalnih mejah integrirati dobljeni odvod.",
-        "F'(t)=\\int_0^2\\partial_t f(y,t)\\,dy=\\int_0^2\\frac{dy}{\\sqrt{t^2-y^2}}",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Pripravi zamenjavo za arkus sinus",
-        "Koren v tabeli za arkus sinus je $\\sqrt{1-u^2}$. Dobiš ga, če izpostaviš $t^2$ in vzameš $u=y/t$. Ker je $t>2$, je koren iz $t^2$ enak $t$.",
-        "u=y/t,\\quad dy=t\\,du,\\quad\\sqrt{t^2-y^2}=t\\sqrt{1-u^2},\\quad y=0,2\\ \\Rightarrow\\ u=0,2/t"
-      ],
-      [
-        "Vstavi novi meji",
-        "Faktor $t$ iz diferenciala se pokrajša s faktorjem $t$ iz korena. Primitivna funkcija je nato arkus sinus.",
-        "F'(t)=\\int_0^{2/t}\\frac{t\\,du}{t\\sqrt{1-u^2}}=[\\arcsin u]_0^{2/t}=\\arcsin(2/t)-\\arcsin0=\\arcsin(2/t)"
-      ],
-      [
-        "Na robu uporabi že dobljeni odvod",
-        "Integrand je zvezen na pravokotniku $0\\le y\\le2$, $2\\le t\\le2+h$: koren je definiran, argument logaritma pa vsaj 2. Zato je tudi $F$ zvezna do roba. V notranjosti je odvedljiva, zato izrek o srednji vrednosti poveže desni kvocient z že znanim odvodom.",
-        "\\frac{F(2+h)-F(2)}h=F^\\prime(c)=\\arcsin(2/c),\\qquad 2<c<2+h,\\ h>0",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Približaj se robu z desne",
-        "Ko $h$ pada proti nič, tudi $c$ teži k 2. Vstavi to limito v zvezni arkus sinus.",
-        "F^\\prime_+(2)=\\lim_{h\\downarrow0}\\frac{F(2+h)-F(2)}h=\\arcsin(1)=\\frac{\\pi}{2}"
-      ],
-      [
-        "Odreži singularno krajišče",
-        "Če želiš zapisati desni odvod kot integral tudi na robu, pri $t=2$ upoštevaj ničlo v imenovalcu pri $y=2$. Najprej integriraj do $b<2$.",
-        "\\int_0^b\\frac{dy}{\\sqrt{4-y^2}}=\\left[\\arcsin(y/2)\\right]_0^b=\\arcsin(b/2)",
-        {
-          "detail": "Kako na robu preverim integral odvoda?"
-        }
-      ],
-      [
-        "Primerjaj z desnim odvodom",
-        "Ko se $b$ z leve približa 2, gre $b/2$ proti 1. Dobljeni nepravi integral je enak izračunanemu desnemu odvodu.",
-        "\\int_0^2\\frac{dy}{\\sqrt{4-y^2}}=\\lim_{b\\uparrow2}\\arcsin(b/2)=\\pi/2=F^\\prime_+(2)",
-        {
-          "detail": "Kako na robu preverim integral odvoda?"
-        }
-      ]
+        ]
+      },
+      {
+        "title": "Zakaj se odvod logaritma tako poenostavi?",
+        "lines": [
+          [
+            "Vsebino logaritma za hip označiva z $w$.",
+            "w=t+\\sqrt{t^2-y^2},\\qquad \\partial_t\\ln w=\\frac{\\partial_t w}{w}"
+          ],
+          [
+            "V pravilo za logaritem vstaviva $w$ in pravkar izračunani odvod.",
+            "\\partial_t f=\\frac{\\partial_t(t+\\sqrt{t^2-y^2})}{t+\\sqrt{t^2-y^2}}=\\frac{1+t/\\sqrt{t^2-y^2}}{t+\\sqrt{t^2-y^2}}"
+          ],
+          [
+            "Števec spraviva na skupni imenovalec. Nato se vsota $t+\\sqrt{t^2-y^2}$ pokrajša.",
+            "\\partial_t f=\\frac{\\sqrt{t^2-y^2}+t}{\\sqrt{t^2-y^2}\\,(t+\\sqrt{t^2-y^2})}=\\frac1{\\sqrt{t^2-y^2}}"
+          ]
+        ]
+      },
+      {
+        "title": "Integral dobljenega odvoda",
+        "lines": [
+          [
+            "Pri $t>2$ je koren po vsem intervalu pozitiven. Integrand in njegov odvod sta zvezna, zato odvajava pod integralom.",
+            "F'(t)=\\int_0^2\\partial_t f(y,t)\\,dy=\\int_0^2\\frac{dy}{\\sqrt{t^2-y^2}}"
+          ],
+          [
+            "Postaviva $u=y/t$. Ker je $t>0$, lahko $t$ vzameva iz korena.",
+            "u=y/t,\\quad dy=t\\,du,\\quad\\sqrt{t^2-y^2}=t\\sqrt{1-u^2},\\quad y=0,2\\ \\Rightarrow\\ u=0,2/t"
+          ],
+          [
+            "Faktorja $t$ se pokrajšata. Ostane integral za arkus sinus.",
+            "F'(t)=\\int_0^{2/t}\\frac{t\\,du}{t\\sqrt{1-u^2}}=[\\arcsin u]_0^{2/t}=\\arcsin(2/t)-\\arcsin0=\\arcsin(2/t)"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kaj se zgodi pri $t=2$?",
+        "lines": [
+          [
+            "Pri $t=2$ je $F$ še zvezna, ker je integrand zvezen do roba. Za interval od $2$ do $2+h$ uporabiva izrek o srednji vrednosti.",
+            "\\frac{F(2+h)-F(2)}h=F^\\prime(c)=\\arcsin(2/c),\\qquad 2<c<2+h,\\ h>0"
+          ],
+          [
+            "Ko $h$ pada proti nič, se tudi $c$ približuje $2$. Dobiva desni odvod.",
+            "F^\\prime_+(2)=\\lim_{h\\downarrow0}\\frac{F(2+h)-F(2)}h=\\arcsin(1)=\\frac{\\pi}{2}"
+          ],
+          [
+            "Pri $t=2$ imenovalec izgine na zgornjem robu. Zato najprej integrirava do $b<2$.",
+            "\\int_0^b\\frac{dy}{\\sqrt{4-y^2}}=\\left[\\arcsin(y/2)\\right]_0^b=\\arcsin(b/2)"
+          ],
+          [
+            "Zdaj pošljeva $b$ proti $2$. Vrednost se ujema z desnim odvodom.",
+            "\\int_0^2\\frac{dy}{\\sqrt{4-y^2}}=\\lim_{b\\uparrow2}\\arcsin(b/2)=\\pi/2=F^\\prime_+(2)"
+          ]
+        ],
+        "condition": true
+      }
     ],
     "betasub": [
-      [
-        "a) Izberi novo spremenljivko",
-        "Na $[0,2]$ je $x$ nenegativen, zato pri obratni menjavi izbereš pozitivni koren. Menjava $u=x^2/4$ narašča od 0 do 1.",
-        "\\sqrt{4-x^2}=2\\sqrt{1-x^2/4},\\quad u=x^2/4",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Izračunaj diferencial",
-        "Iz nove spremenljivke izrazi x in diferencial.",
-        "x=2\\sqrt{u},\\qquad dx=2\\cdot\\frac{du}{2\\sqrt{u}}=\\frac{du}{\\sqrt{u}}"
-      ],
-      [
-        "Preslikaj krajišči",
-        "Novo spremenljivko ovrednoti pri obeh starih mejah.",
-        "u(0)=0^2/4=0,\\qquad u(2)=2^2/4=1",
-        "mapSquare12"
-      ],
-      [
-        "Vstavi vse tri faktorje",
-        "Nadomesti $x^2$, koren in diferencial, da v integralu ostane samo $u$.",
-        "I=\\int_0^1(4u)\\cdot2\\sqrt{1-u}\\cdot\\frac{du}{\\sqrt u}"
-      ],
-      [
-        "Preberi argumenta beta",
-        "Pokrajšaj potence in primerjaj z definicijo beta. Oba argumenta sta $3/2>0$, zato lahko uporabiš zvezo beta z gama.",
-        "I=8\\int_0^1u^{1/2}(1-u)^{1/2}du=8B(1+\\tfrac12,1+\\tfrac12)",
-        {
-          "flow": [
-            "$u/\\sqrt u=u^{1/2}$",
-            "$p-1=1/2$",
-            "$p=3/2$"
+      {
+        "title": "a) Menjava, ki pripravi beta integral",
+        "lines": [
+          [
+            "Za beta integral potrebujeva faktor $1-u$. Zato pod korenom izpostaviva $4$.",
+            "I=\\int_0^2 x^2\\sqrt{4-x^2}\\,dx,\\qquad 4-x^2=4(1-x^2/4)"
           ],
-          "condition": true
-        }
-      ],
-      [
-        "b) Uporabi zvezo z gama",
-        "Zamenjaj beta z razmerjem gama.",
-        "B(3/2,3/2)=\\frac{\\Gamma(3/2)^2}{\\Gamma(3)}"
-      ],
-      [
-        "Izračunaj potrebni vrednosti gama",
-        "Uporabi $\\Gamma(z+1)=z\\Gamma(z)$. Pri polovičnem argumentu se ustavi pri znani vrednosti $\\Gamma(1/2)=\\sqrt\\pi$, pri celem pri $\\Gamma(1)=1$.",
-        "\\Gamma(3/2)=\\tfrac12\\Gamma(1/2)=\\tfrac{\\sqrt\\pi}{2},\\qquad\\Gamma(3)=2\\Gamma(2)=2\\cdot1\\cdot\\Gamma(1)=2"
-      ],
-      [
-        "Vstavi vse faktorje",
-        "Vstavi še faktor 8 iz menjave spremenljivke.",
-        "I=8\\,\\frac{(\\sqrt{\\pi}/2)^2}{2}=8\\,\\frac{\\pi}{8}=\\pi"
-      ],
-      [
-        "Odpravi koren z menjavo",
-        "Pri polovičnem argumentu uvedi $x=t^2$ med dvema pozitivnima končnima mejama. Diferencial odpravi koren v imenovalcu.",
-        "\\int_\\varepsilon^R x^{-1/2}e^{-x}dx=2\\int_{\\sqrt\\varepsilon}^{\\sqrt R}e^{-t^2}dt",
-        {
-          "detail": "Od kod izvira polovična vrednost gama?"
-        }
-      ],
-      [
-        "Pošlji reza proti krajiščema",
-        "Ko $\\varepsilon$ pada proti nič in $R$ raste, novi meji težita k nič in neskončnosti. Uporabi Gaussovo ploščino iz prvega dne.",
-        "\\sqrt\\varepsilon\\to0,\\quad\\sqrt R\\to\\infty,\\qquad\\Gamma(1/2)=2\\int_0^\\infty e^{-u^2}\\,du=2\\cdot\\frac{\\sqrt\\pi}{2}=\\sqrt\\pi",
-        {
-          "detail": "Od kod izvira polovična vrednost gama?"
-        }
-      ]
+          [
+            "Postaviva $u=x^2/4$. Ker je $x\\ge0$, bova za $x$ vzela pozitivni koren.",
+            "\\sqrt{4-x^2}=2\\sqrt{1-x^2/4},\\quad u=x^2/4"
+          ],
+          [
+            "Izraziva $x$ in ga odvajava po $u$, da dobiva $dx$.",
+            "x=2\\sqrt{u},\\qquad dx=2\\cdot\\frac{du}{2\\sqrt{u}}=\\frac{du}{\\sqrt{u}}"
+          ],
+          [
+            "V novo spremenljivko vstaviva obe stari meji.",
+            "u(0)=0^2/4=0,\\qquad u(2)=2^2/4=1"
+          ]
+        ],
+        "condition": true,
+        "visuals": [
+          "mapSquare12"
+        ]
+      },
+      {
+        "title": "Katera argumenta ima beta funkcija?",
+        "lines": [
+          [
+            "Vstaviva $x^2$, koren in $dx$. Pred integralom ostane $4\\cdot2$.",
+            "I=\\int_0^1(4u)\\cdot2\\sqrt{1-u}\\cdot\\frac{du}{\\sqrt u}"
+          ],
+          [
+            "Po krajšanju sta oba eksponenta $1/2$. V beta funkciji k vsakemu prištejeva ena.",
+            "I=8\\int_0^1u^{1/2}(1-u)^{1/2}du=8B(1+\\tfrac12,1+\\tfrac12)"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "b) Vrednost beta funkcije",
+        "lines": [
+          [
+            "Oba argumenta sta pozitivna. Zato lahko beta funkcijo izraziva z gama funkcijami.",
+            "B(3/2,3/2)=\\frac{\\Gamma(3/2)^2}{\\Gamma(3)}"
+          ],
+          [
+            "Za $\\Gamma(3/2)$ znižava argument do $1/2$. Za $\\Gamma(3)$ ga znižava do $1$.",
+            "\\Gamma(3/2)=\\tfrac12\\Gamma(1/2)=\\tfrac{\\sqrt\\pi}{2},\\qquad\\Gamma(3)=2\\Gamma(2)=2\\cdot1\\cdot\\Gamma(1)=2"
+          ],
+          [
+            "Vstaviva obe vrednosti in pomnoživa še z $8$.",
+            "I=8\\,\\frac{(\\sqrt{\\pi}/2)^2}{2}=8\\,\\frac{\\pi}{8}=\\pi"
+          ]
+        ]
+      },
+      {
+        "title": "Zakaj velja $\\Gamma(1/2)=\\sqrt\\pi$?",
+        "lines": [
+          [
+            "Za $\\Gamma(1/2)$ postaviva $x=t^2$. Faktor v $dx$ pokrajša koren v imenovalcu.",
+            "\\int_\\varepsilon^R x^{-1/2}e^{-x}dx=2\\int_{\\sqrt\\varepsilon}^{\\sqrt R}e^{-t^2}dt"
+          ],
+          [
+            "Meji pošljeva proti $0$ in neskončnosti. Ostane dvakratnik Gaussovega integrala.",
+            "\\sqrt\\varepsilon\\to0,\\quad\\sqrt R\\to\\infty,\\qquad\\Gamma(1/2)=2\\int_0^\\infty e^{-u^2}\\,du=2\\cdot\\frac{\\sqrt\\pi}{2}=\\sqrt\\pi"
+          ]
+        ]
+      }
     ],
     "cubeta": [
-      [
-        "Razstavi izraz pod korenom",
-        "Na $[0,1/2]$ sta $x$ in $1-4x^2$ nenegativna, zato lahko koren produkta razcepiš. Menjava $u=4x^2$ je na tem intervalu naraščajoča.",
-        "\\sqrt{x-4x^3}=\\sqrt{x}\\sqrt{1-4x^2},\\quad u=4x^2",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Izračunaj diferencial",
-        "Izrazi x in ga odvajaj po u.",
-        "x=\\frac{\\sqrt u}{2},\\quad dx=\\frac{du}{4\\sqrt u}"
-      ],
-      [
-        "Pretvori koren in meji",
-        "V nove koordinate prenesi tudi prvi koren in obe meji.",
-        "\\sqrt x=\\frac{u^{1/4}}{\\sqrt2},\\quad u(0)=0,\\quad u(1/2)=1"
-      ],
-      [
-        "Združi potence",
-        "Faktor iz diferenciala prispeva potenco $-1/2$, prvi koren pa $1/4$. Seštevek eksponentov je $-1/4$.",
-        "I=\\int_0^1\\frac{u^{1/4}}{\\sqrt2}(1-u)^{1/2}\\frac{du}{4u^{1/2}}=\\frac1{4\\sqrt2}\\int_0^1u^{-1/4}(1-u)^{1/2}du",
-        {
-          "flow": [
-            "$\\sqrt x$ prispeva $u^{1/4}$",
-            "$dx$ prispeva $u^{-1/2}$",
-            "$u^{1/4-1/2}=u^{-1/4}$"
+      {
+        "title": "Kako pripraviva faktor $1-u$?",
+        "lines": [
+          [
+            "V obeh členih pod korenom izpostaviva $x$. Ostane $1-4x^2$.",
+            "I=\\int_0^{1/2}\\sqrt{x-4x^3}\\,dx,\\qquad x-4x^3=x(1-4x^2)"
+          ],
+          [
+            "Na tem intervalu sta oba faktorja nenegativna. Koren razcepiva in postaviva $u=4x^2$.",
+            "\\sqrt{x-4x^3}=\\sqrt{x}\\sqrt{1-4x^2},\\quad u=4x^2"
+          ],
+          [
+            "Izraziva $x$ in izračunava $dx$.",
+            "x=\\frac{\\sqrt u}{2},\\quad dx=\\frac{du}{4\\sqrt u}"
+          ],
+          [
+            "V novi spremenljivki potrebujeva še $\\sqrt{x}$ in obe meji.",
+            "\\sqrt x=\\frac{u^{1/4}}{\\sqrt2},\\quad u(0)=0,\\quad u(1/2)=1"
           ]
-        }
-      ],
-      [
-        "Preberi argumenta beta",
-        "Argumenta dobimo s prištevanjem 1 k eksponentoma. Oba sta pozitivna, zato beta integral obstaja.",
-        "p=1-\\tfrac14=\\tfrac34,\\quad q=1+\\tfrac12=\\tfrac32,\\quad I=\\frac{B(3/4,3/2)}{4\\sqrt2}",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Preveri rob pri ničli",
-        "Novi integrand pri ničli zraste. Ker je drugi faktor največ 1, zadostuje integral same potence. Končna limita zagotovi obstoj.",
-        "\\int_\\varepsilon^1u^{-1/4}du=\\tfrac43(1-\\varepsilon^{3/4})\\xrightarrow[\\varepsilon\\downarrow0]{}\\tfrac43",
-        {
-          "detail": "Zakaj menjava velja tudi pri spodnji meji?"
-        }
-      ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kateri potenci dobiva po menjavi?",
+        "lines": [
+          [
+            "Potenci $u$ pomnoživa tako, da seštejeva eksponenta $1/4$ in $-1/2$.",
+            "I=\\int_0^1\\frac{u^{1/4}}{\\sqrt2}(1-u)^{1/2}\\frac{du}{4u^{1/2}}=\\frac1{4\\sqrt2}\\int_0^1u^{-1/4}(1-u)^{1/2}du"
+          ],
+          [
+            "V beta integralu k vsaki potenci prištejeva ena. Oba dobljena argumenta sta pozitivna.",
+            "p=1-\\tfrac14=\\tfrac34,\\quad q=1+\\tfrac12=\\tfrac32,\\quad I=\\frac{B(3/4,3/2)}{4\\sqrt2}"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kaj se zgodi pri $u=0$?",
+        "lines": [
+          [
+            "Pri ničli zadošča preveriti $u^{-1/4}$, ker je $(1-u)^{1/2}\\le1$. Njegov integral je končen.",
+            "\\int_\\varepsilon^1u^{-1/4}du=\\tfrac43(1-\\varepsilon^{3/4})\\xrightarrow[\\varepsilon\\downarrow0]{}\\tfrac43"
+          ]
+        ]
+      }
     ],
     "loggamma": [
-      [
-        "Zamenjaj logaritem",
-        "Na $x\\ge1$ je logaritem definiran, naraščajoč in nenegativen. Z menjavo $u=\\ln x$ odstraniš logaritem pod korenom.",
-        "u=\\ln x,\\quad x=e^u,\\quad dx=e^u du",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Preslikaj končni interval",
-        "Namesto neskončnosti vzemi končno mejo $R>1$ ter preslikaj oba robova in diferencial.",
-        "\\int_1^R\\frac{\\sqrt{\\ln x}}{x^2}\\,dx=\\int_{\\ln1}^{\\ln R}\\sqrt u\\,e^{-u}du=\\int_0^{\\ln R}\\sqrt u\\,e^{-u}du",
-        {
-          "flow": [
-            "$x^{-2}=e^{-2u}$",
-            "$dx=e^u\\,du$",
-            "$x^{-2}dx=e^{-u}\\,du$"
+      {
+        "title": "Kam izgine logaritem?",
+        "lines": [
+          [
+            "Postaviva $u=\\ln x$. Pod korenom bo ostal samo $u$.",
+            "u=\\ln x,\\quad x=e^u,\\quad dx=e^u du"
+          ],
+          [
+            "V izrazu $dx/x^2$ se ena kopija $e^u$ pokrajša.",
+            "\\frac{dx}{x^2}=\\frac{e^u\\,du}{(e^u)^2}=e^{-u}\\,du"
+          ],
+          [
+            "Začasno vzameva končno zgornjo mejo $R$. Spodnja meja postane $\\ln 1=0$.",
+            "\\int_1^R\\frac{\\sqrt{\\ln x}}{x^2}\\,dx=\\int_{\\ln1}^{\\ln R}\\sqrt u\\,e^{-u}du=\\int_0^{\\ln R}\\sqrt u\\,e^{-u}du"
           ]
-        }
-      ],
-      [
-        "Pošlji rez v neskončnost",
-        "Ko gre $R$ v neskončnost, gre tja tudi $\\ln R$. Za vsako končno mejo $M$ zadošča $R>e^M$.",
-        "I=\\lim_{R\\to\\infty}\\int_0^{\\ln R}\\sqrt u\\,e^{-u}du=\\int_0^\\infty\\sqrt u\\,e^{-u}du"
-      ],
-      [
-        "Določi argument gama",
-        "V definiciji gama primerjaj potenco $u^{p-1}$ z $u^{1/2}$. Dobljeni $p=3/2$ je pozitiven, zato integral za gama konvergira.",
-        "p-1=\\tfrac12\\ \\Longrightarrow\\ p=\\tfrac32,\\qquad I=\\Gamma(3/2)",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Uporabi rekurzijo",
-        "V rekurzijo vstavi p=½. Potrebuješ še začetno vrednost pri polovičnem argumentu.",
-        "\\Gamma(p+1)=p\\Gamma(p)\\quad\\Longrightarrow\\quad I=\\tfrac12\\Gamma(1/2)"
-      ],
-      [
-        "Zapiši rezultat",
-        "Vstavi standardno vrednost $\\Gamma(1/2)=\\sqrt\\pi$.",
-        "I=\\tfrac12\\Gamma(1/2)=\\frac{\\sqrt\\pi}{2}"
-      ],
-      [
-        "Zamenjaj x s kvadratom",
-        "Pri polovičnem argumentu uvedi $x=t^2$ med dvema pozitivnima končnima mejama. Diferencial odpravi koren v imenovalcu.",
-        "\\int_\\varepsilon^R x^{-1/2}e^{-x}dx=2\\int_{\\sqrt\\varepsilon}^{\\sqrt R}e^{-t^2}dt",
-        {
-          "detail": "Od kod izvira polovična vrednost gama?"
-        }
-      ],
-      [
-        "Izračunaj polovično vrednost",
-        "Ko $\\varepsilon$ pada proti nič in $R$ raste, novi meji težita k nič in neskončnosti. Uporabi Gaussovo ploščino iz prvega dne.",
-        "\\sqrt\\varepsilon\\to0,\\quad\\sqrt R\\to\\infty,\\qquad\\Gamma(1/2)=2\\int_0^\\infty e^{-u^2}\\,du=2\\cdot\\frac{\\sqrt\\pi}{2}=\\sqrt\\pi",
-        {
-          "detail": "Od kod izvira polovična vrednost gama?"
-        }
-      ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kako iz novega integrala prebereva argument gama?",
+        "lines": [
+          [
+            "Ko $R$ raste v neskončnost, raste tudi $\\ln R$.",
+            "I=\\lim_{R\\to\\infty}\\int_0^{\\ln R}\\sqrt u\\,e^{-u}du=\\int_0^\\infty\\sqrt u\\,e^{-u}du"
+          ],
+          [
+            "Primerjava s potenco $u^{p-1}$ da $p=3/2$. Ker je $p>0$, gama integral obstaja.",
+            "p-1=\\tfrac12\\ \\Longrightarrow\\ p=\\tfrac32,\\qquad I=\\Gamma(3/2)"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Koliko znaša $\\Gamma(3/2)$?",
+        "lines": [
+          [
+            "Argument $3/2$ znižava za ena s pravilom za gama funkcijo.",
+            "\\Gamma(p+1)=p\\Gamma(p)\\quad\\Longrightarrow\\quad I=\\tfrac12\\Gamma(1/2)"
+          ],
+          [
+            "Vstaviva znano vrednost pri argumentu $1/2$.",
+            "I=\\tfrac12\\Gamma(1/2)=\\frac{\\sqrt\\pi}{2}"
+          ]
+        ]
+      },
+      {
+        "title": "Od kod pride $\\sqrt\\pi$?",
+        "lines": [
+          [
+            "To vrednost dobiva tudi iz definicije. Postaviva $x=t^2$, da $dx$ pokrajša koren.",
+            "\\int_\\varepsilon^R x^{-1/2}e^{-x}dx=2\\int_{\\sqrt\\varepsilon}^{\\sqrt R}e^{-t^2}dt"
+          ],
+          [
+            "Meji pošljeva proti $0$ in neskončnosti. Ostane dvakratnik Gaussovega integrala.",
+            "\\sqrt\\varepsilon\\to0,\\quad\\sqrt R\\to\\infty,\\qquad\\Gamma(1/2)=2\\int_0^\\infty e^{-u^2}\\,du=2\\cdot\\frac{\\sqrt\\pi}{2}=\\sqrt\\pi"
+          ]
+        ]
+      }
     ],
     "betarec": [
-      [
-        "Zapiši zvezo z gama",
-        "Na kolokviju sta argumenta $x,y$. Na grafu in v računu ju označimo s $p=x$ in $q=y$. Za oba pozitivna argumenta velja zveza z gama.",
-        "B(u,v)=\\frac{\\Gamma(u)\\Gamma(v)}{\\Gamma(u+v)}",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Povečaj drugi argument",
-        "Najprej povečaj drugi argument.",
-        "B(p,q+1)=\\frac{\\Gamma(p)\\Gamma(q+1)}{\\Gamma(p+q+1)}"
-      ],
-      [
-        "Povečaj prvi argument",
-        "Nato povečaj prvi argument. Vsota argumentov ostane enaka.",
-        "B(p+1,q)=\\frac{\\Gamma(p+1)\\Gamma(q)}{\\Gamma(p+q+1)}"
-      ],
-      [
-        "Deli oba izraza",
-        "Deli enačbi in pokrajšaj skupni imenovalec.",
-        "\\frac{B(p,q+1)}{B(p+1,q)}=\\frac{\\Gamma(p)\\Gamma(q+1)}{\\Gamma(p+1)\\Gamma(q)}"
-      ],
-      [
-        "Znižaj oba povečana argumenta",
-        "Z rekurzijo dobimo faktorja $q$ in $p$. Obe preostali funkciji gama se pokrajšata.",
-        "\\frac{\\Gamma(p)q\\Gamma(q)}{p\\Gamma(p)\\Gamma(q)}=\\frac qp",
-        {
-          "flow": [
-            "$\\Gamma(q+1)=q\\Gamma(q)$",
-            "$\\Gamma(p+1)=p\\Gamma(p)$",
-            "pokrajšaj oba skupna faktorja"
+      {
+        "title": "Obe beta funkciji zapiševa z gama funkcijami",
+        "lines": [
+          [
+            "Pišiva $p=x$ in $q=y$. Oba sta pozitivna, zato velja zveza med beta in gama funkcijama.",
+            "B(u,v)=\\frac{\\Gamma(u)\\Gamma(v)}{\\Gamma(u+v)}"
+          ],
+          [
+            "Najprej formulo uporabiva za $B(p,q+1)$.",
+            "B(p,q+1)=\\frac{\\Gamma(p)\\Gamma(q+1)}{\\Gamma(p+q+1)}"
+          ],
+          [
+            "Zdaj jo uporabiva še za $B(p+1,q)$. Vsota argumentov je ista.",
+            "B(p+1,q)=\\frac{\\Gamma(p+1)\\Gamma(q)}{\\Gamma(p+q+1)}"
           ]
-        }
-      ],
-      [
-        "Izrazi zahtevano funkcijo",
-        "Obe strani količnika pomnoži z njegovim imenovalcem.",
-        "B(p,q+1)=\\frac qp B(p+1,q)\\quad\\Longrightarrow\\quad B(x,y+1)=\\frac yx B(x+1,y)"
-      ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Kaj se pri deljenju pokrajša?",
+        "lines": [
+          [
+            "Iščeva faktor med obema vrednostma. Ker sta pozitivni, lahko prvo deliva z drugo.",
+            "\\frac{B(p,q+1)}{B(p+1,q)}=\\frac{\\Gamma(p)\\Gamma(q+1)}{\\Gamma(p+q+1)}\\frac{\\Gamma(p+q+1)}{\\Gamma(p+1)\\Gamma(q)}"
+          ],
+          [
+            "Skupni imenovalec $\\Gamma(p+q+1)$ se pokrajša.",
+            "\\frac{B(p,q+1)}{B(p+1,q)}=\\frac{\\Gamma(p)\\Gamma(q+1)}{\\Gamma(p+1)\\Gamma(q)}"
+          ],
+          [
+            "Uporabiva $\\Gamma(q+1)=q\\Gamma(q)$ in enako pravilo za $p$. Ostane $q/p$.",
+            "\\frac{\\Gamma(p)q\\Gamma(q)}{p\\Gamma(p)\\Gamma(q)}=\\frac qp"
+          ]
+        ]
+      },
+      {
+        "title": "Vrnitev k oznakama iz naloge",
+        "lines": [
+          [
+            "Pomnoživa z $B(p+1,q)$ in vrniva oznaki $x,y$.",
+            "B(p,q+1)=\\frac qp B(p+1,q)\\quad\\Longrightarrow\\quad B(x,y+1)=\\frac yx B(x+1,y)"
+          ]
+        ]
+      }
     ],
     "inverse": [
-      [
-        "Izberi parcialne ulomke",
-        "Vsak linearni faktor da ulomek, ki ustreza znani transformiranki eksponenta.",
-        "\\frac1{(s-1)(s+1)}=\\frac A{s-1}+\\frac B{s+1}"
-      ],
-      [
-        "Odpravi imenovalec",
-        "Množenje obeh strani z istim produktom pusti enačbo za neznana števca.",
-        "1=A(s+1)+B(s-1)"
-      ],
-      [
-        "Določi A",
-        "Pri $s=1$ faktor ob $B$ izgine.",
-        "1=A(1+1)+B(1-1)=2A\\ \\Rightarrow\\ A=\\tfrac12"
-      ],
-      [
-        "Določi B",
-        "Pri $s=-1$ izgine člen z $A$.",
-        "1=A(-1+1)+B(-1-1)=-2B\\ \\Rightarrow\\ B=-\\tfrac12"
-      ],
-      [
-        "Obrni oba ulomka",
-        "Položaj pola poda eksponent. Koeficient pred ulomkom ostane pred časovno funkcijo.",
-        "\\mathcal L^{-1}\\left\\{\\frac1{s-a}\\right\\}=e^{at},\\quad f(t)=\\tfrac12 e^t-\\tfrac12 e^{-t}",
-        {
-          "flow": [
-            "$A=\\frac12,\\ B=-\\frac12$",
-            "vstavi v oba ulomka",
-            "vsak $\\frac1{s-a}$ zamenjaj z $e^{at}$"
+      {
+        "title": "Kako razstaviva skupni imenovalec?",
+        "lines": [
+          [
+            "Za inverz uporabiva par $1/(s-a)\\leftrightarrow e^{at}$. Najprej razstaviva imenovalec.",
+            "s^2-1=(s-1)(s+1)"
+          ],
+          [
+            "Za vsak linearni faktor napiševa svoj ulomek.",
+            "\\frac1{(s-1)(s+1)}=\\frac A{s-1}+\\frac B{s+1}"
+          ],
+          [
+            "Enačbo pomnoživa s skupnim imenovalcem.",
+            "1=A(s+1)+B(s-1)"
           ]
-        }
-      ],
-      [
-        "Združi eksponenta",
-        "Tako dobljeno razliko lahko krajše zapišeš s hiperboličnim sinusom.",
-        "f(t)=\\frac{e^t-e^{-t}}2=\\sinh t",
-        {
-          "detail": "Krajši zapis s hiperboličnim sinusom"
-        }
-      ]
+        ]
+      },
+      {
+        "title": "Katera števca dobiva?",
+        "lines": [
+          [
+            "Pri $s=1$ člen z $B$ izgine.",
+            "1=A(1+1)+B(1-1)=2A\\ \\Rightarrow\\ A=\\tfrac12"
+          ],
+          [
+            "Pri $s=-1$ člen z $A$ izgine.",
+            "1=A(-1+1)+B(-1-1)=-2B\\ \\Rightarrow\\ B=-\\tfrac12"
+          ]
+        ]
+      },
+      {
+        "title": "Vrnitev v čas",
+        "lines": [
+          [
+            "Vsak ulomek zamenjava s pripadajočim eksponentom. Števca ostaneta pred njima.",
+            "\\mathcal L^{-1}\\left\\{\\frac1{s-a}\\right\\}=e^{at},\\quad f(t)=\\tfrac12 e^t-\\tfrac12 e^{-t}"
+          ],
+          [
+            "Razlika teh dveh eksponentov je dvakratnik hiperboličnega sinusa.",
+            "f(t)=\\frac{e^t-e^{-t}}2=\\sinh t"
+          ]
+        ]
+      }
     ],
     "sys22": [
-      [
-        "Označi transformiranki",
-        "Odvoda bosta postala algebrajska izraza za neznani funkciji $Y$ in $Z$.",
-        "Y=\\mathcal L(y),\\quad Z=\\mathcal L(z),\\qquad \\mathcal L(y')=sY-y(0)"
-      ],
-      [
-        "Izberi skupno območje transformacije",
-        "Desni strani sta eksponenta. Za obe hkrati zadostuje $s>1$. Na tem območju sta oba imenovalca pri izločanju različna od nič.",
-        "\\mathcal L(e^t)=\\frac1{s-1}\\ (s>1),\\qquad\\mathcal L(e^{-t})=\\frac1{s+1}\\ (s>-1)",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Vstavi začetna podatka",
-        "Začetni položaj odšteješ pri vsakem prvem odvodu.",
-        "\\mathcal L(y')=sY-2,\\qquad \\mathcal L(z')=sZ-1"
-      ],
-      [
-        "Pretvori prvo enačbo",
-        "Vsak odvod nadomesti s prejšnjim izrazom. Na desni uporabi par za eksponent.",
-        "(sY-2)+Y-2(sZ-1)-2Z=\\frac1{s-1}"
-      ],
-      [
-        "Poenostavi prvo enačbo",
-        "Konstanti se odpravita. Izpostavi $s+1$ in z njim deli obe strani.",
-        "(s+1)(Y-2Z)=\\frac1{s-1}\\quad\\Rightarrow\\quad Y-2Z=\\frac1{(s-1)(s+1)}"
-      ],
-      [
-        "Uredi drugo enačbo",
-        "Prenesi konstanto $-1$ na desno, nato združi oba člena z $Z$.",
-        "(sY-2)-(sZ-1)+Z=\\frac1{s+1}\\ \\Longrightarrow\\ sY+(1-s)Z=1+\\frac1{s+1}"
-      ],
-      [
-        "Pripravi izločanje Z",
-        "Prvo poenostavljeno enačbo pomnoži s $1-s$. Na desni se pokrajša $s-1$. Drugo pomnoži z 2, da dobiš nasprotna člena pri $Z$.",
-        "(1-s)Y-2(1-s)Z=-\\frac1{s+1},\\qquad 2sY+2(1-s)Z=2+\\frac2{s+1}"
-      ],
-      [
-        "Seštej enačbi",
-        "Člena pri $Z$ se odpravita. Pri $Y$ ostane $1-s+2s=s+1$.",
-        "(s+1)Y=2+\\frac1{s+1}\\quad\\Rightarrow\\quad Y=\\frac2{s+1}+\\frac1{(s+1)^2}"
-      ],
-      [
-        "Preberi y iz tabele",
-        "Prvi ulomek da eksponent. Dvojni pol doda faktor $t$.",
-        "\\frac1{s+1}\\longleftrightarrow e^{-t},\\quad\\frac1{(s+1)^2}\\longleftrightarrow te^{-t},\\qquad y(t)=(2+t)e^{-t}"
-      ],
-      [
-        "Vrni se k prvi enačbi",
-        "Na levi je $Y-2Z$. Ko obrneš transformacijo na desni, boš dobil neposredno $y-2z$. Za to razcepi ulomek.",
-        "Y-2Z=\\frac1{(s-1)(s+1)}=\\frac A{s-1}+\\frac B{s+1}"
-      ],
-      [
-        "Določi števca",
-        "Pomnoži z imenovalcem. Dobiš polinomsko identiteto za vsak $s$. V njej pri $s=1$ izgine člen z $B$, pri $s=-1$ pa člen z $A$.",
-        "1=A(s+1)+B(s-1),\\quad 1=2A,\\quad 1=-2B"
-      ],
-      [
-        "Obrni transformacijo razlike",
-        "Vsakemu ulomku priredi eksponent. Ker je transformacija linearna, na levi dobiš razliko obeh funkcij.",
-        "Y-2Z=\\frac{1}{2(s-1)}-\\frac{1}{2(s+1)}\\quad\\Rightarrow\\quad y-2z=\\tfrac12 e^t-\\tfrac12e^{-t}"
-      ],
-      [
-        "Izrazi še z",
-        "Vstavi znani $y$. Pri $e^{-t}$ seštej $2+t$ in $1/2$, nato deli z 2.",
-        "2z=(2+t)e^{-t}+\\tfrac12e^{-t}-\\tfrac12e^t\\quad\\Rightarrow\\quad z=(\\tfrac54+\\tfrac t2)e^{-t}-\\tfrac14e^t",
-        {
-          "flow": [
-            "izračunani $y$",
-            "znana razlika $y-2z$",
-            "izrazi $z$"
+      {
+        "title": "Kako vstaviva začetni vrednosti?",
+        "lines": [
+          [
+            "Z $Y$ in $Z$ označiva transformiranki funkcij $y$ in $z$.",
+            "Y=\\mathcal L(y),\\quad Z=\\mathcal L(z),\\qquad \\mathcal L(y')=sY-y(0)"
+          ],
+          [
+            "Za $e^t$ potrebujeva $s>1$. Tedaj obstaja tudi transformiranka $e^{-t}$.",
+            "\\mathcal L(e^t)=\\frac1{s-1}\\ (s>1),\\qquad\\mathcal L(e^{-t})=\\frac1{s+1}\\ (s>-1)"
+          ],
+          [
+            "Pri prvem odvodu odštejeva začetno vrednost iste funkcije.",
+            "\\mathcal L(y')=sY-2,\\qquad \\mathcal L(z')=sZ-1"
           ]
-        }
-      ],
-      [
-        "Preveri začetni položaj",
-        "Pri času nič moraš dobiti obe predpisani vrednosti.",
-        "y(0)=2,\\qquad z(0)=\\tfrac54-\\tfrac14=1",
-        {
-          "detail": "Preverjanje začetnih pogojev"
-        }
-      ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Prva enačba in izraz $Y-2Z$",
+        "lines": [
+          [
+            "V prvo enačbo vstaviva izraza za odvoda in transformiranko $e^t$.",
+            "(sY-2)+Y-2(sZ-1)-2Z=\\frac1{s-1}"
+          ],
+          [
+            "Konstanti $-2$ in $+2$ se odštejeta. Deliva s skupnim faktorjem $s+1$.",
+            "(s+1)(Y-2Z)=\\frac1{s-1}\\quad\\Rightarrow\\quad Y-2Z=\\frac1{(s-1)(s+1)}"
+          ]
+        ]
+      },
+      {
+        "title": "Druga enačba in izločanje $Z$",
+        "lines": [
+          [
+            "V drugi enačbi minus pred $z'$ spremeni $sZ-1$ v $-sZ+1$.",
+            "y'-z'+z=e^{-t}\\quad\\Longrightarrow\\quad(sY-2)-(sZ-1)+Z=\\frac1{s+1}"
+          ],
+          [
+            "Konstanto preneseva desno. Na levi izpostaviva $Z$.",
+            "sY-sZ+Z-1=\\frac1{s+1}\\quad\\Longrightarrow\\quad sY+(1-s)Z=1+\\frac1{s+1}"
+          ],
+          [
+            "Prvo enačbo pomnoživa z $1-s$, drugo z $2$. Člena pri $Z$ imata zdaj nasprotna predznaka.",
+            "(1-s)Y-2(1-s)Z=-\\frac1{s+1},\\qquad 2sY+2(1-s)Z=2+\\frac2{s+1}"
+          ],
+          [
+            "Enačbi seštejeva in deliva s $s+1$. Tako dobiva $Y$.",
+            "(s+1)Y=2+\\frac1{s+1}\\quad\\Rightarrow\\quad Y=\\frac2{s+1}+\\frac1{(s+1)^2}"
+          ]
+        ]
+      },
+      {
+        "title": "Prva iskana funkcija $y(t)$",
+        "lines": [
+          [
+            "Prvi ulomek da $e^{-t}$, drugi $te^{-t}$. Tako poznava $y$.",
+            "\\frac1{s+1}\\longleftrightarrow e^{-t},\\quad\\frac1{(s+1)^2}\\longleftrightarrow te^{-t},\\qquad y(t)=(2+t)e^{-t}"
+          ]
+        ]
+      },
+      {
+        "title": "Kako dobiva še $z(t)$?",
+        "lines": [
+          [
+            "Do $z$ prideva iz prve enačbe. Ulomek na desni razcepiva na dva enostavnejša.",
+            "Y-2Z=\\frac1{(s-1)(s+1)}=\\frac A{s-1}+\\frac B{s+1}"
+          ],
+          [
+            "Po množenju z imenovalcem vstaviva $s=1$ za $A$ in $s=-1$ za $B$.",
+            "1=A(s+1)+B(s-1),\\quad 1=2A,\\quad 1=-2B"
+          ],
+          [
+            "Oba ulomka zamenjava z eksponentoma. Na levi dobiva $y-2z$.",
+            "Y-2Z=\\frac{1}{2(s-1)}-\\frac{1}{2(s+1)}\\quad\\Rightarrow\\quad y-2z=\\tfrac12 e^t-\\tfrac12e^{-t}"
+          ],
+          [
+            "Vstaviva znani $y$, zbereva člene pri $e^{-t}$ in deliva z $2$.",
+            "2z=(2+t)e^{-t}+\\tfrac12e^{-t}-\\tfrac12e^t\\quad\\Rightarrow\\quad z=(\\tfrac54+\\tfrac t2)e^{-t}-\\tfrac14e^t"
+          ]
+        ]
+      },
+      {
+        "title": "Preverjanje pri $t=0$",
+        "lines": [
+          [
+            "Pri $t=0$ preveriva obe podani začetni vrednosti.",
+            "y(0)=2,\\qquad z(0)=\\tfrac54-\\tfrac14=1"
+          ]
+        ]
+      }
     ],
     "sys23": [
-      [
-        "Označi obe neznanki",
-        "Laplaceova transformacija spremeni sistem odvodov v dve enačbi za $Y$ in $Z$.",
-        "Y=\\mathcal L(y),\\qquad Z=\\mathcal L(z)"
-      ],
-      [
-        "Pretvori odvode",
-        "Pri prvem odvodu odšteješ začetno vrednost. Pri drugem uporabiš še začetno hitrost.",
-        "\\mathcal L(y')=sY-1,\\quad\\mathcal L(z')=sZ-2,\\quad\\mathcal L(z'')=s^2Z-2s-3"
-      ],
-      [
-        "Vstavi v prvo enačbo",
-        "Vsako časovno funkcijo ali odvod zamenjaj z izrazom z velikimi črkami.",
-        "2(sY-1)-Z=2Y-(s^2Z-2s-3)"
-      ],
-      [
-        "Zberi Y in Z",
-        "Na levo prenesi vse večkratnike neznank, na desno pa znane člene.",
-        "2(s-1)Y+(s^2-1)Z=2s+5"
-      ],
-      [
-        "Pretvori drugo enačbo",
-        "Po vstavljanju na obeh neznankah izpostavi $s-1$.",
-        "(sY-1)-Y=Z-(sZ-2)\\ \\Longrightarrow\\ (s-1)(Y+Z)=3"
-      ],
-      [
-        "Odpravi Y",
-        "Od prve enačbe odštej dvakrat drugo. Obakrat je člen pri $Y$ enak $2(s-1)Y$, zato se pri odštevanju odpravi.",
-        "[(s^2-1)-2(s-1)]Z=(2s+5)-6",
-        {
-          "flow": [
-            "druga enačba",
-            "$2(s-1)Y+2(s-1)Z=6$",
-            "odštej jo od prve",
-            "ostane enačba za $Z$"
+      {
+        "title": "Kje uporabiva vse tri začetne podatke?",
+        "lines": [
+          [
+            "Uvedeva $Y$ za $y$ in $Z$ za $z$.",
+            "Y=\\mathcal L(y),\\qquad Z=\\mathcal L(z)"
+          ],
+          [
+            "Pri $y'$ uporabiva $y(0)$, pri $z'$ uporabiva $z(0)$. Pri $z''$ potrebujeva še $z'(0)$.",
+            "\\mathcal L(y')=sY-1,\\quad\\mathcal L(z')=sZ-2,\\quad\\mathcal L(z'')=s^2Z-2s-3"
           ]
-        }
-      ],
-      [
-        "Razcepi Z",
-        "Razlika na levi je $s^2-2s+1$. V števcu na desni zapiši $2s-1$ kot $2(s-1)+1$. Pri računu vzemi $s>1$, da lahko deliš s $s-1$. Na koncu tudi dobljeni funkciji, polinoma krat $e^t$, imata transformiranko za vsak tak $s$.",
-        "(s-1)^2Z=2s-1=2(s-1)+1,\\quad Z=\\frac2{s-1}+\\frac1{(s-1)^2}",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Vrni se k Y",
-        "Druga enačba določa vsoto $Y+Z$. Od nje odštej pravkar izračunani $Z$.",
-        "Y=\\frac3{s-1}-Z=\\frac1{s-1}-\\frac1{(s-1)^2}"
-      ],
-      [
-        "Preberi oba para",
-        "Pol pri $s=1$ pomeni rast $e^t$. Dvojni pol doda še faktor $t$.",
-        "\\mathcal L^{-1}((s-1)^{-1})=e^t,\\quad\\mathcal L^{-1}((s-1)^{-2})=te^t"
-      ],
-      [
-        "Obrni obe transformiranki",
-        "Ohrani koeficiente in predznake posameznih ulomkov.",
-        "y=e^t-te^t=(1-t)e^t,\\qquad z=2e^t+te^t=(2+t)e^t"
-      ],
-      [
-        "Izračunaj hitrost",
-        "Tretji začetni podatek govori o odvodu $z$, zato odvajaj produkt.",
-        "z'=e^t+(2+t)e^t=(3+t)e^t",
-        {
-          "detail": "Preverjanje začetnih pogojev"
-        }
-      ],
-      [
-        "Preveri čas nič",
-        "Dobiti moraš oba položaja in hitrost.",
-        "y(0)=1,\\quad z(0)=2,\\quad z'(0)=3",
-        {
-          "detail": "Preverjanje začetnih pogojev"
-        }
-      ]
+        ]
+      },
+      {
+        "title": "Kateri enačbi dobiva za $Y$ in $Z$?",
+        "lines": [
+          [
+            "V prvo enačbo vstaviva te tri izraze.",
+            "2(sY-1)-Z=2Y-(s^2Z-2s-3)"
+          ],
+          [
+            "Člene z $Y$ in $Z$ zbereva levo, znane člene desno.",
+            "2(s-1)Y+(s^2-1)Z=2s+5"
+          ],
+          [
+            "V drugi enačbi lahko pred $Y+Z$ izpostaviva $s-1$.",
+            "(sY-1)-Y=Z-(sZ-2)\\ \\Longrightarrow\\ (s-1)(Y+Z)=3"
+          ]
+        ]
+      },
+      {
+        "title": "Kako izločiva $Y$?",
+        "lines": [
+          [
+            "Spodnjo enačbo pomnoživa z $2$, da bo člen z $Y$ enak v obeh.",
+            "2(s-1)Y+(s^2-1)Z=2s+5,\\qquad 2(s-1)Y+2(s-1)Z=6"
+          ],
+          [
+            "Spodnjo odštejeva od zgornje. Na levi ostane samo člen z $Z$.",
+            "[(s^2-1)-2(s-1)]Z=(2s+5)-6"
+          ],
+          [
+            "Pri $s>1$ lahko deliva s $(s-1)^2$. Števec razdeliva na $2(s-1)+1$.",
+            "(s-1)^2Z=2s-1=2(s-1)+1,\\quad Z=\\frac2{s-1}+\\frac1{(s-1)^2}"
+          ],
+          [
+            "Iz druge enačbe poznava $Y+Z$. Odštejeva pravkar dobljeni $Z$.",
+            "Y=\\frac3{s-1}-Z=\\frac1{s-1}-\\frac1{(s-1)^2}"
+          ]
+        ],
+        "condition": true
+      },
+      {
+        "title": "Iz ulomkov do $y(t)$ in $z(t)$",
+        "lines": [
+          [
+            "Iz tabele prebereva funkciji za ulomka s $(s-1)$ in $(s-1)^2$.",
+            "\\mathcal L^{-1}((s-1)^{-1})=e^t,\\quad\\mathcal L^{-1}((s-1)^{-2})=te^t"
+          ],
+          [
+            "Vstaviva ju v $Y$ in $Z$ z istimi koeficienti in predznaki.",
+            "y=e^t-te^t=(1-t)e^t,\\qquad z=2e^t+te^t=(2+t)e^t"
+          ]
+        ]
+      },
+      {
+        "title": "Preverjanje začetnih pogojev",
+        "lines": [
+          [
+            "Za preverjanje tretjega podatka odvajava še $z$ po pravilu za produkt.",
+            "z'=e^t+(2+t)e^t=(3+t)e^t"
+          ],
+          [
+            "V vse tri izraze vstaviva $t=0$.",
+            "y(0)=1,\\quad z(0)=2,\\quad z'(0)=3"
+          ]
+        ]
+      }
     ],
     "devar": [
-      [
-        "Preveri, kdaj lahko transformiraš",
-        "Pola predpostavlja obstoj transformiranke. Pravila za odvode in faktor $x$ uporabi za dovolj velik $s$, kjer obstajajo transformiranke potrebnih odvodov. Začetni vrednosti pusti simbolični.",
-        "Y(s)=\\int_0^\\infty e^{-sx}y(x)\\,dx,\\qquad y(0),\\ y^\\prime(0)",
-        {
-          "condition": true
-        }
-      ],
-      [
-        "Uporabi pravili za drugi odvod in faktor x",
-        "Najprej transformiraj $y''$. Ker je pomnožen s časom, dobljeni izraz odvajaj po $s$ in spremeni predznak.",
-        "\\mathcal L(y'')=s^2Y-sy(0)-y'(0),\\qquad \\mathcal L(xy'')=-\\frac{d}{ds}\\left[s^2Y-sy(0)-y'(0)\\right]",
-        {
-          "flow": [
-            "$y^{\\prime\\prime}(t)$",
-            "$s^2Y-sy(0)-y^\\prime(0)$",
-            "zaradi faktorja $t$ odvajaj cel izraz po $s$",
-            "spremeni predznak"
+      {
+        "title": "Člen $3xy''(x)$",
+        "lines": [
+          [
+            "Trojko pustiva pred transformacijo. Za zdaj izračunajva samo del z $xy''$.",
+            "\\mathcal L\\{3xy''\\}=3\\,\\mathcal L\\{xy''\\}"
+          ],
+          [
+            "Najprej poglejva $y''$ brez faktorja $x$. V tabeli poiščeva formulo za drugi odvod. Pišiva $Y=Y(s)$.",
+            "\\mathcal L\\{y''\\}=s^2Y-sy(0)-y'(0)"
+          ],
+          [
+            "Zdaj dodava $x$. Pravilo za faktor $x$ pravi, da prejšnji rezultat odvajava po $s$ in postaviva minus predenj.",
+            "\\mathcal L\\{xy''\\}=-\\frac d{ds}\\big[s^2Y-sy(0)-y'(0)\\big]"
+          ],
+          [
+            "V prvem členu sta dva faktorja. Enkrat odvajava $s^2$, drugič $Y$.",
+            "\\frac d{ds}(s^2Y)=(2s)Y+s^2Y'"
+          ],
+          [
+            "Začetni vrednosti sta stalni števili. V drugem členu se odvede samo $s$, zadnji člen pa izgine.",
+            "\\frac d{ds}[-sy(0)]=-y(0),\\qquad\\frac d{ds}[-y'(0)]=0"
+          ],
+          [
+            "Skupaj dobiva odvod oklepaja. Zdaj ga pomnoživa z minusom zaradi $x$ in s trojko z začetka.",
+            "\\mathcal L\\{3xy''\\}=-3\\big[2sY+s^2Y'-y(0)\\big]=-6sY-3s^2Y'+3y(0)"
           ]
-        }
-      ],
-      [
-        "Odvajaj produkt",
-        "Pri $s^2Y(s)$ odvajaš oba faktorja. Minus pred oklepajem vpliva na vsak člen.",
-        "(s^2Y)'=2sY+s^2Y',\\qquad \\mathcal L(xy'')=-2sY-s^2Y'+y(0)"
-      ],
-      [
-        "Pretvori še preostala člena",
-        "Pri $xy$ je osnovni signal $y$, zato nastane $-Y'$.",
-        "\\mathcal L(y')=sY-y(0),\\qquad \\mathcal L(xy)=-Y'"
-      ],
-      [
-        "Vstavi transformiranke",
-        "Koeficienti iz prvotne enačbe ostanejo ob svojih členih.",
-        "3[-2sY-s^2Y'+y(0)]+3[sY-y(0)]-4Y'=0"
-      ],
-      [
-        "Zberi enake člene",
-        "Prispevka $+3y(0)$ in $-3y(0)$ se odpravita.",
-        "(-6s+3s)Y+(-3s^2-4)Y'=0"
-      ],
-      [
-        "Uredi končno enačbo",
-        "Množenje celotne enačbe z $-1$ da pozitiven vodilni koeficient.",
-        "(3s^2+4)Y'+3sY=0"
-      ]
+        ]
+      },
+      {
+        "title": "Člen $3y'(x)$",
+        "lines": [
+          [
+            "Tokrat ni faktorja $x$. Uporabiva formulo za prvi odvod in jo pomnoživa s $3$.",
+            "\\mathcal L\\{3y'\\}=3[sY-y(0)]=3sY-3y(0)"
+          ]
+        ]
+      },
+      {
+        "title": "Člen $4xy(x)$",
+        "lines": [
+          [
+            "Transformiranka $y$ je $Y$. Faktor $x$ spet pomeni minus odvod po $s$, štirica pa ostane spredaj.",
+            "\\mathcal L\\{4xy\\}=-4Y'"
+          ]
+        ]
+      },
+      {
+        "title": "Seštejeva vse tri člene",
+        "lines": [
+          [
+            "Vsak oklepaj spodaj je en člen prvotne enačbe. Na desni ostane nič.",
+            "\\big(-6sY-3s^2Y'+3y(0)\\big)+\\big(3sY-3y(0)\\big)-4Y'=0"
+          ],
+          [
+            "Člena z $y(0)$ se odštejeta. Združiva še člene z $Y$ in posebej člene z $Y'$.",
+            "(-6s+3s)Y+(-3s^2-4)Y'=0"
+          ],
+          [
+            "Pomnoživa z $-1$. Dobiva iskano enačbo za dovolj velik $s$, kjer uporabljene transformiranke obstajajo.",
+            "(3s^2+4)Y'(s)+3sY(s)=0"
+          ]
+        ]
+      }
     ]
   }
 }
