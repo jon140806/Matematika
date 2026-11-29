@@ -224,6 +224,10 @@
     "recognition": "Dva signala sta pod istim integralom. Prvega bereš pri $u$, drugega pri času, ki še ostane do $t$. Zvezdica naroča to integriranje.",
     "computeRules": [
       [
+        "Za signala, ki se začneta pri času nič, seštej produkte po vseh razdelitvah časa $t$ na $u$ in $t-u$.",
+        "(f*g)(t)=\\int_0^t f(u)g(t-u)\\,du,\\qquad t\\ge 0"
+      ],
+      [
         "Konvolucijo spremeni v navaden produkt transformirank. V nasprotni smeri produkt pomeni konvolucijo.",
         "\\mathcal L(f*g)=F(s)G(s)"
       ],
@@ -352,6 +356,10 @@
     "pattern": "\\int_0^\\infty \\varphi(t)\\delta(t-a)\\,dt=\\varphi(a),\\qquad a>0",
     "recognition": "Poišči točko, kjer je argument delte nič. Če leži znotraj intervala, jo vstavi v funkcijo, ki množi delto.",
     "computeRules": [
+      [
+        "Na skici ima pravokotni sunek širino $h$ in višino $1/h$. Ko ga ožiš, njegova ploščina ostane ena.",
+        "\\int_a^{a+h}\\frac{1}{h}\\,dt=h\\cdot\\frac{1}{h}=1,\\qquad h>0"
+      ],
       [
         "Pred delto je zvezna utež. Če $a$ leži v notranjosti intervala, vstavi $a$ v utež.",
         "\\int_b^c f(t)\\delta(t-a)\\,dt=f(a),\\qquad b<a<c"
@@ -1171,6 +1179,10 @@
     "pattern": "\\langle f,g\\rangle_w=\\int_a^b f(x)g(x)w(x)\\,dx",
     "recognition": "Poišči obe funkciji, utež in meji. Pomnoži tri vrednosti pri istem $x$ in integriraj. Rezultat nič pomeni ortogonalnost.",
     "computeRules": [
+      [
+        "Skalarni produkt izračunaš tako, da zmnožiš obe funkciji in utež ter integriraš po danem intervalu.",
+        "\\langle f,g\\rangle_w=\\int_a^b f(x)g(x)w(x)\\,dx"
+      ],
       [
         "Izračunaj en integral. Če je enak nič, sta funkciji ortogonalni glede na izbrano utež.",
         "f\\perp_w g\\ \\Longleftrightarrow\\ \\langle f,g\\rangle_w=0"

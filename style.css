@@ -82,11 +82,11 @@
 .lessonName{justify-content:space-between}
 .lessonName a{font-size:.9rem;color:var(--plum);text-underline-offset:.2em}
 .lessonLinks{display:flex;flex-wrap:wrap;gap:6px 16px}
-.laplaceReference{margin-top:18px;padding:clamp(15px,3.5vw,48px);background:white;border:1px solid var(--border);border-radius:13px}
-.laplaceTable{max-width:83ch;margin-inline:auto;scroll-margin:16px}
+.formulaReference{margin-top:18px;padding:clamp(15px,3.5vw,48px);background:white;border:1px solid var(--border);border-radius:13px}
+.laplaceTable,.lessonFormulas{max-width:83ch;margin-inline:auto;scroll-margin:16px}
 .derivation>.laplaceTable{max-width:73ch;margin-bottom:26px}
 .laplaceTable+.laplaceTable{margin-top:28px}
-.laplaceTable h3{font:500 clamp(21px,1.8vw,26px)/1.35 var(--serif)}
+.laplaceTable h3,.lessonFormulas h3{font:500 clamp(21px,1.8vw,26px)/1.35 var(--serif)}
 .laplaceTable p{margin:6px 0 12px;font-size:.96rem}
 .laplaceTable table{width:100%;table-layout:fixed;border-collapse:collapse}
 .laplaceTable th,.laplaceTable td{padding:7px 9px;text-align:left;border-bottom:1px solid var(--border);vertical-align:middle}

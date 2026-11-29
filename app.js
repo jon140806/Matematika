@@ -241,14 +241,15 @@ function lesson(){
  let practice='';
  if(o.plot==='leib')practice=btn('goto','Teorija 2022 · izračun za obe premični meji','quiet','data-val="cards,1,1"')+unitLink('exercises','atan','Kolokvij 2023 · premična zgornja meja');
  if(o.plot==='gaussTheory')practice=unitLink('exercises','gauss','Gaussova naloga s kolokvija');
- const isLaplace=o.day===3||o.day===4;
+ const isLaplace=o.plot==='lap';
  const jump=(id,label)=>'<a href="#'+id+'" data-jump="'+id+'">'+label+'</a>';
  const proofLink=o.proof?jump('theoryProof',o.proof.title):'';
  const storyLink=jump('storyStart',o.proof&&!o.proof.afterStory?'Računski zgled':'Izpeljava');
- const links=(o.proof&&o.proof.afterStory?storyLink+proofLink:proofLink+storyLink)+jump('theoryExample','Primer s skico')+jump('lessonGraph','Graf')+(isLaplace?jump('laplacePairs','Osnovni pari')+jump('laplaceRules','Pravila računanja'):'');
- const tables=isLaplace?'<div class="laplaceReference">'+laplaceTable(true)+laplaceTable(false)+'</div>':'';
- return '<div class="lessonName"><h2>'+o.title+'</h2><div class="lessonLinks">'+links+'</div></div>'+story(o)+'<section class="graphLesson" id="lessonGraph" tabindex="-1">'+graphLesson(o)+'</section>'+lab+tables+
-  '<details class="base lessonReference"><summary>Definicija, formule in pogoji</summary>'+reference+rules+cases+'</details>'+
+ const formulaLinks=isLaplace?jump('laplacePairs','Osnovni pari')+jump('laplaceRules','Pravila računanja'):jump('lessonFormulas','Formule');
+ const links=(o.proof&&o.proof.afterStory?storyLink+proofLink:proofLink+storyLink)+jump('theoryExample','Primer s skico')+jump('lessonGraph','Graf')+formulaLinks;
+ const formulas=isLaplace?laplaceTable(true)+laplaceTable(false):'<section class="lessonFormulas" id="lessonFormulas" tabindex="-1"><h3>Formule za to lekcijo</h3>'+rules+'</section>';
+ return '<div class="lessonName"><h2>'+o.title+'</h2><div class="lessonLinks">'+links+'</div></div>'+story(o)+'<section class="graphLesson" id="lessonGraph" tabindex="-1">'+graphLesson(o)+'</section>'+lab+'<div class="formulaReference">'+formulas+'</div>'+
+  '<details class="base lessonReference"><summary>Definicija in pogoji</summary>'+reference+cases+'</details>'+
   '<details class="base lessonReference"><summary>Kaj poiščem v predavanju in na kolokviju?</summary>'+lessonEvidence(o)+practice+'</details>'+
   '<div class="finish"><span>'+nextName()+'</span>'+btn(done?'advance':'learn',done?'Nadaljuj':'Znam izpeljati · nadaljuj','action')+(done?btn('unlearn','Ponovno v učenje','quiet'):'')+'</div>';
 }

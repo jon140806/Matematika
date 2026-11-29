@@ -254,6 +254,10 @@
     "recognition": "Poišči parameter na treh mestih: v integrandu, v zgornji meji in v spodnji meji. Za stalno mejo je njen odvod nič, zato njen robni člen odpade.",
     "computeRules": [
       [
+        "Če se spreminjata obe meji, najprej odvajaj izraz pod integralom. Nato prištej prispevek zgornje meje in odštej prispevek spodnje.",
+        "F'(y)=\\int_{u(y)}^{v(y)} f_y(x,y)\\,dx+f(v(y),y)v'(y)-f(u(y),y)u'(y)"
+      ],
+      [
         "Desni rob: prvotno višino pri zgornji meji pomnoži s hitrostjo meje in prištej.",
         "+f(v(y),y)v'(y)"
       ],
